@@ -282,6 +282,101 @@ details.recall[open] summary { margin-bottom: .4rem; }
 .figure svg { width: 100%; height: auto; display: block; overflow: visible; }
 .figure figcaption { font-size: .85rem; color: var(--ink-2); margin-top: .4rem; }
 
+/* ---------- barra de abas (criada por nav.js) ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--sans);
+}
+.topbar .inner {
+  position: relative;               /* os menus se alinham à barra, não à aba */
+  max-width: calc(var(--measure) + 16rem);
+  margin: 0 auto;
+  padding: .45rem 1.25rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .2rem 1.2rem;
+}
+.topbar .brand {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.topbar .tabs { display: flex; flex-wrap: wrap; gap: .2rem; align-items: center; }
+.topbar .tab {
+  display: inline-block;
+  font-size: .85rem;
+  color: var(--ink);
+  text-decoration: none;
+  padding: .35rem .75rem;
+  border-radius: 6px;
+  cursor: pointer;
+  list-style: none;
+  white-space: nowrap;
+}
+.topbar summary.tab::-webkit-details-marker { display: none; }
+.topbar .tab:hover { background: var(--soft); color: var(--link); }
+.topbar .tab.current { background: var(--soft); font-weight: 600; box-shadow: inset 0 -2px 0 var(--accent); }
+.topbar .caret { font-size: .7em; color: var(--ink-2); }
+.topbar details.drop { position: static; }
+.topbar .menu {
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 1.25rem;
+  width: min(30rem, calc(100vw - 2.5rem));
+  max-height: calc(100vh - 5rem);
+  overflow-y: auto;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  box-shadow: 0 8px 28px rgba(0,0,0,.12);
+  padding: .4rem;
+}
+.menu-h {
+  font-size: .68rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  margin: .3rem .6rem .4rem;
+}
+
+/* item de aula: usado no menu e na lista da página inicial */
+.item {
+  display: flex;
+  align-items: baseline;
+  gap: .7rem;
+  padding: .45rem .6rem;
+  border-radius: 6px;
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--sans);
+  font-size: .88rem;
+}
+a.item:hover { background: var(--soft); color: var(--link); }
+.item.current { background: var(--soft); font-weight: 600; }
+.item .num { width: 1.3rem; text-align: right; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.item .ttl { flex: 1; }
+.item .q {
+  font-size: .7rem;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 99px;
+  padding: 0 .45rem;
+  white-space: nowrap;
+}
+.item.soon { color: var(--ink-2); cursor: default; }
+.item.soon .ttl::after { content: " · em breve"; font-size: .75rem; }
+.item.soon .q { color: var(--ink-2); border-color: var(--rule); }
+.lesson-list { border-top: 1.2px solid var(--ink); border-bottom: 1.2px solid var(--ink); padding: .3rem 0; margin: 1rem 0; }
+.lesson-list .item { font-size: .95rem; padding: .55rem .6rem; }
+
 /* rodapé de navegação */
 .nav {
   font-family: var(--sans);
@@ -311,7 +406,7 @@ details.recall[open] summary { margin-bottom: .4rem; }
   main > * { max-width: none; }
   .side { float: none; width: auto; margin: .4rem 0; display: block; border-left: 1px solid #999; padding-left: .6rem; }
   .steps li.js-hidden { display: list-item !important; }
-  .steps .controls, .num-row button, .score, .readout, .fb { display: none !important; }
+  .steps .controls, .num-row button, .score, .readout, .fb, .topbar, .pager { display: none !important; }
   .num-row input { border: 0; border-bottom: 1px solid #000; border-radius: 0; }
   details.recall { break-inside: avoid; }
   details.recall > *:not(summary) { display: block; }
