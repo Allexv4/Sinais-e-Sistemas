@@ -12,7 +12,7 @@
 
   var LESSONS = [
     { n: 1, q: "Q2", title: "Período, ω₀ e leitura dos coeficientes", file: "lessons/0001-periodo-e-frequencia-fundamental.html" },
-    { n: 2, q: "Q2", title: "Números complexos e o espectro Cₙ" },
+    { n: 2, q: "Q2", title: "Números complexos e o espectro Cₙ", file: "lessons/0002-numeros-complexos-e-espectro-cn.html" },
     { n: 3, q: "Q5", title: "Dos Cₙ de volta à série trigonométrica" },
     { n: 4, q: "Q3 Q4", title: "Euler, círculo unitário e potências de W" },
     { n: 5, q: "Q3", title: "DFT pela forma matricial" },

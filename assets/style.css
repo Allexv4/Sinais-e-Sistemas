@@ -101,6 +101,7 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 2.5rem 0; }
   display: block;
   margin-bottom: .2rem;
 }
+.label .katex, .tag .katex, .kicker .katex { text-transform: none; letter-spacing: normal; }
 
 /* "por que vale aqui" — a justificativa de cada passo */
 .why {

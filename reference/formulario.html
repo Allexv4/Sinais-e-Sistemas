@@ -58,6 +58,36 @@ $$f(t) = a_0 + \sum_{n=1}^{\infty}\Big[a_n\cos(n\omega_0 t) + b_n\sen(n\omega_0 
 </table>
 <p class="small muted">O sinal de menos vai junto com o coeficiente: $-2\sen(9t)$ dá $b_n = -2$.</p>
 
+<h2>3. Números complexos (o mínimo)</h2>
+<p class="side">Lição 2 · apostila 2, p. 1–2</p>
+
+<div class="box"><span class="label">Definições</span>
+$j^2 = -1$. Em $z = x + jy$: $\text{Re}(z) = x$, $\text{Im}(z) = y$ (sem o $j$, com o sinal).<br>
+Conjugado: $z^* = x - jy$ (só a parte imaginária troca de sinal; real é o próprio conjugado).<br>
+Dividir por real: divide cada parte, $\dfrac{6 - j8}{2} = 3 - j4$. &nbsp; $\dfrac{1}{j} = -j$.
+</div>
+
+<h2>4. Espectro $C_n$ a partir de $a_n$, $b_n$</h2>
+<p class="side">Lição 2 · apostila 2, p. 2–3</p>
+
+<div class="box"><span class="label">Série complexa</span>
+$$f(t) = \sum_{n=-\infty}^{+\infty} C_n\, e^{jn\omega_0 t}$$
+</div>
+
+<div class="box"><span class="label">Conversão</span>
+$$C_0 = a_0 \qquad C_n = \frac{a_n - j\,b_n}{2}\ (n \ge 1) \qquad C_{-n} = C_n^*$$
+</div>
+
+<table>
+<thead><tr><th class="l">Termo do sinal</th><th class="l">Contribuição</th></tr></thead>
+<tbody>
+<tr><td class="l">constante $c$</td><td class="l">$C_0 = c$</td></tr>
+<tr><td class="l">$a\cos(n\omega_0 t)$</td><td class="l">$C_n = a/2$ (real)</td></tr>
+<tr><td class="l">$b\,\sen(n\omega_0 t)$</td><td class="l">$C_n = -j\,b/2$ (imaginário, sinal trocado)</td></tr>
+</tbody>
+</table>
+<p class="small muted">Formato de resposta da Q2: vetor $C_n = (C_0, C_1, C_2, \dots)$ para $n \ge 0$. Ex.: $9 + 10\cos 7t + 11\sen 21t$ dá $\omega_0 = 7$ e $C_n = (9,\ 5,\ 0,\ -j5{,}5)$.</p>
+
 </main>
 </body>
 </html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lição 2 · Números complexos e o espectro Cn</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/course.js"></script>
+<script defer src="../assets/plot.js"></script>
+<script defer src="../assets/nav.js"></script>
+</head>
+<body>
+<main>
+
+<p class="kicker">Sinais e Sistemas · Lição 2 de 9 · cerca de 20 min</p>
+<h1>Números complexos (o mínimo) e o espectro&nbsp;$C_n$</h1>
+<p class="subtitle">Da tabela de $a_n$ e $b_n$ para o vetor $(C_0, C_1, C_2, \dots)$, com uma fórmula só.</p>
+
+<div class="goal">
+  <strong>Ao final desta lição você vai conseguir:</strong>
+  <ul>
+    <li>ler um número complexo $x + jy$, achar a parte real, a parte imaginária e o conjugado;</li>
+    <li>transformar os coeficientes $a_n, b_n$ da série trigonométrica nos coeficientes $C_n$ da série complexa.</li>
+  </ul>
+  <p style="margin:.6rem 0 0"><span class="exam">Q2</span> No fim desta página você <strong>termina a Questão 2</strong>. <span class="exam">Q5</span> A Questão 5 é o caminho de volta (Lição 3) e usa tudo o que está aqui.</p>
+</div>
+
+<!-- ===================================================== -->
+<h2>0. Aquecimento: o que você lembra da Lição 1?</h2>
+<p>Responda <em>sem</em> abrir a <a href="0001-periodo-e-frequencia-fundamental.html">Lição 1</a>. Errar aqui é normal e útil: puxar da memória, mesmo errando, é o que faz o conteúdo ficar.</p>
+
+<div class="ex num" data-answer="3" data-traps='[["6","6 é a menor frequência, mas 15 ÷ 6 = 2,5 não é inteiro."],["15","15 é a maior frequência. ω₀ tem que caber um número inteiro de vezes em todas."],["30","Isso é o mmc. Para ω₀ usamos o mdc."]]' data-right="mdc(6, 15) = 3: $6 = 2\cdot 3$ e $15 = 5\cdot 3$. A constante não entra.">
+  <span class="tag">Aquecimento 1</span>
+  <p class="prompt">Qual a frequência fundamental de $s(t) = 3 + 4\cos(6t) + 2\sen(15t)$?</p>
+  <div class="num-row"><label>$\omega_0 =$ <input type="text" inputmode="decimal" autocomplete="off" aria-label="ômega zero"></label> rad/s <button>Conferir</button></div>
+</div>
+
+<div class="ex mcq">
+  <span class="tag">Aquecimento 2</span>
+  <p class="prompt">Nesse mesmo $s(t)$, com $\omega_0 = 3$, o termo $2\sen(15t)$ vira:</p>
+  <div class="opts">
+    <button data-fb="É um <em>seno</em>, então vai para $b_n$. Os $a_n$ são dos cossenos.">$a_5 = 2$</button>
+    <button data-fb="O índice não é a frequência: $n$ = frequência ÷ $\omega_0$ = $15 \div 3$.">$b_{15} = 2$</button>
+    <button data-correct data-fb="$n = 15/3 = 5$ e é seno, então $b_5 = 2$.">$b_5 = 2$</button>
+    <button data-fb="3 é o $\omega_0$, não o índice. $n = 15 \div 3$.">$b_3 = 2$</button>
+  </div>
+</div>
+
+<!-- ===================================================== -->
+<h2>1. O que é $j$ e o que é um número complexo</h2>
+
+<p>Nenhum número real elevado ao quadrado dá negativo. A matemática inventou um número novo, $j$, justamente com essa propriedade. Em engenharia se usa $j$, e não $i$, porque $i$ já é corrente elétrica.</p>
+
+<div class="box"><span class="label">Definição (apostila 2, p. 1)</span>
+$$j^2 = -1$$
+Um <strong>número complexo</strong> é $z = x + jy$, com $x$ e $y$ reais:
+$x$ é a <strong>parte real</strong>, $\text{Re}(z)$, e $y$ é a <strong>parte imaginária</strong>, $\text{Im}(z)$.
+</div>
+
+<div class="warn"><p style="margin:.2rem 0">A parte imaginária é o número <em>real</em> que multiplica o $j$, <strong>sem</strong> o $j$ e <strong>com</strong> o sinal. Em $z = 3 - 4j$: $\text{Re}(z) = 3$ e $\text{Im}(z) = -4$ (não $-4j$).</p></div>
+
+<p class="side">Escrever $-4j$, $-j4$ ou $-j\,4$ é a mesma coisa. A apostila e a lista escrevem o $j$ na frente: $12{,}6 + j4{,}3$.</p>
+
+<p>Dá para desenhar um complexo como um ponto num plano: a parte real na horizontal, a parte imaginária na vertical.</p>
+
+<figure class="figure" id="fig-plano">
+  <figcaption>O ponto $z = 2 + j3$ e o seu <strong>conjugado</strong> $z^* = 2 - j3$. O conjugado é o espelho de $z$ em relação ao eixo real: mesma parte real, parte imaginária com o sinal trocado. Passe o mouse num ponto para ver os valores.</figcaption>
+</figure>
+
+<div class="box"><span class="label">Conjugado (apostila 2, p. 2)</span>
+$$z = x + jy \quad\Longrightarrow\quad z^* = x - jy$$
+Só a parte imaginária troca de sinal. Um número real é o seu próprio conjugado: $5^* = 5$.
+</div>
+
+<p>A única conta com complexos que esta lição precisa é <strong>dividir por 2</strong>. Divide-se cada parte separadamente:
+$$\frac{6 - j8}{2} = \frac{6}{2} - j\,\frac{8}{2} = 3 - j4.$$</p>
+
+<div class="ex mcq">
+  <span class="tag">Exercício 1</span>
+  <p class="prompt">Qual é a parte imaginária de $z = 3 - 4j$?</p>
+  <div class="opts">
+    <button data-fb="O sinal de menos faz parte da parte imaginária: $3 - 4j = 3 + j(-4)$.">$\text{Im}(z) = 4$</button>
+    <button data-fb="Quase: a parte imaginária é o número que multiplica o $j$, <em>sem</em> o $j$.">$\text{Im}(z) = -4j$</button>
+    <button data-fb="3 é a parte <em>real</em> (o número sem $j$).">$\text{Im}(z) = 3$</button>
+    <button data-correct data-fb="$3 - 4j = 3 + j(-4)$, então $\text{Im}(z) = -4$ e $\text{Re}(z) = 3$.">$\text{Im}(z) = -4$</button>
+  </div>
+</div>
+
+<div class="ex num" data-answer="2+5j" data-traps='[["2-5j","Esse é o próprio z. O conjugado troca o sinal da parte imaginária."],["-2+5j","O conjugado só troca o sinal da parte imaginária. A parte real (2) fica igual."],["-2-5j","Você trocou os dois sinais. Só a parte imaginária troca."]]' data-right="$(2 - j5)^* = 2 + j5$: a parte real fica, a imaginária troca de sinal.">
+  <span class="tag">Exercício 2</span>
+  <p class="prompt">Qual é o conjugado de $z = 2 - j5$? <span class="hint-input">Digite, por exemplo, <code>2+5j</code> ou <code>2+j5</code>.</span></p>
+  <div class="num-row"><label>$z^* =$ <input type="text" autocomplete="off" aria-label="conjugado"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="5-4j" data-traps='[["5-8j","Divida as duas partes por 2, inclusive a imaginária."],["10-4j","Divida as duas partes por 2, inclusive a real."],["5+4j","O sinal da parte imaginária não muda ao dividir por 2."]]' data-right="$\dfrac{10 - j8}{2} = 5 - j4$: cada parte dividida por 2.">
+  <span class="tag">Exercício 3</span>
+  <p class="prompt">Calcule $\dfrac{10 - j8}{2}$.</p>
+  <div class="num-row"><label>resultado $=$ <input type="text" autocomplete="off" aria-label="resultado"></label> <button>Conferir</button></div>
+</div>
+
+<!-- ===================================================== -->
+<h2>2. A série complexa e a fórmula de $C_n$</h2>
+
+<p>A apostila 2 reescreve a mesma série de Fourier com exponenciais complexas em vez de senos e cossenos. Os números que aparecem nessa forma são os $C_n$, e o conjunto deles é o <strong>espectro</strong> do sinal.</p>
+
+<div class="box"><span class="label">Série complexa de Fourier (apostila 2, p. 3)</span>
+$$f(t) = \sum_{n=-\infty}^{+\infty} C_n\, e^{jn\omega_0 t}, \qquad \omega_0 = \frac{2\pi}{T}$$
+</div>
+
+<p>Você não precisa fazer nenhuma conta com $e^{jn\omega_0 t}$ na Q2. O que importa é que <strong>cada $C_n$ sai direto dos $a_n$ e $b_n$</strong> que você já sabe ler (Lição 1):</p>
+
+<div class="box"><span class="label">Fórmula da conversão (apostila 2, p. 2)</span>
+$$C_0 = a_0 \qquad\qquad C_n = \frac{a_n - j\,b_n}{2}\quad (n \ge 1) \qquad\qquad C_{-n} = C_n^*$$
+</div>
+
+<p class="side">Repare no $C_0$: ele é o próprio $a_0$, <strong>sem</strong> dividir por 2. O ½ só aparece para $n \ge 1$.</p>
+
+<div class="why">
+<p style="margin:.2rem 0">Pela fórmula de Euler, $e^{j\theta} = \cos\theta + j\sen\theta$ (apostila 2, p. 1), cada cosseno e cada seno se separa em duas exponenciais:
+$$\cos\theta = \tfrac{1}{2}e^{j\theta} + \tfrac{1}{2}e^{-j\theta}, \qquad \sen\theta = \tfrac{1}{2j}e^{j\theta} - \tfrac{1}{2j}e^{-j\theta}.$$
+Então um termo $a\cos(n\omega_0 t)$ põe $\tfrac{a}{2}$ na frente de $e^{jn\omega_0 t}$, e um termo $b\sen(n\omega_0 t)$ põe $\tfrac{b}{2j}$. Como $\tfrac{1}{j} = \tfrac{j}{j\cdot j} = \tfrac{j}{-1} = -j$, temos $\tfrac{b}{2j} = -j\tfrac{b}{2}$. Somando o que o cosseno e o seno põem na frente de $e^{jn\omega_0 t}$:
+$$C_n = \frac{a_n}{2} - j\,\frac{b_n}{2} = \frac{a_n - j\,b_n}{2}.$$
+O pedaço com $e^{-jn\omega_0 t}$ é o $C_{-n}$, e ele sai com o sinal do $j$ trocado: é o conjugado. Isso vale porque o sinal é <strong>real</strong>, e todos os sinais da prova são.
+<br>A constante $a_0$ já é o coeficiente de $e^{j\cdot 0\cdot\omega_0 t} = 1$, por isso $C_0 = a_0$.</p>
+</div>
+
+<h3>Receita</h3>
+<ol>
+  <li>Ache $\omega_0$ e leia $a_0$, $a_n$, $b_n$ (Lição 1).</li>
+  <li>$C_0 = a_0$.</li>
+  <li>Para cada $n \ge 1$: $C_n = \dfrac{a_n - j b_n}{2}$. O cosseno vira parte <strong>real</strong>; o seno vira parte <strong>imaginária com o sinal trocado</strong>.</li>
+  <li>Se pedirem os negativos: $C_{-n} = C_n^*$.</li>
+</ol>
+
+<h3>Exemplo (o mesmo da Lição 1): $f(t) = 5 + 2\sen(2\pi t) + 3\cos(4\pi t)$</h3>
+<div class="worked">
+<ol>
+  <li>Da Lição 1: $\omega_0 = 2\pi$, com $a_0 = 5$, $b_1 = 2$, $a_2 = 3$ e todo o resto zero.</li>
+  <li>$C_0 = a_0 = 5$.</li>
+  <li>$C_1 = \dfrac{a_1 - j b_1}{2} = \dfrac{0 - j\cdot 2}{2} = -j$.</li>
+  <li>$C_2 = \dfrac{a_2 - j b_2}{2} = \dfrac{3 - j\cdot 0}{2} = \dfrac{3}{2}$.</li>
+  <li>Negativos: $C_{-1} = C_1^* = (-j)^* = j$ e $C_{-2} = C_2^* = \tfrac{3}{2}$, porque $\tfrac{3}{2}$ é real.</li>
+  <li>Espectro para $n \ge 0$: $C_n = \left(5,\ -j,\ \tfrac{3}{2},\ 0,\ 0,\ \dots\right)$.</li>
+</ol>
+</div>
+<p class="small muted">Esses são exatamente os valores da apostila de DFT, p. 21: $C_{-2} = 3/2$, $C_{-1} = j$, $C_0 = 5$, $C_1 = -j$, $C_2 = 3/2$. Lá eles foram obtidos pela fórmula de Euler; aqui, pela fórmula curta. Os dois caminhos dão o mesmo resultado.</p>
+
+<div class="ex mcq">
+  <span class="tag">Exercício 4</span>
+  <p class="prompt">Um sinal tem $a_0 = 7$. Quanto vale $C_0$?</p>
+  <div class="opts">
+    <button data-fb="O ½ só vale para $n \ge 1$. A constante já é o coeficiente de $e^{j\cdot 0} = 1$, então $C_0 = a_0$.">$C_0 = 3{,}5$</button>
+    <button data-correct data-fb="$C_0 = a_0$, sem dividir por 2.">$C_0 = 7$</button>
+    <button data-fb="Não há troca de sinal no $C_0$: $C_0 = a_0$.">$C_0 = -7$</button>
+    <button data-fb="Uma constante não tem parte imaginária: $C_0 = a_0$, que é real.">$C_0 = 7j$</button>
+  </div>
+</div>
+
+<div class="ex num" data-answer="-2j" data-traps='[["2j","Sinal: a fórmula é (aₙ − j·bₙ)/2. Com b₁ = 4: −j·4/2."],["-4j","Faltou dividir por 2."],["2","Faltou o j: um seno vira parte imaginária."],["-2","Faltou o j: um seno vira parte imaginária."]]' data-right="$C_1 = \dfrac{0 - j\cdot 4}{2} = -j2$. Um seno vira parte imaginária, com o sinal trocado.">
+  <span class="tag">Exercício 5</span>
+  <p class="prompt">Um sinal tem $a_1 = 0$ e $b_1 = 4$. Quanto vale $C_1$?</p>
+  <div class="num-row"><label>$C_1 =$ <input type="text" autocomplete="off" aria-label="C1"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="3+j" data-traps='[["3-j","Cuidado com o sinal duplo: −j·(−2) = +2j. Então C₁ = (6 + 2j)/2."],["6+2j","Faltou dividir por 2."],["3","Faltou a parte imaginária, que vem do b₁ = −2."]]' data-right="$C_1 = \dfrac{6 - j(-2)}{2} = \dfrac{6 + j2}{2} = 3 + j$. Menos com menos dá mais.">
+  <span class="tag">Exercício 6</span>
+  <p class="prompt">Agora $a_1 = 6$ e $b_1 = -2$. Quanto vale $C_1$?</p>
+  <div class="num-row"><label>$C_1 =$ <input type="text" autocomplete="off" aria-label="C1"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex mcq">
+  <span class="tag">Exercício 7</span>
+  <p class="prompt">Se $C_1 = 3 + j$, quanto vale $C_{-1}$?</p>
+  <div class="opts">
+    <button data-correct data-fb="$C_{-1} = C_1^* = (3 + j)^* = 3 - j$: só a parte imaginária troca de sinal.">$C_{-1} = 3 - j$</button>
+    <button data-fb="O conjugado não mexe na parte real: só a imaginária troca de sinal.">$C_{-1} = -3 - j$</button>
+    <button data-fb="$C_{-1}$ é o <em>conjugado</em> de $C_1$, não ele mesmo (só seria igual se $C_1$ fosse real).">$C_{-1} = 3 + j$</button>
+    <button data-fb="O conjugado não mexe na parte real, e a imaginária troca de sinal.">$C_{-1} = -3 + j$</button>
+  </div>
+</div>
+
+<!-- ===================================================== -->
+<h2>3. Desafio: a Questão 2 inteira</h2>
+
+<p><span class="exam">Q2</span> <em>Seja um sinal $f(t) = 9 + 10\cos(7t) + 11\sen(21t)$. Obtenha a frequência fundamental $(\omega_0)$ e o espectro $(C_n)$ de $f$. O espectro deve ser representado em um vetor para os índices $n \ge 0$, i.e. $C_n = (C_0, C_1, C_2, \dots)$.</em></p>
+<p>Faça tudo no papel primeiro, começando pelo $\omega_0$ (Lição 1). Depois confira:</p>
+
+<div class="ex num" data-answer="9" data-traps='[["4.5","C₀ = a₀, sem dividir por 2."]]' data-right="$C_0 = a_0 = 9$.">
+  <span class="tag">Q2 · $C_0$</span>
+  <div class="num-row"><label>$C_0 =$ <input type="text" autocomplete="off" aria-label="C0"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="5" data-traps='[["10","Faltou dividir por 2: C₁ = (a₁ − j·b₁)/2."],["-5j","O 10 está no cosseno, então ele é a₁ e vira parte real."],["5j","O 10 está no cosseno, então ele é a₁ e vira parte real."]]' data-right="$C_1 = \dfrac{10 - j\cdot 0}{2} = 5$.">
+  <span class="tag">Q2 · $C_1$</span>
+  <div class="num-row"><label>$C_1 =$ <input type="text" autocomplete="off" aria-label="C1"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="0" data-right="Não existe termo de frequência $2\omega_0 = 14$, então $a_2 = b_2 = 0$ e $C_2 = 0$.">
+  <span class="tag">Q2 · $C_2$</span>
+  <div class="num-row"><label>$C_2 =$ <input type="text" autocomplete="off" aria-label="C2"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="-5.5j" data-traps='[["5.5j","Sinal: Cₙ = (aₙ − j·bₙ)/2, então C₃ = −j·11/2."],["-11j","Faltou dividir por 2."],["11j","Faltou dividir por 2 e o sinal está trocado."],["5.5","Faltou o j: um seno vira parte imaginária."],["-5.5","Faltou o j: um seno vira parte imaginária."]]' data-right="$C_3 = \dfrac{0 - j\cdot 11}{2} = -j5{,}5$.">
+  <span class="tag">Q2 · $C_3$</span>
+  <div class="num-row"><label>$C_3 =$ <input type="text" autocomplete="off" aria-label="C3"></label> <button>Conferir</button></div>
+</div>
+
+<h3>Resolução completa (abra só depois de tentar)</h3>
+<div class="steps">
+<ol>
+  <li><strong>Frequência fundamental</strong> (Lição 1): as frequências são 7 e 21; $21 \div 7 = 3$ é inteiro, então $\omega_0 = 7$ rad/s.</li>
+  <li><strong>Leitura dos coeficientes</strong> (Lição 1): $a_0 = 9$; $10\cos(7t)$ tem $n = 7/7 = 1$, então $a_1 = 10$; $11\sen(21t)$ tem $n = 21/7 = 3$, então $b_3 = 11$. Todos os outros $a_n$ e $b_n$ são zero.</li>
+  <li><strong>$C_0$:</strong> $C_0 = a_0 = 9$. <em>Por quê:</em> a constante já é o coeficiente de $e^{j0} = 1$, sem o ½.</li>
+  <li><strong>$C_1$:</strong> $C_1 = \dfrac{a_1 - j b_1}{2} = \dfrac{10 - j\cdot 0}{2} = 5$.</li>
+  <li><strong>$C_2$:</strong> $C_2 = \dfrac{a_2 - j b_2}{2} = \dfrac{0 - j\cdot 0}{2} = 0$.</li>
+  <li><strong>$C_3$:</strong> $C_3 = \dfrac{a_3 - j b_3}{2} = \dfrac{0 - j\cdot 11}{2} = -j\,\dfrac{11}{2} = -j5{,}5$.</li>
+  <li><strong>$n \ge 4$:</strong> não há mais termos, então $C_n = 0$.</li>
+  <li><strong>Resposta:</strong>
+  $$\omega_0 = 7 \text{ rad/s}, \qquad C_n = \big(9,\ 5,\ 0,\ -j5{,}5\big) \quad\text{(e zero para } n \ge 4\text{)}.$$
+  Se pedissem os negativos: $C_{-1} = 5^* = 5$ e $C_{-3} = (-j5{,}5)^* = j5{,}5$.</li>
+  <li><strong>Conferência pela fórmula de Euler</strong> (opcional): $10\cos(7t) = 5e^{j7t} + 5e^{-j7t}$, o que confirma $C_1 = 5$. E $11\sen(21t) = \tfrac{11}{2j}e^{j21t} - \tfrac{11}{2j}e^{-j21t} = -j5{,}5\,e^{j21t} + j5{,}5\,e^{-j21t}$, o que confirma $C_3 = -j5{,}5$.</li>
+</ol>
+</div>
+
+<h3>Mesma questão, outros números</h3>
+<p>Na prova os números podem mudar. Resolva esta variação do zero: $\;g(t) = 4 - 6\cos(3t) + 8\sen(6t)$.</p>
+
+<div class="ex num" data-answer="-3" data-traps='[["3","O sinal de menos faz parte de a₁ = −6, então C₁ = −6/2."],["-6","Faltou dividir por 2."],["-3j","O termo é um cosseno, então vira parte real."]]' data-right="$\omega_0 = 3$ (porque $6/3 = 2$), $a_1 = -6$, então $C_1 = \dfrac{-6 - j\cdot 0}{2} = -3$.">
+  <span class="tag">Variação · $C_1$</span>
+  <div class="num-row"><label>$C_1 =$ <input type="text" autocomplete="off" aria-label="C1"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="-4j" data-traps='[["4j","Sinal: Cₙ = (aₙ − j·bₙ)/2 com b₂ = 8, então −j·8/2."],["-8j","Faltou dividir por 2."],["4","Faltou o j: um seno vira parte imaginária."],["-4","Faltou o j: um seno vira parte imaginária."]]' data-right="$8\sen(6t)$: $n = 6/3 = 2$, então $b_2 = 8$ e $C_2 = \dfrac{0 - j\cdot 8}{2} = -j4$. Vetor: $C_n = (4,\ -3,\ -j4)$.">
+  <span class="tag">Variação · $C_2$</span>
+  <div class="num-row"><label>$C_2 =$ <input type="text" autocomplete="off" aria-label="C2"></label> <button>Conferir</button></div>
+</div>
+
+<!-- ===================================================== -->
+<h2>4. Lembrar sem olhar</h2>
+<p>Responda em voz alta ou no papel antes de abrir.</p>
+
+<details class="recall"><summary>Qual a fórmula de $C_n$ a partir de $a_n$ e $b_n$? E o $C_0$?</summary>
+$C_n = \dfrac{a_n - j b_n}{2}$ para $n \ge 1$, e $C_0 = a_0$ (sem o ½).</details>
+
+<details class="recall"><summary>Um termo $b\,\sen(n\omega_0 t)$ contribui com quanto para $C_n$?</summary>
+$-j\,\dfrac{b}{2}$: um seno vira parte imaginária, com o sinal trocado.</details>
+
+<details class="recall"><summary>Como se acha $C_{-n}$? E o que é o conjugado?</summary>
+$C_{-n} = C_n^*$. O conjugado de $x + jy$ é $x - jy$: só a parte imaginária troca de sinal.</details>
+
+<details class="recall"><summary>Quanto vale $1/j$?</summary>
+$-j$, porque $\dfrac{1}{j} = \dfrac{j}{j\cdot j} = \dfrac{j}{-1}$.</details>
+
+<!-- ===================================================== -->
+<h2>Para ler</h2>
+<p><strong>Fonte principal:</strong> sua apostila <a href="../Conteudo/15-sfourier2.pdf">15-sfourier2.pdf</a>, páginas 1 a 3: fórmula de Euler, a passagem de $a_n, b_n$ para $C_n$ e a série complexa. Depois veja a <a href="../Conteudo/18-DFT.pdf">18-DFT.pdf</a>, páginas 20 e 21: o exemplo desta lição resolvido pela fórmula de Euler.</p>
+<p><strong>Opcional (português):</strong> <a href="https://www.ufrgs.br/reamat/TransformadasIntegrais/livro-af/rdnceft-nx00fameros_complexos_e_fx00f3rmula_de_euler.html">REAMAT/UFRGS: números complexos e fórmula de Euler</a> (lá se usa $i$ no lugar de $j$) e <a href="https://query.libretexts.org/Idioma_Portugues/Pre-calculo_(OpenStax)/08%3A_Outras_aplica%C3%A7%C3%B5es_da_trigonometria/8.05%3A_Forma_polar_de_n%C3%BAmeros_complexos">LibreTexts: o plano complexo</a>.</p>
+<p><strong>Para consulta rápida:</strong> <a href="../reference/formulario.html">Formulário</a>, que ganhou as seções 3 e 4.</p>
+
+<div class="ask">
+<strong>Dúvida em algum passo?</strong> Pergunte para mim (o Claude) no chat, por exemplo: “por que o seno vira imaginário?” ou “de onde sai o conjugado?”.
+<br><br>
+<strong>Ao terminar:</strong> me conte o placar desta lição (e o da Lição 1, se ainda não contou) e onde você travou. Com isso eu ajusto a Lição 3.
+</div>
+
+<nav class="nav pager" aria-label="Aula anterior e próxima"></nav>
+
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  SSPlot.plane(document.getElementById("fig-plano"), {
+    range: 4,
+    aria: "Plano complexo com o ponto z = 2 + j3 acima do eixo real e o conjugado z* = 2 − j3 abaixo, ligados por uma linha tracejada vertical.",
+    points: [
+      { re: 2, im: 3, label: "z = 2 + j3" },
+      { re: 2, im: -3, label: "z* = 2 − j3", dy: 18 }
+    ],
+    links: [{ from: 0, to: 1 }]
+  });
+});
+</script>
+</body>
+</html>

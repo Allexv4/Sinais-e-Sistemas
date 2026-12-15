@@ -146,5 +146,64 @@
     }
   }
 
-  window.SSPlot = { stack: stack };
+  /* ---------------------------------------------------------
+     SSPlot.plane(figureEl, opts): plano complexo (Re na horizontal, Im na vertical).
+       opts = {
+         range: 4,                         // eixos de −range a +range
+         unitCircle: false,                // desenha o círculo de raio 1 (útil para W)
+         points: [{ re, im, label, dx, dy, anchor, muted, vector }],
+         links:  [{ from: 0, to: 1 }],     // tracejado entre dois pontos (ex.: z e z*)
+         aria: "descrição"
+       }
+     Rótulos ficam direto ao lado de cada ponto; passar o mouse mostra o valor.
+     --------------------------------------------------------- */
+  function plane(fig, o) {
+    var R = o.range || 4, S = 380, M = 36;
+    var s = (S - 2 * M) / (2 * R);
+    var X = function (re) { return M + (re + R) * s; };
+    var Y = function (im) { return S - M - (im + R) * s; };
+    var svg = el("svg", { viewBox: "0 0 " + S + " " + S, role: "img", style: "max-width: 24rem; margin: 0 auto;",
+      "aria-label": o.aria || "Plano complexo" });
+    fig.insertBefore(svg, fig.firstChild);
+    var txt = "font-family: var(--sans); font-size: 12px; fill: var(--ink-2);";
+
+    for (var k = -R; k <= R; k++) {          // grade fina
+      el("line", { x1: X(k), x2: X(k), y1: Y(-R), y2: Y(R), style: "stroke: var(--rule); stroke-width: 1;" }, svg);
+      el("line", { x1: X(-R), x2: X(R), y1: Y(k), y2: Y(k), style: "stroke: var(--rule); stroke-width: 1;" }, svg);
+      if (k !== 0) {
+        el("text", { x: X(k), y: Y(0) + 15, "text-anchor": "middle", style: txt }, svg).textContent = fmt(k);
+        el("text", { x: X(0) - 6, y: Y(k) + 4, "text-anchor": "end", style: txt }, svg).textContent = fmt(k) + "j";
+      }
+    }
+    el("line", { x1: X(-R), x2: X(R), y1: Y(0), y2: Y(0), style: "stroke: var(--ink-2); stroke-width: 1.2;" }, svg);
+    el("line", { x1: X(0), x2: X(0), y1: Y(-R), y2: Y(R), style: "stroke: var(--ink-2); stroke-width: 1.2;" }, svg);
+    el("text", { x: X(R) - 2, y: Y(0) - 7, "text-anchor": "end", style: txt + "font-weight:600;" }, svg).textContent = "Re (real)";
+    el("text", { x: X(0) + 7, y: Y(R) + 12, style: txt + "font-weight:600;" }, svg).textContent = "Im (imaginária)";
+
+    if (o.unitCircle) {
+      el("circle", { cx: X(0), cy: Y(0), r: s, fill: "none", style: "stroke: var(--ink-2); stroke-width: 1.5;" }, svg);
+    }
+    var pts = o.points || [];
+    (o.links || []).forEach(function (l) {
+      var a = pts[l.from], b = pts[l.to];
+      el("line", { x1: X(a.re), y1: Y(a.im), x2: X(b.re), y2: Y(b.im),
+        style: "stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 6 4;" }, svg);
+    });
+    pts.forEach(function (p) {
+      var color = p.muted ? "var(--ink-2)" : "var(--series-1)";
+      if (p.vector) el("line", { x1: X(0), y1: Y(0), x2: X(p.re), y2: Y(p.im),
+        style: "stroke: " + color + "; stroke-width: 2; stroke-linecap: round;" }, svg);
+      var g = el("g", {}, svg);
+      el("title", {}, g).textContent = (p.label ? p.label + ": " : "") + "parte real " + fmt(p.re) + ", parte imaginária " + fmt(p.im);
+      el("circle", { cx: X(p.re), cy: Y(p.im), r: 9, fill: "transparent" }, g);   // área de toque maior
+      el("circle", { cx: X(p.re), cy: Y(p.im), r: 5, style: "fill: " + color + "; stroke: var(--paper); stroke-width: 2;" }, g);
+      if (p.label) {
+        el("text", { x: X(p.re) + (p.dx == null ? 9 : p.dx), y: Y(p.im) + (p.dy == null ? -9 : p.dy),
+          "text-anchor": p.anchor || "start",
+          style: "font-family: var(--sans); font-size: 13px; fill: var(--ink);" }, svg).textContent = p.label;
+      }
+    });
+  }
+
+  window.SSPlot = { stack: stack, plane: plane };
 })();
