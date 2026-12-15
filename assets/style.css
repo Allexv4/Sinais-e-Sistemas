@@ -1,0 +1,321 @@
+/* =========================================================
+   Sinais e Sistemas — folha de estilo comum a todas as lições
+   Inspiração: Tufte (coluna estreita, notas na margem, pouca tinta)
+   ========================================================= */
+
+:root {
+  color-scheme: light;
+  --paper: #fffff8;
+  --ink: #1b1b1b;
+  --ink-2: #5b5b5b;
+  --rule: #d9d6c8;
+  --soft: #f3f1e6;
+  --accent: #8a1c1c;          /* títulos de seção, como caneta vermelha */
+  --link: #1f5fae;
+  --ok: #1d7a35;
+  --ok-bg: #e7f3e8;
+  --bad: #b3261e;
+  --bad-bg: #fbe9e7;
+  --series-1: #257de0;        /* cor de dado (paleta validada, slot 1) */
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --measure: 40rem;
+}
+/* Tema sempre claro (preferência do aluno), mesmo com o Windows no modo escuro. */
+
+* { box-sizing: border-box; }
+html { font-size: 19px; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+main {
+  max-width: calc(var(--measure) + 16rem);
+  padding: 2.5rem 1.25rem 5rem;
+  margin: 0 auto;
+}
+main > * { max-width: var(--measure); }
+
+/* ---------- cabeçalho da lição ---------- */
+.kicker {
+  font-family: var(--sans);
+  font-size: .72rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  margin: 0 0 .3rem;
+}
+h1 {
+  font-weight: 400;
+  font-size: 2.1rem;
+  line-height: 1.15;
+  margin: 0 0 .6rem;
+}
+.subtitle { font-style: italic; color: var(--ink-2); font-size: 1.1rem; margin-top: 0; }
+h2 {
+  font-weight: 400;
+  font-style: italic;
+  font-size: 1.45rem;
+  color: var(--accent);
+  margin: 2.8rem 0 .6rem;
+  border-top: 1px solid var(--rule);
+  padding-top: 1.4rem;
+}
+h3 { font-weight: 600; font-size: 1.05rem; margin: 1.8rem 0 .4rem; }
+p, li { hyphens: auto; }
+a { color: var(--link); text-underline-offset: 2px; }
+strong { font-weight: 650; }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 2.5rem 0; }
+.muted { color: var(--ink-2); }
+.small { font-size: .85rem; }
+
+/* ---------- caixas e destaques ---------- */
+.goal {
+  font-family: var(--sans);
+  font-size: .9rem;
+  background: var(--soft);
+  border-radius: 6px;
+  padding: .9rem 1.1rem;
+  margin: 1.4rem 0;
+}
+.goal ul { margin: .3rem 0 0; padding-left: 1.2rem; }
+
+/* a "caixa" da apostila: fórmula que vale a pena decorar */
+.box {
+  border: 1.6px solid var(--ink);
+  border-radius: 3px;
+  padding: .6rem 1.1rem;
+  margin: 1.2rem 0;
+  overflow-x: auto;
+}
+.box .label {
+  font-family: var(--sans);
+  font-size: .7rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  display: block;
+  margin-bottom: .2rem;
+}
+
+/* "por que vale aqui" — a justificativa de cada passo */
+.why {
+  border-left: 3px solid var(--series-1);
+  padding: .2rem 0 .2rem 1rem;
+  margin: 1rem 0;
+}
+.why::before {
+  content: "Por que vale aqui";
+  display: block;
+  font-family: var(--sans);
+  font-size: .7rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--series-1);
+}
+.warn {
+  border-left: 3px solid var(--accent);
+  padding: .2rem 0 .2rem 1rem;
+  margin: 1rem 0;
+}
+.warn::before {
+  content: "Cuidado";
+  display: block;
+  font-family: var(--sans);
+  font-size: .7rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.exam {
+  font-family: var(--sans);
+  font-size: .78rem;
+  display: inline-block;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  border-radius: 99px;
+  padding: .05rem .6rem;
+  margin-right: .3rem;
+}
+
+/* notas na margem (Tufte) */
+.side {
+  font-size: .8rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+@media (min-width: 1100px) {
+  /* main tem 16rem a mais que a coluna de texto: a nota ocupa essa faixa da direita */
+  .side {
+    float: right;
+    clear: right;
+    width: 13rem;
+    margin: .3rem 0 0;
+  }
+}
+@media (max-width: 1099px) {
+  .side {
+    display: block;
+    border-left: 1px solid var(--rule);
+    padding-left: .8rem;
+    margin: .6rem 0;
+  }
+}
+
+/* ---------- tabelas ---------- */
+table {
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-variant-numeric: tabular-nums;
+}
+th, td { padding: .3rem .9rem; text-align: center; }
+thead th {
+  border-bottom: 1.2px solid var(--ink);
+  font-weight: 600;
+  font-family: var(--sans);
+  font-size: .8rem;
+}
+tbody tr:last-child td { border-bottom: 1.2px solid var(--ink); }
+table { border-top: 1.2px solid var(--ink); }
+td.l, th.l { text-align: left; }
+
+/* ---------- conta passo a passo ----------
+   .worked = exemplo resolvido, tudo à mostra (para aprender o método)
+   .steps  = resolução escondida, revelada passo a passo (para conferir depois de tentar) */
+.steps ol, .worked ol { padding-left: 1.4rem; }
+.steps li, .worked li { margin: .5rem 0; padding-left: .3rem; }
+.worked { border-left: 1px solid var(--rule); padding-left: .6rem; margin: .4rem 0 1.2rem; }
+.steps li.js-hidden { display: none; }
+.steps .controls { display: flex; gap: .5rem; flex-wrap: wrap; }
+
+/* ---------- exercícios ---------- */
+.ex {
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 1rem 1.1rem .8rem;
+  margin: 1.3rem 0;
+}
+.ex .tag {
+  font-family: var(--sans);
+  font-size: .7rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.ex .prompt { margin: .2rem 0 .7rem; }
+.opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .5rem; }
+button, .btn {
+  font-family: var(--sans);
+  font-size: .88rem;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--ink-2);
+  border-radius: 6px;
+  padding: .45rem .8rem;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { border-color: var(--link); color: var(--link); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.opts.two { grid-template-columns: repeat(2, 1fr); }
+.opts button { font-family: var(--serif); font-size: 1rem; text-align: center; }
+.opts button.right { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+.opts button.wrong { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); text-decoration: line-through; }
+.opts button:disabled { cursor: default; }
+.fb { margin: .7rem 0 .1rem; min-height: 0; }
+.fb.right { color: var(--ok); }
+.fb.wrong { color: var(--bad); }
+.fb:empty { display: none; }
+.num-row { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.num-row input {
+  font-family: var(--serif);
+  font-size: 1rem;
+  width: 9rem;
+  padding: .35rem .5rem;
+  border: 1px solid var(--ink-2);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.num-row input.right { border-color: var(--ok); background: var(--ok-bg); }
+.num-row input.wrong { border-color: var(--bad); background: var(--bad-bg); }
+.hint-input { font-family: var(--sans); font-size: .75rem; color: var(--ink-2); }
+
+/* placar */
+.score {
+  font-family: var(--sans);
+  position: sticky;
+  bottom: .8rem;
+  margin-left: auto;
+  width: max-content;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 99px;
+  padding: .3rem .9rem;
+  font-size: .8rem;
+  color: var(--ink-2);
+  box-shadow: 0 1px 6px rgba(0,0,0,.08);
+}
+
+/* lembrar sem olhar */
+details.recall {
+  border: 1px dashed var(--ink-2);
+  border-radius: 6px;
+  padding: .5rem .9rem;
+  margin: .6rem 0;
+}
+details.recall summary { cursor: pointer; }
+details.recall[open] summary { margin-bottom: .4rem; }
+
+/* gráficos */
+.figure { margin: 1.4rem 0; max-width: 46rem; }
+.figure .readout {
+  font-family: var(--sans);
+  font-size: .8rem;
+  color: var(--ink-2);
+  min-height: 1.3em;
+  font-variant-numeric: tabular-nums;
+}
+.figure svg { width: 100%; height: auto; display: block; overflow: visible; }
+.figure figcaption { font-size: .85rem; color: var(--ink-2); margin-top: .4rem; }
+
+/* rodapé de navegação */
+.nav {
+  font-family: var(--sans);
+  font-size: .85rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-top: 1px solid var(--rule);
+  margin-top: 3rem;
+  padding-top: 1rem;
+}
+.ask {
+  background: var(--soft);
+  border-radius: 6px;
+  padding: .9rem 1.1rem;
+  margin: 2rem 0;
+}
+
+.katex { font-size: 1.05em; }
+.katex-display { margin: .8em 0; overflow-x: auto; overflow-y: hidden; padding: .2em 0; }
+
+/* ---------- impressão ---------- */
+@media print {
+  :root { --paper: #fff; --ink: #000; }
+  html { font-size: 11pt; }
+  main { max-width: none; padding: 0; }
+  main > * { max-width: none; }
+  .side { float: none; width: auto; margin: .4rem 0; display: block; border-left: 1px solid #999; padding-left: .6rem; }
+  .steps li.js-hidden { display: list-item !important; }
+  .steps .controls, .num-row button, .score, .readout, .fb { display: none !important; }
+  .num-row input { border: 0; border-bottom: 1px solid #000; border-radius: 0; }
+  details.recall { break-inside: avoid; }
+  details.recall > *:not(summary) { display: block; }
+  .box, .ex, .why, .warn, table, .figure { break-inside: avoid; }
+  h2 { break-after: avoid; }
+  a { color: #000; }
+}

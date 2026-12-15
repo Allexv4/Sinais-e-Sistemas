@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formulário · o que usar e quando</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/course.js"></script>
+</head>
+<body>
+<main>
+
+<p class="kicker">Sinais e Sistemas · Referência</p>
+<h1>Formulário: o que usar e quando</h1>
+<p class="subtitle">Só o que já foi visto nas lições. Ele cresce a cada lição. Notação das apostilas: $j^2=-1$, sen, $\omega_0$, $T$.</p>
+
+<h2>1. Período e frequência fundamental</h2>
+<p class="side">Lição 1 · apostila 1, p. 1–2 e 4</p>
+
+<div class="box"><span class="label">Sinal periódico</span>
+$f(t+T) = f(t)$ para todo $t$. Período = o menor $T>0$ com essa propriedade.
+</div>
+
+<div class="box"><span class="label">Um cosseno ou seno</span>
+$$\cos(\omega t),\ \sen(\omega t):\qquad T = \frac{2\pi}{\omega}\qquad \omega = \frac{2\pi}{T}$$
+A amplitude não muda o período.
+</div>
+
+<div class="box"><span class="label">Soma de senoides: achar ω0</span>
+<ol style="margin:.3rem 0">
+  <li>Ignore a constante.</li>
+  <li>Divida cada frequência pela menor. Se tudo der inteiro, então $\omega_0$ = a menor.</li>
+  <li>Se não der, $\omega_0 = \text{mdc}(\omega_1, \omega_2, \dots)$. Com vírgula: multiplique por 10, tire o mdc e divida por 10.</li>
+  <li>$T = 2\pi/\omega_0$. Equivalente: $T = \text{mmc}(T_1, T_2, \dots)$.</li>
+</ol>
+Se a razão entre duas frequências for irracional (ex.: 1 e $\pi$), a soma <strong>não é periódica</strong>.
+</div>
+
+<h2>2. Série trigonométrica: leitura direta</h2>
+<p class="side">Lição 1 · apostila 1, p. 4–5</p>
+
+<div class="box"><span class="label">Forma da série</span>
+$$f(t) = a_0 + \sum_{n=1}^{\infty}\Big[a_n\cos(n\omega_0 t) + b_n\sen(n\omega_0 t)\Big]$$
+</div>
+
+<table>
+<thead><tr><th class="l">Quando o sinal já é constante + cos + sen</th><th class="l">Regra</th></tr></thead>
+<tbody>
+<tr><td class="l">constante $c$</td><td class="l">$a_0 = c$</td></tr>
+<tr><td class="l">$c\cos(\omega t)$</td><td class="l">$a_n = c$, com $n = \omega/\omega_0$</td></tr>
+<tr><td class="l">$c\,\sen(\omega t)$</td><td class="l">$b_n = c$, com $n = \omega/\omega_0$</td></tr>
+<tr><td class="l">termo que não aparece</td><td class="l">coeficiente $= 0$</td></tr>
+</tbody>
+</table>
+<p class="small muted">O sinal de menos vai junto com o coeficiente: $-2\sen(9t)$ dá $b_n = -2$.</p>
+
+<div class="nav">
+  <a href="../lessons/0001-periodo-e-frequencia-fundamental.html">← Lição 1</a>
+  <span class="muted">Mais seções a cada lição</span>
+</div>
+
+</main>
+</body>
+</html>

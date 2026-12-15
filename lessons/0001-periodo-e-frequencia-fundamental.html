@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lição 1 · Período, ω0 e leitura dos coeficientes</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/course.js"></script>
+<script defer src="../assets/plot.js"></script>
+</head>
+<body>
+<main>
+
+<p class="kicker">Sinais e Sistemas · Lição 1 de 9 · cerca de 20 min</p>
+<h1>Período, frequência fundamental&nbsp;$\omega_0$ e leitura dos coeficientes</h1>
+<p class="subtitle">Sem nenhuma integral: só olhando para o sinal.</p>
+
+<div class="goal">
+  <strong>Ao final desta lição você vai conseguir:</strong>
+  <ul>
+    <li>achar o período $T$ e a frequência fundamental $\omega_0$ de uma soma de senos e cossenos;</li>
+    <li>escrever esse sinal no formato da série trigonométrica, dizendo quem é $a_0$, quem é cada $a_n$ e cada $b_n$.</li>
+  </ul>
+  <p style="margin:.6rem 0 0"><span class="exam">Q2</span> Isso é a <strong>primeira metade da Questão 2</strong>. Você vai resolvê-la no fim desta página. <span class="exam">Q5</span> <span class="exam">Q1</span> As Questões 5 e 1 também começam por aqui.</p>
+</div>
+
+<!-- ===================================================== -->
+<h2>1. O que é um sinal periódico</h2>
+
+<p>Um sinal $f(t)$ é <strong>periódico</strong> quando o gráfico dele se repete igualzinho a cada intervalo de tempo $T$:</p>
+
+<div class="box"><span class="label">Definição (apostila 1, p. 1)</span>
+$$f(t+T) = f(t)\quad\text{para todo } t.$$
+O <strong>período</strong> é o <em>menor</em> $T>0$ com essa propriedade.
+</div>
+
+<p>Exemplo: o seno se repete a cada volta completa, ou seja, $\sen(t + 2\pi) = \sen(t)$. Então o período de $\sen(t)$ é $2\pi$.</p>
+
+<!-- ===================================================== -->
+<h2>2. O período de um cosseno (ou seno)</h2>
+
+<p>Na prova os sinais aparecem como $\cos(\omega t)$ ou $\sen(\omega t)$, com algum número $\omega$ multiplicando o $t$. Esse número é a <strong>frequência angular</strong>, em rad/s.</p>
+
+<p><strong>Pergunta:</strong> de quanto em quanto tempo $\cos(7t)$ se repete?</p>
+
+<div class="worked">
+<ol>
+  <li>O cosseno se repete quando o que está dentro dele (o <em>argumento</em>) aumenta $2\pi$, ou seja, uma volta completa no círculo.</li>
+  <li>Se o tempo passa de $t$ para $t+T$, o argumento passa de $7t$ para $7(t+T) = 7t + 7T$. Ou seja, o argumento aumentou $7T$.</li>
+  <li>Queremos que esse aumento seja exatamente uma volta: $7T = 2\pi$.</li>
+  <li>Dividindo os dois lados por 7: $T = \dfrac{2\pi}{7} \approx 0{,}898$ s.</li>
+</ol>
+</div>
+
+<p>Fazendo a mesma conta com um $\omega$ qualquer no lugar do 7, chegamos à regra:</p>
+
+<div class="box"><span class="label">Período de cos(ωt) e de sen(ωt) (apostila 1, p. 4)</span>
+$$T = \frac{2\pi}{\omega} \qquad\Longleftrightarrow\qquad \omega = \frac{2\pi}{T}$$
+</div>
+
+<p class="side">O número na frente (a amplitude, como o 10 em $10\cos(7t)$) muda a <em>altura</em> da onda, não o <em>tempo</em> de repetição. Seno e cosseno com o mesmo $\omega$ têm o mesmo período.</p>
+
+<div class="ex mcq">
+  <span class="tag">Exercício 1</span>
+  <p class="prompt">Qual é o período de $\cos(5t)$?</p>
+  <div class="opts">
+    <button data-fb="Faltou o 2: uma volta completa do cosseno é $2\pi$, não $\pi$. Refaça: $5T = 2\pi$.">$T = \tfrac{\pi}{5}$</button>
+    <button data-fb="Você inverteu a fração. De $5T = 2\pi$, o $2\pi$ fica em cima: $T = 2\pi/5$.">$T = \tfrac{5}{2\pi}$</button>
+    <button data-correct data-fb="De $5T = 2\pi$ vem $T = 2\pi/5 \approx 1{,}26$ s.">$T = \tfrac{2\pi}{5}$</button>
+    <button data-fb="O $\omega$ <em>divide</em> o $2\pi$, não multiplica. Refaça: $5T = 2\pi$.">$T = \tfrac{5\pi}{2}$</button>
+  </div>
+</div>
+
+<!-- ===================================================== -->
+<h2>3. Soma de senoides: a frequência fundamental $\omega_0$</h2>
+
+<p>A Questão 2 tem <em>dois</em> termos que oscilam: $10\cos(7t)$ e $11\sen(21t)$. Cada um se repete no seu próprio ritmo. A soma só se repete quando <strong>todos</strong> os termos completam um número inteiro de ciclos ao mesmo tempo.</p>
+
+<p>Veja isso no gráfico abaixo, com o sinal $f(t) = 5 + 2\sen(2\pi t) + 3\cos(4\pi t)$ (é o exemplo da apostila de DFT, p. 19):</p>
+
+<figure class="figure" id="fig-soma">
+  <figcaption>O seno de cima completa 1 ciclo a cada 1 s; o cosseno do meio completa 2 ciclos a cada 1 s. Em $t = 1$ os dois recomeçam juntos, e por isso a soma (embaixo) também recomeça em $t = 1$. Período da soma: $T = 1$ s.</figcaption>
+</figure>
+
+<p>Existem dois jeitos equivalentes de achar o período da soma. O segundo é bem mais rápido, e é o que vamos usar.</p>
+
+<div class="box"><span class="label">Período de uma soma (apostila 1, p. 2)</span>
+<strong>Pelos períodos:</strong> $T = \text{mmc}(T_1, T_2, \dots)$, o menor tempo que é múltiplo inteiro de todos os períodos.<br>
+<strong>Pelas frequências (mais rápido):</strong> $\omega_0 = \text{mdc}(\omega_1, \omega_2, \dots)$, o <em>maior</em> número que cabe um número <em>inteiro</em> de vezes em cada frequência. Depois, $T = 2\pi/\omega_0$.
+</div>
+
+<div class="why">
+<p style="margin:.2rem 0">A soma se repete quando cada termo deu um número inteiro de voltas. O termo de frequência $\omega_i$ dá $\omega_i/\omega_0$ voltas durante um período $T = 2\pi/\omega_0$. Para isso ser inteiro em <em>todos</em> os termos, $\omega_0$ tem que dividir todas as frequências. E queremos o <em>menor</em> período, que é o <em>maior</em> $\omega_0$. Esse $\omega_0$ é a <strong>frequência fundamental</strong>.</p>
+</div>
+
+<p class="side"><strong>mdc</strong> = máximo divisor comum. Ex.: divisores de 6: 1, 2, 3, 6; divisores de 9: 1, 3, 9. O maior que aparece nas duas listas é 3, então mdc(6, 9) = 3.</p>
+
+<h3>Receita para achar $\omega_0$</h3>
+<ol>
+  <li>Liste as frequências que aparecem dentro dos cossenos e senos. <strong>Ignore a constante</strong> (o termo sem $t$): uma constante é igual em todo instante, então não atrapalha a repetição.</li>
+  <li>Pegue a <strong>menor</strong> frequência e divida cada uma das outras por ela.</li>
+  <li>Se todas as divisões derem <strong>número inteiro</strong>, a menor frequência é o $\omega_0$. Fim.</li>
+  <li>Se alguma divisão não der inteiro, calcule o mdc de todas as frequências.</li>
+</ol>
+
+<h3>Exemplo A (o do gráfico): $f(t) = 5 + 2\sen(2\pi t) + 3\cos(4\pi t)$</h3>
+<div class="worked">
+<ol>
+  <li>Frequências: $2\pi$ (do seno) e $4\pi$ (do cosseno). O 5 é constante e fica de fora.</li>
+  <li>Menor: $2\pi$. Divisão: $\dfrac{4\pi}{2\pi} = 2$.</li>
+  <li>2 é inteiro, então $\omega_0 = 2\pi$ rad/s.</li>
+  <li>Período: $T = \dfrac{2\pi}{\omega_0} = \dfrac{2\pi}{2\pi} = 1$ s. Bate com o gráfico.</li>
+</ol>
+</div>
+
+<h3>Exemplo B: $g(t) = 4 + 6\cos(6t) - 2\sen(9t)$</h3>
+<div class="worked">
+<ol>
+  <li>Frequências: 6 e 9. O 4 fica de fora.</li>
+  <li>Menor: 6. Divisão: $9/6 = 1{,}5$, que <strong>não é inteiro</strong>. Então 6 não é o $\omega_0$.</li>
+  <li>mdc(6, 9): os divisores de 6 são 1, 2, 3, 6 e os de 9 são 1, 3, 9. O maior comum é 3, então $\omega_0 = 3$ rad/s.</li>
+  <li>Conferindo: $6 = 2\cdot 3$ e $9 = 3\cdot 3$. As duas são múltiplos inteiros de 3.</li>
+  <li>Período: $T = 2\pi/3$ s.</li>
+</ol>
+</div>
+
+<div class="warn"><p style="margin:.2rem 0">O $\omega_0$ <strong>não precisa aparecer</strong> no sinal. No Exemplo B não existe nenhum termo com frequência 3, e mesmo assim $\omega_0 = 3$.</p></div>
+
+<div class="ex num" data-answer="2" data-traps='[["4","4 é a menor frequência, mas 10 ÷ 4 = 2,5 não é inteiro. Então 4 não serve: calcule o mdc(4, 10)."],["10","10 é a maior frequência. ω₀ tem que caber um número inteiro de vezes em todas: em 4, o 10 nem cabe."],["20","Isso é o mmc das frequências. Para ω₀ usamos o mdc, o MAIOR número que divide as duas."],["1","1 divide as duas, mas existe um número maior que também divide. Procure o maior."]]' data-right="mdc(4, 10) = 2, porque $4 = 2\cdot 2$ e $10 = 5\cdot 2$. A constante 1 não entra.">
+  <span class="tag">Exercício 2</span>
+  <p class="prompt">Qual a frequência fundamental de $h(t) = 1 + \cos(4t) + \sen(10t)$?</p>
+  <div class="num-row"><label>$\omega_0 =$ <input type="text" inputmode="decimal" autocomplete="off" aria-label="ômega zero"></label> rad/s <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="1" data-traps='[["2","2 é a menor frequência, mas 3 ÷ 2 = 1,5 não é inteiro. Então 2 não serve: calcule o mdc(2, 3)."],["3","3 é a maior frequência, e ela não cabe um número inteiro de vezes em 2."],["6","Isso é o mmc. Para ω₀ usamos o mdc."]]' data-right="mdc(2, 3) = 1. Aqui $\omega_0 = 1$ e os termos são os harmônicos 2 e 3.">
+  <span class="tag">Exercício 3</span>
+  <p class="prompt">E de $p(t) = 3\cos(2t) + \sen(3t)$?</p>
+  <div class="num-row"><label>$\omega_0 =$ <input type="text" inputmode="decimal" autocomplete="off" aria-label="ômega zero"></label> rad/s <button>Conferir</button></div>
+</div>
+
+<div class="ex mcq">
+  <span class="tag">Exercício 4</span>
+  <p class="prompt">Qual destes sinais <strong>não</strong> é periódico?</p>
+  <div class="opts two">
+    <button data-fb="Este é periódico: 2 e 3 são múltiplos inteiros de 1, então $\omega_0 = 1$.">$\cos(2t) + \sen(3t)$</button>
+    <button data-fb="Este é periódico: os dois termos têm a mesma frequência $\pi$, então $\omega_0 = \pi$.">$\sen(\pi t) + \cos(\pi t)$</button>
+    <button data-fb="Este é periódico: $\omega_0 = \text{mdc}(4, 6) = 2$.">$\sen(4t) + \cos(6t)$</button>
+    <button data-correct data-fb="As frequências são 1 e $\pi$, e $\pi/1$ é irracional. Não existe número que caiba uma quantidade inteira de vezes em 1 <em>e</em> em $\pi$. A apostila (p. 2) diz isso assim: só existe período comum se $T_1/T_2$ for racional.">$\cos(t) + \cos(\pi t)$</button>
+  </div>
+</div>
+
+<!-- ===================================================== -->
+<h2>4. A série trigonométrica e a leitura direta dos coeficientes</h2>
+
+<p>A apostila escreve todo sinal periódico de período $T$ assim:</p>
+
+<div class="box"><span class="label">Série trigonométrica de Fourier (apostila 1, p. 4–5)</span>
+$$f(t) = a_0 + \sum_{n=1}^{\infty}\Big[a_n\cos(n\omega_0 t) + b_n\sen(n\omega_0 t)\Big],\qquad \omega_0 = \frac{2\pi}{T}$$
+</div>
+
+<p>Abrindo a soma, ela fica assim:
+$$f(t) = a_0 + a_1\cos(\omega_0 t) + b_1\sen(\omega_0 t) + a_2\cos(2\omega_0 t) + b_2\sen(2\omega_0 t) + \dots$$</p>
+
+<table>
+<thead><tr><th class="l">Símbolo</th><th class="l">O que é</th></tr></thead>
+<tbody>
+<tr><td>$a_0$</td><td class="l">a constante (o “nível DC”, o valor médio do sinal)</td></tr>
+<tr><td>$n$</td><td class="l">qual harmônico: o termo tem frequência $n\omega_0$, então $n$ = (frequência do termo) ÷ $\omega_0$</td></tr>
+<tr><td>$a_n$</td><td class="l">o número na frente do <strong>cosseno</strong> de frequência $n\omega_0$</td></tr>
+<tr><td>$b_n$</td><td class="l">o número na frente do <strong>seno</strong> de frequência $n\omega_0$</td></tr>
+</tbody>
+</table>
+
+<div class="why">
+<p style="margin:.2rem 0">Quando o sinal <strong>já vem escrito</strong> como constante + cossenos + senos (como na Q2), ele já está no formato da série. Então os coeficientes são simplesmente os números na frente de cada termo, e não há nada para integrar. As fórmulas com integral ($a_0 = \frac1T\int f\,dt$ etc.) servem para quando o sinal é dado de outro jeito, por exemplo $f(t) = -t$ na Q1. Elas ficam para a Lição 7.</p>
+</div>
+
+<div class="box"><span class="label">Receita: leitura direta</span>
+Para cada termo do sinal:
+<ol style="margin:.3rem 0">
+  <li>constante → $a_0$;</li>
+  <li>calcule $n = \text{frequência} \div \omega_0$;</li>
+  <li>cosseno → $a_n$; seno → $b_n$. O valor é o número na frente, <strong>com o sinal</strong>.</li>
+</ol>
+Todo coeficiente que não aparece vale <strong>zero</strong>.
+</div>
+
+<h3>Exemplo A de novo: $f(t) = 5 + 2\sen(2\pi t) + 3\cos(4\pi t)$, com $\omega_0 = 2\pi$</h3>
+<div class="worked">
+<ol>
+  <li>$5$ é a constante, então $a_0 = 5$.</li>
+  <li>$2\sen(2\pi t)$: $n = 2\pi / 2\pi = 1$. É seno, então $b_1 = 2$.</li>
+  <li>$3\cos(4\pi t)$: $n = 4\pi / 2\pi = 2$. É cosseno, então $a_2 = 3$.</li>
+  <li>O resto é zero: $a_1 = 0$, $b_2 = 0$, e $a_n = b_n = 0$ para $n \ge 3$.</li>
+</ol>
+</div>
+
+<h3>Exemplo B de novo: $g(t) = 4 + 6\cos(6t) - 2\sen(9t)$, com $\omega_0 = 3$</h3>
+<div class="worked">
+<ol>
+  <li>$a_0 = 4$.</li>
+  <li>$6\cos(6t)$: $n = 6/3 = 2$, cosseno, então $a_2 = 6$.</li>
+  <li>$-2\sen(9t)$: $n = 9/3 = 3$, seno, então $b_3 = -2$. O menos vai junto porque $-2\sen(9t) = (-2)\cdot\sen(9t)$.</li>
+  <li>O resto é zero. Em particular $a_1 = b_1 = 0$, porque não há termo de frequência 3.</li>
+</ol>
+</div>
+
+<div class="ex mcq">
+  <span class="tag">Exercício 5</span>
+  <p class="prompt">Em $h(t) = 1 + \cos(4t) + \sen(10t)$, com $\omega_0 = 2$, o termo $\sen(10t)$ vira qual coeficiente?</p>
+  <div class="opts">
+    <button data-correct data-fb="$n = 10/2 = 5$ e é seno, então vai para $b_5$. O número na frente é 1 (está implícito): $b_5 = 1$.">$b_5 = 1$</button>
+    <button data-fb="É um <em>seno</em>, então vai para $b_n$. Os $a_n$ são dos cossenos.">$a_5 = 1$</button>
+    <button data-fb="O índice não é a frequência: $n$ = frequência ÷ $\omega_0$ = $10 \div 2$.">$b_{10} = 1$</button>
+    <button data-fb="2 é o $\omega_0$, não o índice. $n$ = frequência ÷ $\omega_0$ = $10 \div 2$.">$b_2 = 1$</button>
+  </div>
+</div>
+
+<div class="ex mcq">
+  <span class="tag">Exercício 6</span>
+  <p class="prompt">Em $q(t) = 7 - 4\sen(6t) + \cos(12t)$, com $\omega_0 = 6$, quanto vale $b_1$?</p>
+  <div class="opts">
+    <button data-fb="O sinal de menos faz parte do coeficiente: $-4\sen(6t) = (-4)\cdot\sen(6t)$.">$b_1 = 4$</button>
+    <button data-correct data-fb="$6/6 = 1$ e é seno, então $b_1$ é o número na frente, com sinal: $-4$.">$b_1 = -4$</button>
+    <button data-fb="7 é a constante, então ele é o $a_0$.">$b_1 = 7$</button>
+    <button data-fb="$\sen(6t)$ tem frequência $6 = 1\cdot\omega_0$, então ele é o harmônico 1.">$b_1 = 0$</button>
+  </div>
+</div>
+
+<!-- ===================================================== -->
+<h2>5. Desafio: a primeira metade da Questão 2</h2>
+
+<p><span class="exam">Q2</span> <em>Seja um sinal $f(t) = 9 + 10\cos(7t) + 11\sen(21t)$. Obtenha a frequência fundamental $(\omega_0)$ …</em></p>
+<p>Primeiro faça no papel, sem rolar a página para cima. Depois confira cada item:</p>
+
+<div class="ex num" data-answer="7" data-traps='[["21","21 é a maior frequência. Divida 21 pela menor (7): dá 3, que é inteiro. Então a menor já serve."],["2pi/7","Isso é o período T. A pergunta é ω₀, a frequência."],["14","14 não cabe um número inteiro de vezes em 7."],["147","Isso é 7 × 21. Para ω₀ usamos o mdc."]]' data-right="Menor frequência 7; $21/7 = 3$ é inteiro, então $\omega_0 = 7$ rad/s.">
+  <span class="tag">Q2 · item a</span>
+  <p class="prompt">Frequência fundamental:</p>
+  <div class="num-row"><label>$\omega_0 =$ <input type="text" inputmode="decimal" autocomplete="off" aria-label="ômega zero"></label> rad/s <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="2pi/7" data-traps='[["7","Isso é ω₀. O período é T = 2π/ω₀."],["2pi/21","Esse é o período só do termo sen(21t). A soma inteira só se repete quando os dois termos se repetem."]]' data-right="$T = 2\pi/\omega_0 = 2\pi/7 \approx 0{,}898$ s. Dica: dá para digitar <code>2pi/7</code>.">
+  <span class="tag">Q2 · item b</span>
+  <p class="prompt">Período do sinal (pode digitar <code>2pi/7</code>):</p>
+  <div class="num-row"><label>$T =$ <input type="text" inputmode="decimal" autocomplete="off" aria-label="período"></label> s <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="9" data-right="A constante 9 é o $a_0$.">
+  <span class="tag">Q2 · item c</span>
+  <p class="prompt">Nível DC:</p>
+  <div class="num-row"><label>$a_0 =$ <input type="text" inputmode="decimal" autocomplete="off" aria-label="a zero"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="3" data-traps='[["21","n não é a frequência: n = frequência ÷ ω₀."],["1","O harmônico 1 é o cos(7t). Para o seno, calcule 21 ÷ 7."]]' data-right="$n = 21/7 = 3$: o seno é o 3º harmônico.">
+  <span class="tag">Q2 · item d</span>
+  <p class="prompt">O termo $11\sen(21t)$ é o harmônico número:</p>
+  <div class="num-row"><label>$n =$ <input type="text" inputmode="decimal" autocomplete="off" aria-label="n"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="11" data-traps='[["0","b₃ é o coeficiente do seno do harmônico 3, e esse termo existe no sinal."],["10","10 está na frente do cosseno, então é o a₁."]]' data-right="Seno do harmônico 3, então $b_3 = 11$.">
+  <span class="tag">Q2 · item e</span>
+  <p class="prompt">Valor de $b_3$:</p>
+  <div class="num-row"><label>$b_3 =$ <input type="text" inputmode="decimal" autocomplete="off" aria-label="b três"></label> <button>Conferir</button></div>
+</div>
+
+<h3>Resolução completa (abra só depois de tentar)</h3>
+<div class="steps">
+<ol>
+  <li><strong>Frequências presentes:</strong> 7 (em $\cos 7t$) e 21 (em $\sen 21t$). O 9 é constante e fica de fora do cálculo de $\omega_0$.</li>
+  <li><strong>Teste da menor:</strong> $21 \div 7 = 3$, inteiro. Então $\omega_0 = 7$ rad/s. <em>Por quê:</em> com $\omega_0 = 7$, cada termo dá um número inteiro de voltas em um período (1 volta e 3 voltas), e nenhum $\omega_0$ maior que 7 cabe em 7.</li>
+  <li><strong>Período:</strong> $T = 2\pi/\omega_0 = 2\pi/7 \approx 0{,}898$ s.</li>
+  <li><strong>Leitura dos coeficientes</strong> (o sinal já está no formato da série):
+    <br>$9 \Rightarrow a_0 = 9$
+    <br>$10\cos(7t)$: $n = 7/7 = 1$, cosseno $\Rightarrow a_1 = 10$
+    <br>$11\sen(21t)$: $n = 21/7 = 3$, seno $\Rightarrow b_3 = 11$</li>
+  <li><strong>Todo o resto é zero:</strong> $b_1 = 0$, $a_2 = b_2 = 0$, $a_3 = 0$, e $a_n = b_n = 0$ para $n \ge 4$.
+  <table>
+    <thead><tr><th>$n$</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4, 5, …</th></tr></thead>
+    <tbody>
+      <tr><td>$a_n$</td><td>9</td><td>10</td><td>0</td><td>0</td><td>0</td></tr>
+      <tr><td>$b_n$</td><td>—</td><td>0</td><td>0</td><td>11</td><td>0</td></tr>
+    </tbody>
+  </table></li>
+</ol>
+</div>
+
+<p>A Questão 2 ainda pede o <strong>espectro $C_n$</strong>, em números complexos. Isso é a Lição 2, e ela parte exatamente desta tabela.</p>
+
+<div class="ex num" data-answer="0.5" data-traps='[["1.5","1,5 é a menor, mas 2,5 ÷ 1,5 não é inteiro."],["1","1 não cabe um número inteiro de vezes em 1,5."]]' data-right="Multiplique por 10 para tirar a vírgula: mdc(15, 25) = 5. Depois divida por 10: $\omega_0 = 0{,}5$. Conferindo: $1{,}5 = 3\cdot 0{,}5$ e $2{,}5 = 5\cdot 0{,}5$.">
+  <span class="tag">Desafio extra · opcional</span>
+  <p class="prompt">E se as frequências tiverem vírgula? Ache $\omega_0$ de $r(t) = \cos(1{,}5t) + \sen(2{,}5t)$.</p>
+  <div class="num-row"><label>$\omega_0 =$ <input type="text" inputmode="decimal" autocomplete="off" aria-label="ômega zero"></label> rad/s <button>Conferir</button></div>
+</div>
+
+<!-- ===================================================== -->
+<h2>6. Lembrar sem olhar</h2>
+<p>Responda cada pergunta <em>em voz alta ou no papel</em> antes de abrir. Puxar a resposta da memória é o que faz ela ficar.</p>
+
+<details class="recall"><summary>Qual o período de $\cos(\omega t)$? E o $\omega$ a partir de $T$?</summary>
+$T = 2\pi/\omega$ e $\omega = 2\pi/T$.</details>
+
+<details class="recall"><summary>Como se acha o $\omega_0$ de uma soma de senos e cossenos?</summary>
+Ignora a constante. Testa a menor frequência: se todas as outras forem múltiplos inteiros dela, ela é o $\omega_0$. Se não, $\omega_0$ = mdc das frequências.</details>
+
+<details class="recall"><summary>Um termo $c\cdot\cos(\omega t)$ vira qual coeficiente?</summary>
+$a_n = c$, com $n = \omega/\omega_0$. Se fosse seno, seria $b_n = c$. Constante vira $a_0$. O que não aparece vale 0.</details>
+
+<!-- ===================================================== -->
+<h2>Para ler</h2>
+<p><strong>Fonte principal:</strong> sua apostila <a href="../Conteudo/15-sfourier1.pdf">15-sfourier1.pdf</a>, páginas 1, 2, 4 e 5. São 4 páginas curtas. Agora você deve reconhecer tudo nelas: a definição de período, o mmc dos períodos, $T = 2\pi/\omega_0$ e a série com $a_n$, $b_n$.</p>
+<p><strong>Opcional (inglês):</strong> <a href="https://www.ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/d94cd6fe8241b36f1b8c8b043903da29_MIT6_003F11_lec14.pdf">MIT 6.003, aula 14 (slides)</a>, que mostra sinais periódicos como soma de harmônicos, com gráficos.</p>
+<p><strong>Para consulta rápida depois:</strong> <a href="../reference/formulario.html">Formulário — o que usar e quando</a>.</p>
+
+<div class="ask">
+<strong>Ficou com dúvida em algum passo?</strong> Pergunte para mim (o Claude) no chat. Pode ser qualquer coisa, inclusive “por que o 2π fica em cima?” ou “o que é mdc mesmo?”.
+<br><br>
+<strong>Ao terminar:</strong> me conte no chat seu placar (canto de baixo da página) e qual exercício te fez travar. É assim que eu escolho a próxima lição no ponto certo para você.
+</div>
+
+<div class="nav">
+  <span class="muted">Início do curso</span>
+  <span>Próxima: Lição 2 · Números complexos e o espectro $C_n$ (Q2 completa)</span>
+</div>
+
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var fig = document.getElementById("fig-soma");
+  SSPlot.stack(fig, {
+    aria: "Três painéis empilhados ao longo de t de 0 a 2,25 s: 2 sen(2πt), 3 cos(4πt) e a soma f(t). Linhas tracejadas em t = 1 e t = 2 mostram onde tudo recomeça.",
+    x: [0, 2.25],
+    xticks: [0, 0.5, 1, 1.5, 2],
+    xlabel: "t (s)",
+    panels: [
+      { label: "2·sen(2πt)", fn: function (t) { return 2 * Math.sin(2 * Math.PI * t); }, y: [-2.6, 2.6], yticks: [-2, 0, 2] },
+      { label: "3·cos(4πt)", fn: function (t) { return 3 * Math.cos(4 * Math.PI * t); }, y: [-3.6, 3.6], yticks: [-3, 0, 3] },
+      { label: "f(t) = 5 + 2·sen(2πt) + 3·cos(4πt)", fn: function (t) { return 5 + 2 * Math.sin(2 * Math.PI * t) + 3 * Math.cos(4 * Math.PI * t); }, y: [-0.5, 9], yticks: [0, 4, 8] }
+    ],
+    refs: [{ x: 1, label: "T = 1 s" }, { x: 2, label: "2T" }],
+    table: [0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2],
+    tableTitle: "Ver os valores em tabela (repare que a linha de t = 1 repete a de t = 0)"
+  });
+});
+</script>
+</body>
+</html>
