@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lição 6 · DFT inversa</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/course.js"></script>
+<script defer src="../assets/nav.js"></script>
+</head>
+<body>
+<main>
+
+<p class="kicker">Sinais e Sistemas · Lição 6 de 9 · cerca de 25 min</p>
+<h1>A DFT inversa: do espectro de volta às amostras</h1>
+<p class="subtitle">É a mesma conta da Lição 5 com duas trocas: $W$ vira $W^*$, e no fim divide-se por $N$.</p>
+
+<div class="goal">
+  <strong>Ao final desta lição você vai conseguir:</strong>
+  <ul>
+    <li>multiplicar dois números complexos;</li>
+    <li>calcular as amostras $f(k)$ a partir da DFT $F(n)$, com o fator $1/N$;</li>
+    <li>usar o atalho “só a parte real, em pares” quando $F$ tem o espelho $F(N-n) = F(n)^*$.</li>
+  </ul>
+  <p style="margin:.6rem 0 0"><span class="exam">Q4</span> No fim desta página você <strong>resolve a Questão 4 inteira</strong>.</p>
+</div>
+
+<!-- ===================================================== -->
+<h2>0. Aquecimento: Lições 5, 4 e 2</h2>
+
+<div class="ex num" data-answer="10" data-traps='[["2","Isso é a soma dividida por 5. A DFT direta não tem 1/N: F(0) é só a soma."]]' data-right="$F(0) = 3 + 1 + 0 + 2 + 4 = 10$, porque a linha 0 da matriz só tem uns.">
+  <span class="tag">Aquecimento 1 · Lição 5</span>
+  <p class="prompt">Qual o $F(0)$ da DFT de $f = (3, 1, 0, 2, 4)$?</p>
+  <div class="num-row"><label>$F(0) =$ <input type="text" autocomplete="off" aria-label="F0"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex mcq">
+  <span class="tag">Aquecimento 2 · Lição 5</span>
+  <p class="prompt">Um sinal real com $N = 5$ tem $F(2) = -1 + j2$. Quanto vale $F(3)$?</p>
+  <div class="opts two">
+    <button data-fb="$F(3)$ não é igual a $F(2)$: é o conjugado dele.">$F(3) = -1 + j2$</button>
+    <button data-fb="O conjugado não mexe na parte real.">$F(3) = 1 - j2$</button>
+    <button data-correct data-fb="$F(3) = F(5-2)^* = F(2)^* = -1 - j2$.">$F(3) = -1 - j2$</button>
+    <button data-fb="O conjugado só troca o sinal da parte imaginária.">$F(3) = 1 + j2$</button>
+  </div>
+</div>
+
+<div class="ex num" data-answer="-0.809+0.588j" data-traps='[["-0.809-0.588j","Esse é o próprio W². O conjugado troca o sinal da parte imaginária."],["0.809+0.588j","O conjugado não mexe na parte real: ela continua −0,809."]]' data-right="$(W^2)^* = -0{,}809 + j0{,}588$. Repare que isso é o $W^3$: é o espelho $W^{N-m} = (W^m)^*$ da Lição 4.">
+  <span class="tag">Aquecimento 3 · Lições 2 e 4</span>
+  <p class="prompt">Com $N = 5$, $W^2 \approx -0{,}809 - j0{,}588$. Quanto vale o conjugado $(W^2)^*$?</p>
+  <div class="num-row"><label>$(W^2)^* \approx$ <input type="text" autocomplete="off" aria-label="conjugado de W2"></label> <button>Conferir</button></div>
+</div>
+
+<!-- ===================================================== -->
+<h2>1. A fórmula da inversa</h2>
+
+<p>A DFT pega as amostras $f(k)$ e devolve o espectro $F(n)$. A inversa faz o caminho contrário: recebe $F(n)$ e devolve as amostras. É disso que a Questão 4 trata: “obtenha o sinal $f$ cuja DFT é $F$”.</p>
+
+<div class="box"><span class="label">DFT inversa (apostila DFT, p. 14)</span>
+$$f(k) = \frac{1}{N}\sum_{n=0}^{N-1} F(n)\,(W^*)^{nk}, \qquad W^* = e^{+j2\pi/N}, \qquad k = 0, 1, \dots, N-1$$
+</div>
+
+<p>Compare com a DFT direta da Lição 5. Só mudam três coisas:</p>
+
+<table>
+<thead><tr><th class="l"></th><th class="l">DFT direta</th><th class="l">DFT inversa</th></tr></thead>
+<tbody>
+<tr><td class="l">entra</td><td class="l">amostras $f(k)$</td><td class="l">espectro $F(n)$</td></tr>
+<tr><td class="l">potências</td><td class="l">$W^{nk}$</td><td class="l">$(W^*)^{nk}$ (conjugado)</td></tr>
+<tr><td class="l">fator</td><td class="l">nenhum</td><td class="l">$1/N$ no fim</td></tr>
+</tbody>
+</table>
+
+<div class="why"><p style="margin:.2rem 0">A apostila (p. 14) mostra que a matriz que desfaz a DFT é $W^{-1} = \frac{1}{N}W^*$: a matriz da Lição 5 com cada número trocado pelo conjugado, e tudo dividido por $N$. Ir para a frente é girar no sentido horário ($W$); voltar é girar no sentido anti-horário ($W^*$).</p></div>
+
+<p>Na prática você usa a mesma tabela de $W$, só que com o sinal da parte imaginária trocado:</p>
+
+<div class="box"><span class="label">Tabela de W* para N = 5</span>
+$(W^*)^0 = 1 \qquad (W^*)^1 \approx 0{,}309 + j0{,}951 \qquad (W^*)^2 \approx -0{,}809 + j0{,}588$<br>
+$(W^*)^3 \approx -0{,}809 - j0{,}588 \qquad (W^*)^4 \approx 0{,}309 - j0{,}951$<br>
+<span class="small muted">É a tabela de $W$ lida de trás para a frente: $(W^*)^m = W^{N-m}$. Os expoentes também se reduzem tirando $N$: $(W^*)^6 = (W^*)^1$.</span>
+</div>
+
+<p class="side">Para $N = 4$: $W = -j$, então $W^* = j$, e as potências são $1,\ j,\ -1,\ -j$.</p>
+
+<div class="why"><p style="margin:.2rem 0">A linha $k = 0$ só tem uns, como na DFT direta. Então <strong>$f(0)$ é a soma dos $F(n)$ dividida por $N$</strong>. Na Questão 4 as partes imaginárias se cancelam aos pares, e sobra uma conta de um passo.</p></div>
+
+<div class="ex num" data-answer="2" data-traps='[["10","Faltou dividir por N = 5. A inversa tem o fator 1/N."],["12","Esse é só o F(0). Some todos os F(n) e divida por 5."],["2.4","12/5 usa só o F(0). Some os cinco F(n): as partes imaginárias se cancelam e sobra 12 + 1 − 2 − 2 + 1 = 10."]]' data-right="$f(0) = \frac{1}{5}\big[12 + (1 + j4) + (-2 - j3) + (-2 + j3) + (1 - j4)\big] = \frac{1}{5}\cdot 10 = 2$.">
+  <span class="tag">Exercício 1</span>
+  <p class="prompt">Na Questão 4, $F = (12,\ 1 + j4,\ -2 - j3,\ -2 + j3,\ 1 - j4)$ e $N = 5$. Quanto vale $f(0)$?</p>
+  <div class="num-row"><label>$f(0) =$ <input type="text" autocomplete="off" aria-label="f0"></label> <button>Conferir</button></div>
+</div>
+
+<!-- ===================================================== -->
+<h2>2. Multiplicar dois complexos</h2>
+
+<p>Na DFT direta, as amostras eram reais e bastava “real × complexo”. Agora o $F(n)$ também é complexo. Multiplique como em álgebra comum, cada termo do primeiro por cada termo do segundo, e troque $j\cdot j$ por $-1$:</p>
+
+<div class="box"><span class="label">Produto de complexos</span>
+$$(a + jb)(c + jd) = ac + j\,ad + j\,bc + j^2\,bd = \underbrace{(ac - bd)}_{\text{parte real}} + j\,\underbrace{(ad + bc)}_{\text{parte imaginária}}$$
+</div>
+
+<div class="worked">
+<ol>
+  <li>$(2 + j)(1 + j3) = 2\cdot 1 + 2\cdot j3 + j\cdot 1 + j\cdot j3$.</li>
+  <li>$= 2 + j6 + j + 3j^2 = 2 + j7 + 3\cdot(-1)$.</li>
+  <li>$= -1 + j7$.</li>
+</ol>
+</div>
+
+<div class="ex num" data-answer="5+5j" data-traps='[["1+5j","O termo j·(−j)·2 vira −2j² = +2 (porque j² = −1). A parte real é 3 + 2 = 5."],["3-2j","Não basta multiplicar real com real e imaginário com imaginário: são quatro produtos, cada termo com cada termo."],["5-5j","Confira a parte imaginária: −j + j6 = +j5."]]' data-right="$(1 + j2)(3 - j) = 3 - j + j6 - 2j^2 = 3 + 2 + j5 = 5 + j5$.">
+  <span class="tag">Exercício 2</span>
+  <p class="prompt">Quanto vale $(1 + j2)(3 - j)$?</p>
+  <div class="num-row"><label>$=$ <input type="text" autocomplete="off" aria-label="produto"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="4" data-traps='[["-4","j·j = j² = −1, então −j4·j = −4j² = −4·(−1) = +4."],["-4j","j·j dá número real (j² = −1): não sobra j."]]' data-right="$(-j4)\cdot j = -4j^2 = -4\cdot(-1) = 4$.">
+  <span class="tag">Exercício 3</span>
+  <p class="prompt">Quanto vale $(-j4)\cdot j$?</p>
+  <div class="num-row"><label>$=$ <input type="text" autocomplete="off" aria-label="produto"></label> <button>Conferir</button></div>
+</div>
+
+<p>Na Questão 4 você vai precisar só da <strong>parte real</strong> do produto (a seção 4 explica por quê). Então guarde a parte de cima da caixa:</p>
+
+<div class="box"><span class="label">Só a parte real</span>
+$$\text{Re}\big[(a + jb)(c + jd)\big] = ac - bd$$
+Real vezes real, <strong>menos</strong> imaginária vezes imaginária (cada uma com o seu sinal).
+</div>
+
+<div class="worked">
+<ol>
+  <li>$\text{Re}\big[(1 + j4)(0{,}309 + j0{,}951)\big]$: $a = 1$, $b = 4$, $c = 0{,}309$, $d = 0{,}951$.</li>
+  <li>$ac - bd = 1\cdot 0{,}309 - 4\cdot 0{,}951 = 0{,}309 - 3{,}804 = -3{,}495$.</li>
+</ol>
+</div>
+
+<div class="ex num" data-answer="3.382" data-traps='[["-0.146","Sinal do bd: b = −3 e d = 0,588, então bd = −1,764 e ac − bd = 1,618 − (−1,764) = 1,618 + 1,764."],["1.618","Faltou o −bd. A parte real do produto é ac − bd."],["-3.382","Confira o ac: (−2)·(−0,809) = +1,618."]]' data-right="$a = -2$, $b = -3$, $c = -0{,}809$, $d = 0{,}588$: $ac - bd = 1{,}618 - (-1{,}764) = 3{,}382$.">
+  <span class="tag">Exercício 4</span>
+  <p class="prompt">Quanto vale $\text{Re}\big[(-2 - j3)(-0{,}809 + j0{,}588)\big]$?</p>
+  <div class="num-row"><label>$\text{Re} =$ <input type="text" autocomplete="off" aria-label="parte real"></label> <button>Conferir</button></div>
+</div>
+
+<!-- ===================================================== -->
+<h2>3. Exemplo com $N = 4$: voltando ao sinal da apostila</h2>
+
+<p>Na Lição 5, as amostras $f = (8, 4, 8, 0)$ deram $F = (20,\ -j4,\ 12,\ j4)$ (apostila DFT, p. 19–20). A inversa tem que devolver $(8, 4, 8, 0)$. Com $N = 4$, $W^* = j$, e a matriz conjugada é:</p>
+
+$$\begin{bmatrix} 1&1&1&1\\ 1&j&-1&-j\\ 1&-1&1&-1\\ 1&-j&-1&j \end{bmatrix}$$
+<p class="small muted">É a matriz da Lição 5 com o sinal de cada $j$ trocado. Linha $k$, coluna $n$: $(W^*)^{nk}$.</p>
+
+<div class="worked">
+<ol>
+  <li>$f(0) = \frac{1}{4}\big[20 + (-j4) + 12 + j4\big] = \frac{32}{4} = 8$.</li>
+  <li>$f(1) = \frac{1}{4}\big[20\cdot 1 + (-j4)\cdot j + 12\cdot(-1) + (j4)\cdot(-j)\big]$.<br>
+  Os produtos: $(-j4)\cdot j = -4j^2 = 4$ e $(j4)\cdot(-j) = -4j^2 = 4$.<br>
+  $f(1) = \frac{1}{4}\big[20 + 4 - 12 + 4\big] = \frac{16}{4} = 4$.</li>
+</ol>
+</div>
+
+<p>Agora você, com as linhas 2 e 3 da matriz acima:</p>
+
+<div class="ex num" data-answer="8" data-traps='[["32","Faltou dividir por N = 4."],["0","A linha 2 é 1, −1, 1, −1: 20 + (−j4)(−1) + 12 + (j4)(−1). Os termos com j se cancelam e sobra 20 + 12."]]' data-right="$f(2) = \frac{1}{4}\big[20 + (-j4)(-1) + 12\cdot 1 + (j4)(-1)\big] = \frac{1}{4}\big[20 + j4 + 12 - j4\big] = \frac{32}{4} = 8$.">
+  <span class="tag">Exercício 5</span>
+  <div class="num-row"><label>$f(2) =$ <input type="text" autocomplete="off" aria-label="f2"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="0" data-traps='[["8","Confira os dois produtos com j: (−j4)(−j) = 4j² = −4 e (j4)(j) = 4j² = −4."],["4","Esse é o f(1). A linha 3 é 1, −j, −1, j."],["16","Os produtos com j dão −4 cada (j² = −1): 20 − 4 − 12 − 4."]]' data-right="$f(3) = \frac{1}{4}\big[20 + (-j4)(-j) + 12(-1) + (j4)(j)\big] = \frac{1}{4}\big[20 - 4 - 12 - 4\big] = 0$.">
+  <span class="tag">Exercício 6</span>
+  <div class="num-row"><label>$f(3) =$ <input type="text" autocomplete="off" aria-label="f3"></label> <button>Conferir</button></div>
+</div>
+
+<p>Voltou exatamente $f = (8, 4, 8, 0)$. Repare: em toda linha <strong>as partes imaginárias se cancelaram</strong>. Isso não é sorte, e é o que permite o atalho da próxima seção.</p>
+
+<!-- ===================================================== -->
+<h2>4. O atalho para $N = 5$: só a parte real, em pares</h2>
+
+<p>Na Lição 5 você viu que amostras reais dão um espectro com espelho: $F(N - n) = F(n)^*$. Vale o contrário também: <strong>se $F$ tem o espelho, a inversa dá amostras reais</strong>, e as partes imaginárias somem no total. O $F$ da Questão 4 tem o espelho: $F(4) = 1 - j4 = F(1)^*$ e $F(3) = -2 + j3 = F(2)^*$.</p>
+
+<div class="box"><span class="label">Atalho da inversa para N = 5 (quando F tem o espelho)</span>
+$$f(k) = \frac{1}{5}\Big[F(0) + 2\,\text{Re}\big(F(1)\,(W^*)^{k}\big) + 2\,\text{Re}\big(F(2)\,(W^*)^{2k}\big)\Big]$$
+Expoentes já reduzidos, para $n = 1$ e $n = 2$: $k = 1$: $(1, 2)$ · $k = 2$: $(2, 4)$ · $k = 3$: $(3, 1)$ · $k = 4$: $(4, 3)$.
+</div>
+
+<div class="why"><p style="margin:.2rem 0">A parcela $n = 4$ é o conjugado da parcela $n = 1$, porque $F(4) = F(1)^*$ e $(W^*)^{4k} = \big((W^*)^{k}\big)^*$ (espelho da Lição 4). Somar um número com o seu conjugado cancela a parte imaginária e dobra a real: $z + z^* = 2\,\text{Re}(z)$. O mesmo vale para as parcelas $n = 3$ e $n = 2$. Por isso basta calcular a parte real de duas parcelas e multiplicar por 2.</p></div>
+
+<div class="warn"><p style="margin:.2rem 0">Antes de usar, <strong>confira o espelho</strong> no enunciado. Se $F(4) \ne F(1)^*$ ou $F(3) \ne F(2)^*$, o atalho não vale: faça as cinco parcelas completas, com o produto da seção 2.</p></div>
+
+<h3>Exemplo: $F = (10,\ 5,\ 0,\ 0,\ 5)$</h3>
+<div class="worked">
+<ol>
+  <li>Espelho: $F(4) = 5 = F(1)^*$ (real é o próprio conjugado) e $F(3) = 0 = F(2)^*$. O atalho vale.</li>
+  <li>$f(0) = \frac{1}{5}(10 + 5 + 0 + 0 + 5) = 4$.</li>
+  <li>Como $F(2) = 0$, sobra $f(k) = \frac{1}{5}\big[10 + 2\,\text{Re}\big(5\,(W^*)^k\big)\big] = 2 + 2\,\text{Re}\big((W^*)^k\big)$.</li>
+  <li>$f(1) = 2 + 2\cdot 0{,}309 = 2{,}618$ e $f(2) = 2 + 2\cdot(-0{,}809) = 0{,}382$.</li>
+  <li>$f(3) = 2 + 2\cdot(-0{,}809) = 0{,}382$ e $f(4) = 2 + 2\cdot 0{,}309 = 2{,}618$.</li>
+  <li>Resposta: $f \approx (4;\ 2{,}618;\ 0{,}382;\ 0{,}382;\ 2{,}618)$. Conferência: a soma das amostras é $10 = F(0)$, como na Lição 5.</li>
+</ol>
+</div>
+
+<div class="ex num" data-answer="0.8668" data-traps='[["0.9334","Faltou o 2 na frente do Re: as parcelas n = 1 e n = 4 contribuem com a mesma parte real."],["4.334","Faltou dividir por N = 5."],["1.6276","Ou você usou W (0,309 − j0,951) em vez de W* (0,309 + j0,951), ou trocou o sinal do bd. Com W*: b = 1, d = 0,951, e ac − bd = 0,618 − 0,951 = −0,333."]]' data-right="$\text{Re}\big[(2 + j)(0{,}309 + j0{,}951)\big] = 0{,}618 - 0{,}951 = -0{,}333$. Então $f(1) = \frac{1}{5}\big[5 + 2\cdot(-0{,}333)\big] = \frac{4{,}334}{5} \approx 0{,}867$.">
+  <span class="tag">Exercício 7</span>
+  <p class="prompt">Com $F = (5,\ 2 + j,\ 0,\ 0,\ 2 - j)$ e $N = 5$, quanto vale $f(1)$?</p>
+  <div class="num-row"><label>$f(1) \approx$ <input type="text" autocomplete="off" aria-label="f1"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex mcq">
+  <span class="tag">Exercício 8</span>
+  <p class="prompt">Na Questão 4, $F = (12,\ 1 + j4,\ -2 - j3,\ -2 + j3,\ 1 - j4)$. O atalho vale?</p>
+  <div class="opts one">
+    <button data-fb="Ter parte imaginária não impede o atalho. O que importa é o espelho: $F(4) = F(1)^*$ e $F(3) = F(2)^*$.">Não, porque os $F(n)$ têm partes imaginárias</button>
+    <button data-correct data-fb="$(1 + j4)^* = 1 - j4 = F(4)$ e $(-2 - j3)^* = -2 + j3 = F(3)$. Com o espelho, o $f$ é real e basta a parte real de duas parcelas.">Sim, porque $F(4) = F(1)^*$ e $F(3) = F(2)^*$</button>
+    <button data-fb="O que decide é o espelho, não o valor de $F(0)$. Compare $F(4)$ com $F(1)^*$ e $F(3)$ com $F(2)^*$.">Sim, porque o $F(0) = 12$ é um número real</button>
+    <button data-fb="$F(1)$ e $F(4)$ não precisam ser iguais: precisam ser <em>conjugados</em>, e são.">Não, porque $F(1)$ e $F(4)$ são diferentes</button>
+  </div>
+</div>
+
+<!-- ===================================================== -->
+<h2>5. Desafio: a Questão 4 inteira</h2>
+
+<p><span class="exam">Q4</span> <em>Obtenha o sinal $f$ de comprimento $N = 5$ cuja DFT é $F = (12,\ 1 + j4,\ -2 - j3,\ -2 + j3,\ 1 - j4)$. A resposta pode estar aproximada por arredondamentos.</em></p>
+
+<p>Faça no papel. Para cada $k$, monte uma tabela com as duas parcelas ($n = 1$ e $n = 2$): $F(n)$, expoente, $(W^*)^m$ e $ac - bd$. Depois $f(k) = \frac{1}{5}\big[12 + 2\cdot(\text{soma})\big]$. Confira com duas ou três casas decimais:</p>
+
+<div class="ex num" data-answer="2" data-traps='[["10","Faltou dividir por N = 5."]]' data-right="$f(0) = \frac{10}{5} = 2$.">
+  <span class="tag">Q4 · $f(0)$</span>
+  <div class="num-row"><label>$f(0) =$ <input type="text" autocomplete="off" aria-label="f0"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="2.3545" data-tol="0.005" data-traps='[["2.3774","Faltou o 2 na frente de cada Re: (12 − 0,113)/5. O certo é (12 + 2·(−0,113))/5."],["11.774","Faltou dividir por N = 5."],["3.9872","Esse é o f(4): você usou W em vez de W*. A inversa usa W* = 0,309 + j0,951."]]' data-right="$f(1) = \frac{1}{5}\big[12 + 2(-3{,}495) + 2(3{,}382)\big] = \frac{11{,}774}{5} \approx 2{,}355$.">
+  <span class="tag">Q4 · $f(1)$</span>
+  <div class="num-row"><label>$f(1) \approx$ <input type="text" autocomplete="off" aria-label="f1"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="-0.2525" data-traps='[["3.9109","Esse é o f(3): você usou W em vez de W*."],["1.0736","Faltou o 2 na frente de cada Re."],["0.2525","Confira o sinal: 12 + 2(−3,161) + 2(−3,471) = −1,264."]]' data-right="$f(2) = \frac{1}{5}\big[12 + 2(-3{,}161) + 2(-3{,}471)\big] = \frac{-1{,}264}{5} \approx -0{,}253$.">
+  <span class="tag">Q4 · $f(2)$</span>
+  <div class="num-row"><label>$f(2) \approx$ <input type="text" autocomplete="off" aria-label="f2"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="3.9109" data-traps='[["-0.2525","Esse é o f(2): você usou W em vez de W*."],["3.1556","Faltou o 2 na frente de cada Re."]]' data-right="$f(3) = \frac{1}{5}\big[12 + 2(1{,}543) + 2(2{,}235)\big] = \frac{19{,}556}{5} \approx 3{,}911$.">
+  <span class="tag">Q4 · $f(3)$</span>
+  <div class="num-row"><label>$f(3) \approx$ <input type="text" autocomplete="off" aria-label="f3"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="3.9872" data-traps='[["2.3545","Esse é o f(1): você usou W em vez de W*."],["3.1934","Faltou o 2 na frente de cada Re."]]' data-right="$f(4) = \frac{1}{5}\big[12 + 2(4{,}113) + 2(-0{,}146)\big] = \frac{19{,}934}{5} \approx 3{,}987$.">
+  <span class="tag">Q4 · $f(4)$</span>
+  <div class="num-row"><label>$f(4) \approx$ <input type="text" autocomplete="off" aria-label="f4"></label> <button>Conferir</button></div>
+</div>
+
+<h3>Resolução completa (abra só depois de tentar)</h3>
+<div class="steps">
+<ol>
+  <li><strong>Dados:</strong> $N = 5$; $F(0) = 12$, $F(1) = 1 + j4$, $F(2) = -2 - j3$, $F(3) = -2 + j3$, $F(4) = 1 - j4$. Fórmula: $f(k) = \frac{1}{5}\sum_n F(n)(W^*)^{nk}$, com a tabela de $W^*$ da seção 1.</li>
+  <li><strong>Espelho:</strong> $F(4) = (1 + j4)^* = F(1)^*$ e $F(3) = (-2 - j3)^* = F(2)^*$. Então o $f$ é real e vale o atalho
+  $f(k) = \frac{1}{5}\big[12 + 2\,\text{Re}\big(F(1)(W^*)^{k}\big) + 2\,\text{Re}\big(F(2)(W^*)^{2k}\big)\big]$.</li>
+  <li><strong>$f(0)$</strong> = soma dos $F(n)$ dividida por 5 $= \frac{12 + 1 - 2 - 2 + 1}{5} = \frac{10}{5} = 2$. (As partes imaginárias $4 - 3 + 3 - 4$ dão zero.)</li>
+  <li><strong>$f(1)$:</strong> expoentes $1\cdot 1 = 1$ e $2\cdot 1 = 2$.
+  <div class="scroll-x"><table class="calc">
+  <thead><tr><th>$n$</th><th>$F(n) = a + jb$</th><th>expoente</th><th>$(W^*)^m = c + jd$</th><th>$ac - bd$</th></tr></thead>
+  <tbody>
+  <tr><td>1</td><td>$1 + j4$</td><td>1</td><td>$0{,}309 + j0{,}951$</td><td>$0{,}309 - 3{,}804 = -3{,}495$</td></tr>
+  <tr><td>2</td><td>$-2 - j3$</td><td>2</td><td>$-0{,}809 + j0{,}588$</td><td>$1{,}618 + 1{,}764 = 3{,}382$</td></tr>
+  </tbody>
+  <tfoot><tr><td colspan="4">soma</td><td>$-0{,}113$</td></tr></tfoot>
+  </table></div>
+  $f(1) = \frac{1}{5}\big[12 + 2\cdot(-0{,}113)\big] = \frac{11{,}774}{5} \approx 2{,}355$.</li>
+  <li><strong>$f(2)$:</strong> expoentes $1\cdot 2 = 2$ e $2\cdot 2 = 4$.
+  <div class="scroll-x"><table class="calc">
+  <thead><tr><th>$n$</th><th>$F(n) = a + jb$</th><th>expoente</th><th>$(W^*)^m = c + jd$</th><th>$ac - bd$</th></tr></thead>
+  <tbody>
+  <tr><td>1</td><td>$1 + j4$</td><td>2</td><td>$-0{,}809 + j0{,}588$</td><td>$-0{,}809 - 2{,}352 = -3{,}161$</td></tr>
+  <tr><td>2</td><td>$-2 - j3$</td><td>4</td><td>$0{,}309 - j0{,}951$</td><td>$-0{,}618 - 2{,}853 = -3{,}471$</td></tr>
+  </tbody>
+  <tfoot><tr><td colspan="4">soma</td><td>$-6{,}632$</td></tr></tfoot>
+  </table></div>
+  $f(2) = \frac{1}{5}\big[12 + 2\cdot(-6{,}632)\big] = \frac{-1{,}264}{5} \approx -0{,}253$.<br>
+  <span class="small muted">No $n = 2$: $b = -3$ e $d = -0{,}951$, então $bd = 2{,}853$ e $ac - bd = -0{,}618 - 2{,}853$.</span></li>
+  <li><strong>$f(3)$:</strong> expoentes $1\cdot 3 = 3$ e $2\cdot 3 = 6 \to 1$.
+  <div class="scroll-x"><table class="calc">
+  <thead><tr><th>$n$</th><th>$F(n) = a + jb$</th><th>expoente</th><th>$(W^*)^m = c + jd$</th><th>$ac - bd$</th></tr></thead>
+  <tbody>
+  <tr><td>1</td><td>$1 + j4$</td><td>3</td><td>$-0{,}809 - j0{,}588$</td><td>$-0{,}809 + 2{,}352 = 1{,}543$</td></tr>
+  <tr><td>2</td><td>$-2 - j3$</td><td>$6 \to 1$</td><td>$0{,}309 + j0{,}951$</td><td>$-0{,}618 + 2{,}853 = 2{,}235$</td></tr>
+  </tbody>
+  <tfoot><tr><td colspan="4">soma</td><td>$3{,}778$</td></tr></tfoot>
+  </table></div>
+  $f(3) = \frac{1}{5}\big[12 + 2\cdot 3{,}778\big] = \frac{19{,}556}{5} \approx 3{,}911$.</li>
+  <li><strong>$f(4)$:</strong> expoentes $1\cdot 4 = 4$ e $2\cdot 4 = 8 \to 3$.
+  <div class="scroll-x"><table class="calc">
+  <thead><tr><th>$n$</th><th>$F(n) = a + jb$</th><th>expoente</th><th>$(W^*)^m = c + jd$</th><th>$ac - bd$</th></tr></thead>
+  <tbody>
+  <tr><td>1</td><td>$1 + j4$</td><td>4</td><td>$0{,}309 - j0{,}951$</td><td>$0{,}309 + 3{,}804 = 4{,}113$</td></tr>
+  <tr><td>2</td><td>$-2 - j3$</td><td>$8 \to 3$</td><td>$-0{,}809 - j0{,}588$</td><td>$1{,}618 - 1{,}764 = -0{,}146$</td></tr>
+  </tbody>
+  <tfoot><tr><td colspan="4">soma</td><td>$3{,}967$</td></tr></tfoot>
+  </table></div>
+  $f(4) = \frac{1}{5}\big[12 + 2\cdot 3{,}967\big] = \frac{19{,}934}{5} \approx 3{,}987$.</li>
+  <li><strong>Resposta:</strong>
+  $$f \approx \big(2;\ 2{,}35;\ -0{,}25;\ 3{,}91;\ 3{,}99\big).$$
+  Com mais casas decimais em $W^*$: $(2;\ 2{,}3545;\ -0{,}2525;\ 3{,}9109;\ 3{,}9872)$. A diferença é só arredondamento, como o enunciado avisa.</li>
+  <li><strong>Conferência:</strong> a soma das amostras tem que dar $F(0)$ (linha 0 da DFT direta): $2 + 2{,}355 - 0{,}253 + 3{,}911 + 3{,}987 \approx 12$. Confere.</li>
+</ol>
+</div>
+
+<!-- ===================================================== -->
+<h2>6. Lembrar sem olhar</h2>
+
+<details class="recall"><summary>Qual a fórmula da DFT inversa? Onde entra o $1/N$?</summary>
+$f(k) = \frac{1}{N}\sum_{n=0}^{N-1} F(n)\,(W^*)^{nk}$, com $W^* = e^{+j2\pi/N}$. O $1/N$ multiplica a soma inteira.</details>
+
+<details class="recall"><summary>Quanto vale $(a + jb)(c + jd)$? E só a parte real?</summary>
+$(ac - bd) + j(ad + bc)$. Parte real: $ac - bd$.</details>
+
+<details class="recall"><summary>Quando posso usar “só a parte real, em pares”? Qual o fator na frente?</summary>
+Quando $F(N - n) = F(n)^*$ (o $f$ sai real). Cada par vira $2\,\text{Re}(\cdot)$; para $N = 5$: $f(k) = \frac{1}{5}\big[F(0) + 2\text{Re}(F(1)(W^*)^k) + 2\text{Re}(F(2)(W^*)^{2k})\big]$.</details>
+
+<details class="recall"><summary>Como conferir a resposta de uma DFT inversa?</summary>
+A soma das amostras $f(k)$ tem que dar $F(0)$.</details>
+
+<!-- ===================================================== -->
+<h2>Para ler</h2>
+<p><strong>Fonte principal:</strong> sua apostila <a href="../Conteudo/18-DFT.pdf">18-DFT.pdf</a>, página 14 (a inversa $W^{-1} = \frac{1}{N}W^*$ e a fórmula de $f(k)$). As páginas 21 e 22 mostram o que os $F(n)/N$ significam: são os $C_n$ do sinal.</p>
+<p><strong>Opcional (inglês):</strong> <a href="https://dspguide.com/ch8.htm">The Scientist and Engineer's Guide to DSP, cap. 8</a>, a parte “Synthesis, Calculating the Inverse DFT”, que mostra a inversa como soma de senoides.</p>
+<p><strong>Para consulta rápida:</strong> <a href="../reference/formulario.html">Formulário</a>, seção 8.</p>
+
+<div class="ask">
+<strong>Dúvida em algum passo?</strong> Pergunte para mim (o Claude) no chat, por exemplo: “por que (W*)⁴ é o conjugado de W*?” ou “e se o F da prova não tiver o espelho?”.
+<br><br>
+<strong>Ao terminar:</strong> anote o placar (canto de baixo da página). Com as Lições 7 e 8 você fecha a última questão, a Q1.
+</div>
+
+<nav class="nav pager" aria-label="Aula anterior e próxima"></nav>
+
+</main>
+</body>
+</html>

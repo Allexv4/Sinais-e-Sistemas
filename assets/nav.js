@@ -16,10 +16,10 @@
     { n: 3, q: "Q5", title: "Dos Cₙ de volta à série trigonométrica", file: "lessons/0003-dos-cn-de-volta-a-serie-trigonometrica.html" },
     { n: 4, q: "Q3 Q4", title: "Euler, círculo unitário e potências de W", file: "lessons/0004-euler-circulo-unitario-e-potencias-de-w.html" },
     { n: 5, q: "Q3", title: "DFT pela forma matricial", file: "lessons/0005-dft-pela-forma-matricial.html" },
-    { n: 6, q: "Q4", title: "DFT inversa" },
-    { n: 7, q: "Q1", title: "Funções par/ímpar e integração por partes" },
-    { n: 8, q: "Q1", title: "Cₙ de um sinal definido por partes" },
-    { n: 9, q: "Todas", title: "Simulado: as 5 questões sem consulta" }
+    { n: 6, q: "Q4", title: "DFT inversa", file: "lessons/0006-dft-inversa.html" },
+    { n: 7, q: "Q1", title: "Par, ímpar e as integrais da Q1", file: "lessons/0007-par-impar-e-integrais.html" },
+    { n: 8, q: "Q1", title: "Cₙ de um sinal definido por partes", file: "lessons/0008-cn-de-sinal-definido-por-partes.html" },
+    { n: 9, q: "Todas", title: "Simulado: as 5 questões sem consulta", file: "lessons/0009-simulado-das-5-questoes.html" }
   ];
   var DOCS = [
     { label: "Lista de questões", file: "Exercicios/questoes_sinais_e_sistemas.pdf" },
@@ -49,7 +49,7 @@
   function buildTopbar() {
     var bar = document.createElement("header");
     bar.className = "topbar";
-    var home = "index.html", form = "reference/formulario.html";
+    var home = "index.html", form = "reference/formulario.html", sol = "reference/resolucao-das-questoes.html";
     var lessonsLabel = current ? "Lição " + current.n : "Lições";
     var html =
       '<div class="inner">' +
@@ -59,6 +59,7 @@
           '<details class="drop"><summary class="tab' + (current ? " current" : "") + '">' + lessonsLabel + ' <span class="caret">▾</span></summary>' +
             '<div class="menu" role="menu"><p class="menu-h">Aulas</p>' + LESSONS.map(lessonItem).join("") + "</div></details>" +
           '<a class="tab' + (isHere(form) ? " current" : "") + '" href="' + href(form) + '">Formulário</a>' +
+          '<a class="tab' + (isHere(sol) ? " current" : "") + '" href="' + href(sol) + '">Resolução</a>' +
           '<details class="drop"><summary class="tab">Materiais <span class="caret">▾</span></summary>' +
             '<div class="menu" role="menu"><p class="menu-h">PDFs (abrem em outra aba)</p>' +
             DOCS.map(function (d) { return '<a class="item" target="_blank" rel="noopener" href="' + href(d.file) + '"><span class="ttl">' + esc(d.label) + "</span></a>"; }).join("") +

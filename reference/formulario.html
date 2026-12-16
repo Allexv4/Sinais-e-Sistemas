@@ -16,7 +16,7 @@
 
 <p class="kicker">Sinais e Sistemas · Referência</p>
 <h1>Formulário: o que usar e quando</h1>
-<p class="subtitle">Só o que já foi visto nas lições. Ele cresce a cada lição. Notação das apostilas: $j^2=-1$, sen, $\omega_0$, $T$.</p>
+<p class="subtitle">Tudo o que as 9 lições usam, em ordem. Notação das apostilas: $j^2=-1$, sen, $\omega_0$, $T$. As contas completas das 5 questões estão na <a href="resolucao-das-questoes.html">resolução</a>.</p>
 
 <h2>1. Período e frequência fundamental</h2>
 <p class="side">Lição 1 · apostila 1, p. 1–2 e 4</p>
@@ -140,6 +140,80 @@ $N = 5$: calcule $F(0), F(1), F(2)$; depois $F(3) = F(2)^*$ e $F(4) = F(1)^*$.
 
 <p>Expoentes reduzidos para $N = 5$: linha 1: $0,1,2,3,4$ · linha 2: $0,2,4,1,3$ · linha 3: $0,3,1,4,2$ · linha 4: $0,4,3,2,1$.</p>
 <p class="small muted">Organize cada $F(n)$ numa tabela: $k$ · $f(k)$ · expoente · $W^m$ · $f(k)W^m$, e some a última coluna (real com real, imaginário com imaginário).</p>
+
+<h2>8. DFT inversa</h2>
+<p class="side">Lição 6 · apostila DFT, p. 14</p>
+
+<div class="box"><span class="label">Definição</span>
+$$f(k) = \frac{1}{N}\sum_{n=0}^{N-1} F(n)\,(W^*)^{nk}, \qquad W^* = e^{+j2\pi/N}$$
+Mesma conta da direta, com $W^*$ no lugar de $W$ e $1/N$ multiplicando tudo. $\;f(0) = \frac{1}{N}\sum F(n)$.
+</div>
+
+<div class="box"><span class="label">Produto de complexos</span>
+$(a + jb)(c + jd) = (ac - bd) + j(ad + bc) \qquad \text{Re}\big[(a + jb)(c + jd)\big] = ac - bd$
+</div>
+
+<div class="box"><span class="label">Atalho (quando F(N−n) = F(n)*)</span>
+O $f$ sai real e cada par vira $2\,\text{Re}$. Para $N = 5$:
+$$f(k) = \frac{1}{5}\Big[F(0) + 2\,\text{Re}\big(F(1)(W^*)^{k}\big) + 2\,\text{Re}\big(F(2)(W^*)^{2k}\big)\Big]$$
+Expoentes $(n = 1, n = 2)$: $k = 1$: $(1, 2)$ · $k = 2$: $(2, 4)$ · $k = 3$: $(3, 1)$ · $k = 4$: $(4, 3)$.
+</div>
+
+<div class="scroll-x"><table>
+<thead><tr><th>$N = 5$</th><th>$(W^*)^1$</th><th>$(W^*)^2$</th><th>$(W^*)^3$</th><th>$(W^*)^4$</th></tr></thead>
+<tbody><tr><td></td><td>$0{,}309 + j0{,}951$</td><td>$-0{,}809 + j0{,}588$</td><td>$-0{,}809 - j0{,}588$</td><td>$0{,}309 - j0{,}951$</td></tr></tbody>
+</table></div>
+<p class="small muted">$N = 4$: $W^* = j$, potências $1, j, -1, -j$. Conferência: $\sum_k f(k) = F(0)$. Trocar $W$ por $W^*$ por engano devolve $f(N - k)$ no lugar de $f(k)$.</p>
+
+<h2>9. Par, ímpar e integrais</h2>
+<p class="side">Lição 7 · apostila 1, p. 3, 9–10</p>
+
+<div class="box"><span class="label">Simetria</span>
+Par: $f(-t) = f(t)$ (constante, $t^2$, $\cos$). Ímpar: $f(-t) = -f(t)$ ($t$, $t^3$, $\sen$).<br>
+par × par = par · ímpar × ímpar = par · par × ímpar = ímpar.<br>
+$\int_{-a}^{a}\text{ímpar} = 0 \qquad \int_{-a}^{a}\text{par} = 2\int_0^a\text{par}$
+</div>
+
+<table>
+<thead><tr><th class="l">$g(t)$</th><th class="l">primitiva $G(t)$</th></tr></thead>
+<tbody>
+<tr><td class="l">$c$</td><td class="l">$c\,t$</td></tr>
+<tr><td class="l">$t$</td><td class="l">$t^2/2$</td></tr>
+<tr><td class="l">$\cos(at)$</td><td class="l">$\sen(at)/a$</td></tr>
+<tr><td class="l">$\sen(at)$</td><td class="l">$-\cos(at)/a$</td></tr>
+<tr><td class="l">$t\,\sen(at)$</td><td class="l">$-\dfrac{t\cos(at)}{a} + \dfrac{\sen(at)}{a^2}$</td></tr>
+</tbody>
+</table>
+<p class="small muted">$\int_a^b g\,dt = G(b) - G(a)$. Para $n$ inteiro: $\cos(n\pi) = (-1)^n$ e $\sen(n\pi) = 0$.</p>
+
+<div class="box"><span class="label">Atalho da série (L = T/2)</span>
+$$\int_0^{L} t\,\sen\!\Big(\frac{n\pi t}{L}\Big)dt = -\frac{L^2(-1)^n}{n\pi}$$
+</div>
+
+<h2>10. Coeficientes por integral e $C_n$ de um sinal dado num período</h2>
+<p class="side">Lição 8 · apostila 1, p. 7–8 e 10</p>
+
+<div class="box"><span class="label">Fórmulas gerais</span>
+$$a_0 = \frac{1}{T}\int_{-T/2}^{T/2} f\,dt \qquad a_n = \frac{2}{T}\int_{-T/2}^{T/2} f\cos(n\omega_0 t)\,dt \qquad b_n = \frac{2}{T}\int_{-T/2}^{T/2} f\,\sen(n\omega_0 t)\,dt$$
+</div>
+
+<div class="scroll-x"><table>
+<thead><tr><th class="l">Se $f$ é…</th><th class="l">zera</th><th class="l">sobra</th></tr></thead>
+<tbody>
+<tr><td class="l">ímpar</td><td class="l">$a_0 = a_n = 0$</td><td class="l">$b_n = \frac{4}{T}\int_0^{T/2} f\,\sen(n\omega_0 t)\,dt$</td></tr>
+<tr><td class="l">par</td><td class="l">$b_n = 0$</td><td class="l">$a_0 = \frac{2}{T}\int_0^{T/2} f\,dt$, $\;a_n = \frac{4}{T}\int_0^{T/2} f\cos(n\omega_0 t)\,dt$</td></tr>
+</tbody>
+</table></div>
+
+<div class="box"><span class="label">Receita da Q1</span>
+<ol style="margin:.3rem 0">
+  <li>$T$ (do $f(t + T) = f(t)$) e $\omega_0 = 2\pi/T$.</li>
+  <li>Simetria: teste $f(-t)$ e zere o que der.</li>
+  <li>Integral pela tabela; vários pedaços no intervalo = uma integral por pedaço.</li>
+  <li>$C_0 = a_0$, $C_n = \frac{a_n - jb_n}{2}$ (ímpar: $C_n = -j\,b_n/2$).</li>
+</ol>
+Q1: $f = -t$ em $(-3, 3)$, $T = 6$: $b_n = \frac{6(-1)^n}{n\pi}$ e $C_n = \frac{j3(-1)^{n+1}}{n\pi}$, $C_0 = 0$.
+</div>
 
 </main>
 </body>

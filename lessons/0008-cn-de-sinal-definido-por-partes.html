@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lição 8 · Cₙ de um sinal definido por partes</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/course.js"></script>
+<script defer src="../assets/plot.js"></script>
+<script defer src="../assets/nav.js"></script>
+</head>
+<body>
+<main>
+
+<p class="kicker">Sinais e Sistemas · Lição 8 de 9 · cerca de 25 min</p>
+<h1>O espectro $C_n$ de um sinal definido por partes</h1>
+<p class="subtitle">Ler o gráfico, olhar a simetria, uma integral, e o caminho $b_n \to C_n$ que você já conhece da Lição 2.</p>
+
+<div class="goal">
+  <strong>Ao final desta lição você vai conseguir:</strong>
+  <ul>
+    <li>ler um sinal dado “num período” e achar $T$ e $\omega_0$;</li>
+    <li>seguir a receita: simetria, $b_n$ por integral e depois $C_n = \frac{a_n - jb_n}{2}$;</li>
+    <li>escrever o $C_n$ como fórmula em $n$.</li>
+  </ul>
+  <p style="margin:.6rem 0 0"><span class="exam">Q1</span> No fim desta página você <strong>resolve a Questão 1 inteira</strong>. É a última das cinco.</p>
+</div>
+
+<!-- ===================================================== -->
+<h2>0. Aquecimento: Lições 7 e 6</h2>
+
+<div class="ex mcq">
+  <span class="tag">Aquecimento 1 · Lição 7</span>
+  <p class="prompt">Se $f$ é ímpar, qual é a fórmula do $b_n$?</p>
+  <div class="opts one">
+    <button data-fb="Com metade do intervalo (de 0 a $T/2$), o fator dobra: é $\frac{4}{T}$, não $\frac{2}{T}$.">$b_n = \frac{2}{T}\int_0^{T/2} f(t)\sen(n\omega_0 t)\,dt$</button>
+    <button data-fb="Essa é a do $a_n$ quando $f$ é <em>par</em>. No ímpar, o $a_n$ é zero e o $b_n$ usa seno.">$b_n = \frac{4}{T}\int_0^{T/2} f(t)\cos(n\omega_0 t)\,dt$</button>
+    <button data-correct data-fb="$f\cdot\sen$ é par (ímpar × ímpar), então a integral de $-T/2$ a $T/2$ vira o dobro da metade: $\frac{2}{T}\cdot 2 = \frac{4}{T}$.">$b_n = \frac{4}{T}\int_0^{T/2} f(t)\sen(n\omega_0 t)\,dt$</button>
+    <button data-fb="$b_n = 0$ é o caso de $f$ <em>par</em>. No ímpar, quem zera são $a_0$ e $a_n$.">$b_n = 0$</button>
+  </div>
+</div>
+
+<div class="ex num" data-answer="4/pi" data-traps='[["-4/pi","Sinal: (−1)¹ = −1, e o menos da fórmula com esse −1 dá +: −4·(−1)/π = +4/π."],["2/pi","No atalho é L² = 4, não L = 2."],["4","Faltou dividir por nπ = π."]]' data-right="Atalho com $L = 2$ e $n = 1$: $-\frac{L^2(-1)^1}{\pi} = \frac{4}{\pi} \approx 1{,}273$.">
+  <span class="tag">Aquecimento 2 · Lição 7</span>
+  <p class="prompt">Quanto vale $\int_0^2 t\,\sen(\pi t/2)\,dt$?</p>
+  <div class="num-row"><label>$=$ <input type="text" autocomplete="off" aria-label="integral"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="1.5" data-traps='[["6","Faltou dividir por N = 4."],["2","Some os quatro F(n): 6 + (1 + j) − 2 + (1 − j) = 6. Depois divida por 4."]]' data-right="$f(0) = \frac{1}{4}\big[6 + (1 + j) - 2 + (1 - j)\big] = \frac{6}{4} = 1{,}5$.">
+  <span class="tag">Aquecimento 3 · Lição 6</span>
+  <p class="prompt">Com $N = 4$ e $F = (6,\ 1 + j,\ -2,\ 1 - j)$, quanto vale $f(0)$ na DFT inversa?</p>
+  <div class="num-row"><label>$f(0) =$ <input type="text" autocomplete="off" aria-label="f0"></label> <button>Conferir</button></div>
+</div>
+
+<!-- ===================================================== -->
+<h2>1. Lendo o enunciado da Questão 1</h2>
+
+<p><span class="exam">Q1</span> <em>Obtenha o espectro de Fourier ($C_n$) para o sinal $f(t) = -t$, $-3 &lt; t &lt; 3$, e $f(t + 6) = f(t)$. Dica: note que $f$ é ímpar.</em></p>
+
+<p>O enunciado tem duas partes:</p>
+<ul>
+  <li>“$f(t) = -t$, $-3 &lt; t &lt; 3$”: a fórmula do sinal <strong>num período</strong>, uma reta descendo de $3$ até $-3$;</li>
+  <li>“$f(t + 6) = f(t)$”: esse pedaço <strong>se repete a cada 6</strong>. Então $T = 6$, que é o tamanho do intervalo de $-3$ a $3$.</li>
+</ul>
+
+<figure class="figure" id="fig-q1">
+  <figcaption>O sinal da Questão 1: a reta $-t$ entre $-3$ e $3$, copiada a cada 6 segundos. É um “dente de serra” descendo, parecido com o da apostila 2, p. 9 (lá ele sobe).</figcaption>
+</figure>
+
+<div class="ex num" data-answer="6" data-traps='[["3","De −3 até 3 são 6 unidades, e o enunciado confirma: f(t + 6) = f(t)."]]' data-right="$T = 6$: o pedaço vai de $-3$ a $3$ e se repete a cada 6.">
+  <span class="tag">Exercício 1</span>
+  <div class="num-row"><label>$T =$ <input type="text" autocomplete="off" aria-label="T"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="pi/3" data-traps='[["2pi/3","Você usou T = 3. O período é 6."],["6","Esse é o T. ω₀ = 2π/T."]]' data-right="$\omega_0 = \frac{2\pi}{6} = \frac{\pi}{3} \approx 1{,}047$ rad/s.">
+  <span class="tag">Exercício 2</span>
+  <div class="num-row"><label>$\omega_0 =$ <input type="text" autocomplete="off" aria-label="omega0"></label> <button>Conferir</button></div>
+</div>
+
+<p class="side">“Definido por partes” quer dizer que, dentro de um período, a fórmula pode mudar de um pedaço para outro (exemplo na seção 4). Na Questão 1 há um pedaço só.</p>
+
+<!-- ===================================================== -->
+<h2>2. A receita</h2>
+
+<div class="box"><span class="label">Espectro Cₙ de um sinal dado num período</span>
+<ol style="margin:.3rem 0">
+  <li><strong>Período e frequência:</strong> $T$ e $\omega_0 = 2\pi/T$.</li>
+  <li><strong>Simetria:</strong> teste $f(-t)$. Se for ímpar: $a_0 = 0$, $a_n = 0$ e $b_n = \frac{4}{T}\int_0^{T/2} f(t)\sen(n\omega_0 t)\,dt$.</li>
+  <li><strong>A integral:</strong> pela tabela da Lição 7; simplifique com $\cos(n\pi) = (-1)^n$ e $\sen(n\pi) = 0$.</li>
+  <li><strong>Para $C_n$:</strong> $C_0 = a_0$ e $C_n = \frac{a_n - jb_n}{2}$ (Lição 2). Se $a_n = 0$: $C_n = -j\,\frac{b_n}{2}$.</li>
+</ol>
+</div>
+
+<div class="why"><p style="margin:.2rem 0">As fórmulas de $a_0$, $a_n$, $b_n$ por integral (apostila 1, p. 7–8) servem para qualquer sinal periódico, não só para somas de senos e cossenos como na Questão 2. A simetria (apostila 1, p. 10) elimina duas das três integrais, e a conversão para $C_n$ é a mesma da Lição 2.</p></div>
+
+<p class="side">A apostila 2 (p. 10) calcula o $C_n$ do dente de serra direto pela integral $C_n = \frac{1}{T}\int f(t)\,e^{-jn\omega_0 t}\,dt$. O resultado é o mesmo; pelo $b_n$ as integrais são só de números reais, e a dica do enunciado já elimina duas delas.</p>
+
+<!-- ===================================================== -->
+<h2>3. Exemplo resolvido: $f(t) = t$, $-\pi &lt; t &lt; \pi$</h2>
+
+<p>Mesma forma da Questão 1, com outros números: $f(t) = t$ para $-\pi &lt; t &lt; \pi$, e $f(t + 2\pi) = f(t)$.</p>
+
+<div class="worked">
+<ol>
+  <li><strong>Período:</strong> o pedaço vai de $-\pi$ a $\pi$, então $T = 2\pi$ e $\omega_0 = \frac{2\pi}{2\pi} = 1$.</li>
+  <li><strong>Simetria:</strong> $f(-t) = -t = -f(t)$, ímpar. Então $a_0 = 0$, $a_n = 0$ e
+  $b_n = \frac{4}{2\pi}\int_0^{\pi} t\,\sen(nt)\,dt$.</li>
+  <li><strong>Integral:</strong> atalho da Lição 7 com $L = \pi$: $\int_0^{\pi} t\,\sen(nt)\,dt = -\frac{\pi^2(-1)^n}{n\pi} = -\frac{\pi(-1)^n}{n}$.</li>
+  <li><strong>$b_n$:</strong> $\frac{4}{2\pi}\cdot\Big(-\frac{\pi(-1)^n}{n}\Big) = -\frac{2(-1)^n}{n}$.</li>
+  <li><strong>$C_n$:</strong> $-j\,\frac{b_n}{2} = -j\cdot\Big(-\frac{(-1)^n}{n}\Big) = \frac{j(-1)^n}{n}$ para $n \ne 0$, e $C_0 = a_0 = 0$.</li>
+  <li><strong>Conferência com números:</strong> $C_1 = -j$, $C_2 = j\,0{,}5$, $C_3 \approx -j\,0{,}333$. Todos imaginários puros, como deve ser para um sinal real e ímpar (só tem $b_n$).</li>
+</ol>
+</div>
+
+<!-- ===================================================== -->
+<h2>4. Um sinal com dois pedaços</h2>
+
+<p>Uma variação “por partes” de verdade: $f(t) = -1$ para $-1 &lt; t &lt; 0$, $f(t) = 1$ para $0 &lt; t &lt; 1$, e $f(t + 2) = f(t)$. É uma onda quadrada. A da apostila 1, p. 11, é parecida, mas par ($T = 4$), e por isso lá sobra o $a_n$ em vez do $b_n$.</p>
+
+<div class="ex mcq">
+  <span class="tag">Exercício 3</span>
+  <p class="prompt">Esse sinal é:</p>
+  <div class="opts two">
+    <button data-fb="Teste com $t = 0{,}5$: $f(0{,}5) = 1$ e $f(-0{,}5) = -1 = -f(0{,}5)$. Isso é uma das duas simetrias.">nem par nem ímpar</button>
+    <button data-fb="Se fosse par, $f(-0{,}5)$ seria igual a $f(0{,}5) = 1$. Mas vale $-1$.">par</button>
+    <button data-fb="Só o sinal zero é as duas coisas. Teste $f(-0{,}5)$ contra $f(0{,}5)$.">par e ímpar</button>
+    <button data-correct data-fb="O lado esquerdo ($-1$) é o direito ($1$) de cabeça para baixo: $f(-t) = -f(t)$.">ímpar</button>
+  </div>
+</div>
+
+<div class="ex num" data-answer="pi" data-traps='[["2","Esse é o período T. ω₀ = 2π/T."],["2pi","ω₀ = 2π/T = 2π/2."]]' data-right="$T = 2$ (de $-1$ a $1$), então $\omega_0 = \frac{2\pi}{2} = \pi$.">
+  <span class="tag">Exercício 4</span>
+  <div class="num-row"><label>$\omega_0 =$ <input type="text" autocomplete="off" aria-label="omega0"></label> <button>Conferir</button></div>
+</div>
+
+<p>Como é ímpar, $b_n = \frac{4}{T}\int_0^{T/2} f\,\sen(n\omega_0 t)\,dt$, e de $0$ até $T/2 = 1$ o sinal vale $1$. Só esse pedaço entra:</p>
+$$b_n = \frac{4}{2}\int_0^{1} 1\cdot\sen(n\pi t)\,dt = 2\Big[-\frac{\cos(n\pi t)}{n\pi}\Big]_0^1 = 2\cdot\frac{-\cos(n\pi) + \cos 0}{n\pi} = \frac{2\big(1 - (-1)^n\big)}{n\pi}$$
+<p class="small muted">Quando há mais de um pedaço dentro do intervalo da integral, ela é quebrada em uma integral por pedaço, cada uma com a fórmula daquele pedaço. É o que a apostila 1 faz na p. 11: $a_n = \int_0^1 1\cdot\cos(\dots)\,dt + \int_1^2 (-1)\cos(\dots)\,dt$.</p>
+
+<div class="ex num" data-answer="4/pi" data-traps='[["2/pi","Você usou 2/T no lugar de 4/T. Com metade do intervalo, o fator é 4/T = 2."],["0","Para n = 1: 1 − (−1)¹ = 1 + 1 = 2. Então b₁ = 2·2/π."],["-4/pi","Confira o sinal: −cos(π) + cos(0) = 1 + 1 = 2, positivo."]]' data-right="$b_1 = \frac{2(1 - (-1))}{\pi} = \frac{4}{\pi} \approx 1{,}273$.">
+  <span class="tag">Exercício 5</span>
+  <div class="num-row"><label>$b_1 =$ <input type="text" autocomplete="off" aria-label="b1"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="0" data-traps='[["2/pi","Para n = 2: 1 − (−1)² = 1 − 1 = 0. Todos os bₙ de n par são zero."],["4/pi","Esse é o b₁. Para n = 2, (−1)² = +1 e o parêntese zera."]]' data-right="$b_2 = \frac{2(1 - 1)}{2\pi} = 0$. Nesta onda quadrada, só os harmônicos ímpares aparecem.">
+  <span class="tag">Exercício 6</span>
+  <div class="num-row"><label>$b_2 =$ <input type="text" autocomplete="off" aria-label="b2"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="-2j/pi" data-traps='[["2j/pi","Sinal: Cₙ = −j·bₙ/2. Com b₁ positivo, C₁ tem parte imaginária negativa."],["4/pi","Esse é o b₁. Falta converter: C₁ = (a₁ − jb₁)/2."],["-4j/pi","Faltou dividir por 2."]]' data-right="$C_1 = \frac{a_1 - jb_1}{2} = \frac{0 - j\,4/\pi}{2} = -j\frac{2}{\pi} \approx -j0{,}637$.">
+  <span class="tag">Exercício 7</span>
+  <p class="prompt">Agora o espectro: quanto vale $C_1$? (Pode digitar <code>-2j/pi</code>.)</p>
+  <div class="num-row"><label>$C_1 =$ <input type="text" autocomplete="off" aria-label="C1"></label> <button>Conferir</button></div>
+</div>
+
+<!-- ===================================================== -->
+<h2>5. Desafio: a Questão 1 inteira</h2>
+
+<p><span class="exam">Q1</span> <em>Obtenha o espectro de Fourier ($C_n$) para $f(t) = -t$, $-3 &lt; t &lt; 3$, e $f(t + 6) = f(t)$.</em></p>
+<p>Faça no papel, seguindo a receita da seção 2. Use a integral do desafio da Lição 7: $\int_0^3 t\,\sen(n\pi t/3)\,dt = -\frac{9(-1)^n}{n\pi}$. Cuidado com o sinal de menos do $-t$. Depois confira:</p>
+
+<div class="ex num" data-answer="-6/pi" data-traps='[["6/pi","Faltou o menos do −t: bₙ = (4/6)∫(−t)sen… = −(2/3)·∫t·sen…"],["-3/pi","Você usou 2/T. Com o intervalo de 0 a 3, o fator é 4/T = 4/6."],["-9/pi","Faltou multiplicar pelo fator 4/T = 2/3."]]' data-right="$b_1 = -\frac{2}{3}\cdot\frac{9}{\pi} = -\frac{6}{\pi} \approx -1{,}910$.">
+  <span class="tag">Q1 · $b_1$</span>
+  <div class="num-row"><label>$b_1 =$ <input type="text" autocomplete="off" aria-label="b1"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="3/pi" data-traps='[["-3/pi","Para n = 2, (−1)² = +1: a integral é −9/(2π), e −(2/3)·(−9/(2π)) = +3/π."],["6/pi","O n = 2 vai no denominador: 6(−1)²/(2π) = 3/π."]]' data-right="$b_2 = -\frac{2}{3}\cdot\Big(-\frac{9}{2\pi}\Big) = \frac{3}{\pi} \approx 0{,}955$.">
+  <span class="tag">Q1 · $b_2$</span>
+  <div class="num-row"><label>$b_2 =$ <input type="text" autocomplete="off" aria-label="b2"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="3j/pi" data-traps='[["-3j/pi","Sinal: C₁ = −j·b₁/2 = −j·(−6/π)/2 = +j3/π."],["-6/pi","Esse é o b₁. Falta converter: C₁ = (a₁ − jb₁)/2."],["6j/pi","Faltou dividir por 2."]]' data-right="$C_1 = -j\,\frac{b_1}{2} = -j\cdot\Big(-\frac{3}{\pi}\Big) = j\frac{3}{\pi} \approx j0{,}955$.">
+  <span class="tag">Q1 · $C_1$</span>
+  <div class="num-row"><label>$C_1 =$ <input type="text" autocomplete="off" aria-label="C1"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="-3j/(2pi)" data-traps='[["3j/(2pi)","Sinal: b₂ é positivo, então C₂ = −j·b₂/2 tem parte imaginária negativa."],["3/pi","Esse é o b₂. Falta converter: C₂ = −j·b₂/2."],["-3j/pi","Faltou dividir por 2."]]' data-right="$C_2 = -j\,\frac{b_2}{2} = -j\,\frac{3}{2\pi} \approx -j0{,}477$.">
+  <span class="tag">Q1 · $C_2$</span>
+  <div class="num-row"><label>$C_2 =$ <input type="text" autocomplete="off" aria-label="C2"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex mcq">
+  <span class="tag">Q1 · fórmula de $C_n$</span>
+  <p class="prompt">Qual é o espectro, para $n \ne 0$ (e $C_0 = 0$)?</p>
+  <div class="opts two">
+    <button data-fb="Faltou dividir o $b_n$ por 2: $C_n = -j\,b_n/2$.">$C_n = \dfrac{j\,6\,(-1)^{n+1}}{n\pi}$</button>
+    <button data-correct data-fb="$C_n = -j\frac{b_n}{2} = -j\frac{3(-1)^n}{n\pi} = \frac{j3(-1)^{n+1}}{n\pi}$. As duas formas são iguais, porque $-(-1)^n = (-1)^{n+1}$.">$C_n = \dfrac{j\,3\,(-1)^{n+1}}{n\pi}$</button>
+    <button data-fb="Sinal: com $n = 1$ tem que dar $C_1 = +j3/\pi$ (você conferiu acima).">$C_n = \dfrac{-j\,3\,(-1)^{n+1}}{n\pi}$</button>
+    <button data-fb="Faltou o $j$: o $b_n$ vai para a parte imaginária.">$C_n = \dfrac{3\,(-1)^{n+1}}{n\pi}$</button>
+  </div>
+</div>
+
+<h3>Resolução completa (abra só depois de tentar)</h3>
+<div class="steps">
+<ol>
+  <li><strong>Período:</strong> o pedaço $-t$ vai de $-3$ a $3$ e $f(t + 6) = f(t)$, então $T = 6$ e $\omega_0 = \frac{2\pi}{6} = \frac{\pi}{3}$ rad/s.</li>
+  <li><strong>Simetria:</strong> $f(-t) = -(-t) = t = -f(t)$, então $f$ é ímpar (a dica do enunciado). Por isso $a_0 = 0$ e $a_n = 0$ ($f$ e $f\cos$ são ímpares, e a integral de ímpar de $-3$ a $3$ é zero). Sobra
+  $$b_n = \frac{4}{T}\int_0^{T/2} f(t)\sen(n\omega_0 t)\,dt = \frac{4}{6}\int_0^{3}(-t)\,\sen\!\Big(\frac{n\pi t}{3}\Big)dt = -\frac{2}{3}\int_0^{3} t\,\sen\!\Big(\frac{n\pi t}{3}\Big)dt.$$</li>
+  <li><strong>A integral</strong> (Lição 7, com $a = \frac{n\pi}{3}$): primitiva $-\frac{t\cos(at)}{a} + \frac{\sen(at)}{a^2}$.<br>
+  Em $t = 3$: $-\frac{3\cos(n\pi)}{a} + \frac{\sen(n\pi)}{a^2} = -\frac{3(-1)^n}{a} = -\frac{3(-1)^n\cdot 3}{n\pi} = -\frac{9(-1)^n}{n\pi}$. Em $t = 0$: $0$.<br>
+  Então $\int_0^3 t\,\sen\!\big(\frac{n\pi t}{3}\big)dt = -\frac{9(-1)^n}{n\pi}$.</li>
+  <li><strong>$b_n$:</strong> $-\frac{2}{3}\cdot\Big(-\frac{9(-1)^n}{n\pi}\Big) = \frac{6(-1)^n}{n\pi}$. Valores: $b_1 = -\frac{6}{\pi} \approx -1{,}910$, $b_2 = \frac{3}{\pi} \approx 0{,}955$, $b_3 = -\frac{2}{\pi} \approx -0{,}637$.</li>
+  <li><strong>$C_n$:</strong> $C_0 = a_0 = 0$ e, para $n \ge 1$, $C_n = \frac{a_n - jb_n}{2} = -j\,\frac{b_n}{2} = -j\,\frac{3(-1)^n}{n\pi} = \frac{j\,3\,(-1)^{n+1}}{n\pi}$.</li>
+  <li><strong>Resposta:</strong>
+  $$C_0 = 0, \qquad C_n = \frac{j\,3\,(-1)^{n+1}}{n\pi}\quad (n \ne 0)$$
+  Em números: $C_1 = j\frac{3}{\pi} \approx j0{,}955$, $C_2 = -j\frac{3}{2\pi} \approx -j0{,}477$, $C_3 = j\frac{1}{\pi} \approx j0{,}318$. A mesma fórmula vale para $n$ negativo: $C_{-1} = -j\frac{3}{\pi} = C_1^*$, como manda $C_{-n} = C_n^*$.</li>
+  <li><strong>Conferências:</strong> todos os $C_n$ são imaginários puros (sinal real e ímpar só tem $b_n$); o módulo cai como $1/n$, como no dente de serra da apostila 2, p. 11; e o $C_0 = 0$ é a média do sinal, que é zero porque a reta tem tanto acima quanto abaixo do eixo.</li>
+</ol>
+</div>
+
+<!-- ===================================================== -->
+<h2>6. A série refaz o sinal</h2>
+
+<p>Com os $b_n$ da Questão 1, a série trigonométrica é $f(t) = \sum_{n\ge 1} \frac{6(-1)^n}{n\pi}\sen\!\big(\frac{n\pi t}{3}\big)$. Veja o que acontece somando cada vez mais termos:</p>
+
+<figure class="figure" id="fig-soma">
+  <figcaption>Com 1 termo é só uma senoide. Com 3 já aparece a rampa. Com 20 fica quase igual ao dente de serra. Nos saltos ($t = \pm 3$) a soma passa pelo meio, no zero.</figcaption>
+</figure>
+
+<!-- ===================================================== -->
+<h2>7. Lembrar sem olhar</h2>
+
+<details class="recall"><summary>Num enunciado “$f(t) = \dots$, $-a &lt; t &lt; a$, e $f(t + T) = f(t)$”, de onde sai o período?</summary>
+Do $f(t + T) = f(t)$; o intervalo do pedaço tem o mesmo tamanho $T = 2a$.</details>
+
+<details class="recall"><summary>Quais são os quatro passos da receita?</summary>
+1) $T$ e $\omega_0$; 2) simetria (ímpar: $a_0 = a_n = 0$); 3) $b_n = \frac{4}{T}\int_0^{T/2} f\,\sen(n\omega_0 t)\,dt$; 4) $C_0 = a_0$, $C_n = \frac{a_n - jb_n}{2}$.</details>
+
+<details class="recall"><summary>Qual o $C_n$ da Questão 1?</summary>
+$C_0 = 0$ e $C_n = \frac{j3(-1)^{n+1}}{n\pi}$ para $n \ne 0$.</details>
+
+<!-- ===================================================== -->
+<h2>Para ler</h2>
+<p><strong>Fonte principal:</strong> sua apostila <a href="../Conteudo/15-sfourier1.pdf">15-sfourier1.pdf</a>, páginas 7, 8 e 10 (fórmulas de $a_0$, $a_n$, $b_n$ e a versão para $f$ ímpar) e páginas 11 a 14 (exemplos resolvidos de onda quadrada e triangular). Na <a href="../Conteudo/15-sfourier2.pdf">15-sfourier2.pdf</a>, páginas 9 a 11: o $C_n$ de um dente de serra, calculado direto pela exponencial.</p>
+<p><strong>Para consulta rápida:</strong> <a href="../reference/formulario.html">Formulário</a>, seção 10, e a <a href="../reference/resolucao-das-questoes.html">resolução das 5 questões</a>.</p>
+
+<div class="ask">
+<strong>Dúvida em algum passo?</strong> Pergunte para mim (o Claude) no chat, por exemplo: “e se o sinal fosse par?” ou “como seria com $f(t) = t^2$?”.
+<br><br>
+<strong>Ao terminar:</strong> anote o placar. Falta só a Lição 9: o simulado com as cinco questões, sem consulta.
+</div>
+
+<nav class="nav pager" aria-label="Aula anterior e próxima"></nav>
+
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  /* f(t) = −t em (−3, 3), repetido a cada 6 */
+  function serra(t) { var u = ((t + 3) % 6 + 6) % 6 - 3; return -u; }
+  function soma(K) {
+    return function (t) {
+      var s = 0;
+      for (var n = 1; n <= K; n++) s += 6 * Math.pow(-1, n) / (n * Math.PI) * Math.sin(n * Math.PI * t / 3);
+      return s;
+    };
+  }
+  SSPlot.stack(document.getElementById("fig-q1"), {
+    aria: "Dente de serra descendo: a reta −t vai de 3 a −3 entre t = −3 e t = 3 e se repete a cada 6, de t = −9 a 9.",
+    x: [-9, 9],
+    xticks: [-9, -6, -3, 0, 3, 6, 9],
+    xlabel: "t (s)",
+    panels: [{ label: "f(t)", fn: serra, y: [-3.6, 3.6], yticks: [-3, 0, 3] }],
+    refs: [{ x: -3, label: "um período: de −3" }, { x: 3, label: "até 3 (T = 6)" }]
+  });
+  SSPlot.stack(document.getElementById("fig-soma"), {
+    aria: "Quatro painéis de t = −9 a 9: o dente de serra da Questão 1 e as somas da série com 1, 3 e 20 termos, cada vez mais parecidas com ele.",
+    x: [-9, 9],
+    xticks: [-9, -6, -3, 0, 3, 6, 9],
+    xlabel: "t (s)",
+    panels: [
+      { label: "f(t): o dente de serra", fn: serra, y: [-3.8, 3.8], yticks: [-3, 0, 3] },
+      { label: "soma com 1 termo", fn: soma(1), y: [-3.8, 3.8], yticks: [-3, 0, 3] },
+      { label: "soma com 3 termos", fn: soma(3), y: [-3.8, 3.8], yticks: [-3, 0, 3] },
+      { label: "soma com 20 termos", fn: soma(20), y: [-3.8, 3.8], yticks: [-3, 0, 3] }
+    ]
+  });
+});
+</script>
+</body>
+</html>

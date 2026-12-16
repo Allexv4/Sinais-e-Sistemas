@@ -266,6 +266,22 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--link); outl
   box-shadow: 0 1px 6px rgba(0,0,0,.08);
 }
 
+/* cronômetro do simulado (course.js) */
+.timer {
+  font-family: var(--sans);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .6rem;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: .6rem .9rem;
+  margin: 1.2rem 0;
+}
+.timer .clock { font-size: 1.7rem; font-variant-numeric: tabular-nums; min-width: 5ch; }
+.timer.over .clock { color: var(--bad); }
+.timer .timer-msg { font-size: .85rem; color: var(--bad); }
+
 /* lembrar sem olhar */
 details.recall {
   border: 1px dashed var(--ink-2);
@@ -412,7 +428,7 @@ a.item:hover { background: var(--soft); color: var(--link); }
   main > * { max-width: none; }
   .side { float: none; width: auto; margin: .4rem 0; display: block; border-left: 1px solid #999; padding-left: .6rem; }
   .steps li.js-hidden { display: list-item !important; }
-  .steps .controls, .num-row button, .score, .readout, .fb, .topbar, .pager { display: none !important; }
+  .steps .controls, .num-row button, .score, .readout, .fb, .topbar, .pager, .timer { display: none !important; }
   .num-row input { border: 0; border-bottom: 1px solid #000; border-radius: 0; }
   details.recall { break-inside: avoid; }
   details.recall > *:not(summary) { display: block; }

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lição 7 · Par, ímpar e as integrais da Q1</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/course.js"></script>
+<script defer src="../assets/plot.js"></script>
+<script defer src="../assets/nav.js"></script>
+</head>
+<body>
+<main>
+
+<p class="kicker">Sinais e Sistemas · Lição 7 de 9 · cerca de 30 min</p>
+<h1>Par, ímpar e as integrais da Questão 1</h1>
+<p class="subtitle">Antes de integrar, olhe a simetria: na Questão 1, duas das três integrais dão zero sem conta nenhuma.</p>
+
+<div class="goal">
+  <strong>Ao final desta lição você vai conseguir:</strong>
+  <ul>
+    <li>dizer se um sinal (ou um produto de sinais) é par ou ímpar;</li>
+    <li>calcular integrais simples com uma tabela de primitivas;</li>
+    <li>usar a simetria para zerar integrais em intervalos simétricos;</li>
+    <li>calcular $\int_0^3 t\,\sen(n\pi t/3)\,dt$, a integral que a Questão 1 pede.</li>
+  </ul>
+  <p style="margin:.6rem 0 0"><span class="exam">Q1</span> Esta lição prepara as ferramentas. A Lição 8 junta tudo e <strong>resolve a Questão 1</strong>.</p>
+</div>
+
+<!-- ===================================================== -->
+<h2>0. Aquecimento: Lições 6, 1 e 2</h2>
+
+<div class="ex num" data-answer="3+j" data-traps='[["1+j","O termo (−j)(j) = −j² = +1, não −1. A parte real é 2 + 1 = 3."],["2-j","São quatro produtos (cada termo com cada termo): 2 + j2 − j − j²."],["3-j","Confira a parte imaginária: j2 − j = +j."]]' data-right="$(2 - j)(1 + j) = 2 + j2 - j - j^2 = 2 + 1 + j = 3 + j$.">
+  <span class="tag">Aquecimento 1 · Lição 6</span>
+  <p class="prompt">Quanto vale $(2 - j)(1 + j)$?</p>
+  <div class="num-row"><label>$=$ <input type="text" autocomplete="off" aria-label="produto"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="pi/3" data-traps='[["6","Esse é o período T. A frequência fundamental é ω₀ = 2π/T."],["2pi/3","Você usou T = 3. O período é 6 (o sinal se repete a cada 6)."],["12pi","É 2π dividido por T, não multiplicado."]]' data-right="$\omega_0 = \frac{2\pi}{T} = \frac{2\pi}{6} = \frac{\pi}{3} \approx 1{,}047$ rad/s.">
+  <span class="tag">Aquecimento 2 · Lição 1</span>
+  <p class="prompt">Um sinal tem período $T = 6$. Quanto vale $\omega_0$? (Pode digitar <code>pi/3</code>.)</p>
+  <div class="num-row"><label>$\omega_0 =$ <input type="text" autocomplete="off" aria-label="omega0"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="-2j" data-traps='[["2j","Sinal: Cₙ = (aₙ − jbₙ)/2. Com bₙ = 4, fica −j4/2 = −j2."],["-4j","Faltou dividir por 2."],["2","O bₙ vai para a parte imaginária, com o j."]]' data-right="$C_3 = \frac{a_3 - jb_3}{2} = \frac{0 - j4}{2} = -j2$.">
+  <span class="tag">Aquecimento 3 · Lição 2</span>
+  <p class="prompt">Se $a_3 = 0$ e $b_3 = 4$, quanto vale $C_3$?</p>
+  <div class="num-row"><label>$C_3 =$ <input type="text" autocomplete="off" aria-label="C3"></label> <button>Conferir</button></div>
+</div>
+
+<!-- ===================================================== -->
+<h2>1. Sinais pares e ímpares</h2>
+
+<div class="box"><span class="label">Definição (apostila 1, p. 3)</span>
+<strong>Par:</strong> $f(-t) = f(t)$. O lado esquerdo do gráfico é o espelho do direito.<br>
+<strong>Ímpar:</strong> $f(-t) = -f(t)$. O lado esquerdo é o direito espelhado <em>e</em> virado de cabeça para baixo.
+</div>
+
+<p>Exemplos que aparecem nas apostilas:</p>
+<ul>
+  <li><strong>pares:</strong> uma constante, $t^2$, $\cos(at)$;</li>
+  <li><strong>ímpares:</strong> $t$, $-t$, $t^3$, $\sen(at)$.</li>
+</ul>
+
+<p><strong>Teste prático:</strong> troque $t$ por $-t$ e simplifique. Se voltar o mesmo sinal, é par. Se voltar o mesmo com o sinal trocado, é ímpar. Exemplo: $f(t) = t^2$ dá $f(-t) = (-t)^2 = t^2 = f(t)$, então é par.</p>
+
+<figure class="figure" id="fig-simetria">
+  <figcaption>Em cima, $-t$ (ímpar): a área azul (acima do eixo) e a vermelha (abaixo) são do mesmo tamanho. Embaixo, $t\,\sen(\pi t/3)$ (par): as duas metades são iguais. Passe o mouse para comparar $t$ com $-t$.</figcaption>
+</figure>
+
+<div class="ex mcq">
+  <span class="tag">Exercício 1</span>
+  <p class="prompt">O sinal da Questão 1 é $f(t) = -t$ no período $-3 &lt; t &lt; 3$. Ele é:</p>
+  <div class="opts two">
+    <button data-fb="Troque $t$ por $-t$: $f(-t) = -(-t) = t$. Isso não é $f(t) = -t$, é $-f(t)$.">par</button>
+    <button data-correct data-fb="$f(-t) = -(-t) = t = -f(t)$. É exatamente a dica do enunciado: “Note que $f$ é ímpar”.">ímpar</button>
+    <button data-fb="Ele é um dos dois. Teste: $f(-t) = -(-t) = t$, que é $-f(t)$.">nem par nem ímpar</button>
+    <button data-fb="Só o sinal zero é par e ímpar ao mesmo tempo. Teste: $f(-t) = t = -f(t)$.">par e ímpar</button>
+  </div>
+</div>
+
+<p>Na série de Fourier o sinal aparece multiplicado por $\cos$ e $\sen$. Para saber se o produto é par ou ímpar, use a regra dos sinais da multiplicação, pensando em par como “$+$” e ímpar como “$-$”:</p>
+
+<div class="box"><span class="label">Produtos (apostila 1, p. 10)</span>
+par × par = par $\qquad$ ímpar × ímpar = par $\qquad$ par × ímpar = ímpar
+</div>
+
+<div class="ex mcq">
+  <span class="tag">Exercício 2</span>
+  <p class="prompt">Se $f$ é ímpar, como são $f(t)\cos(n\omega_0 t)$ e $f(t)\sen(n\omega_0 t)$?</p>
+  <div class="opts one">
+    <button data-fb="$\cos$ é par e $f$ é ímpar: par × ímpar = ímpar. Então $f\cdot\cos$ não é par.">$f\cdot\cos$ é par e $f\cdot\sen$ é par</button>
+    <button data-fb="$\sen$ é ímpar e $f$ é ímpar: ímpar × ímpar = par.">$f\cdot\cos$ é ímpar e $f\cdot\sen$ é ímpar</button>
+    <button data-fb="Inverteu: $\cos$ é par, então $f\cdot\cos$ = ímpar × par = ímpar.">$f\cdot\cos$ é par e $f\cdot\sen$ é ímpar</button>
+    <button data-correct data-fb="ímpar × par = ímpar ($f\cdot\cos$) e ímpar × ímpar = par ($f\cdot\sen$). É a tabela da apostila 1, p. 10.">$f\cdot\cos$ é ímpar e $f\cdot\sen$ é par</button>
+  </div>
+</div>
+
+<!-- ===================================================== -->
+<h2>2. Integral: só o que a Questão 1 usa</h2>
+
+<p>A integral $\int_a^b g(t)\,dt$ mede a <strong>área entre a curva e o eixo $t$</strong>, de $t = a$ até $t = b$. A área acima do eixo conta positivo e a de baixo conta negativo (as cores da figura acima).</p>
+
+<p>Para calcular, você não mede área: usa uma <strong>primitiva</strong> $G(t)$, tirada da tabela, e faz “valor no fim menos valor no começo”:</p>
+
+<div class="box"><span class="label">Como calcular</span>
+$$\int_a^b g(t)\,dt = \Big[G(t)\Big]_a^b = G(b) - G(a)$$
+Constantes saem da integral: $\int c\,g(t)\,dt = c\int g(t)\,dt$.
+</div>
+
+<table>
+<thead><tr><th class="l">$g(t)$</th><th class="l">primitiva $G(t)$</th></tr></thead>
+<tbody>
+<tr><td class="l">constante $c$</td><td class="l">$c\,t$</td></tr>
+<tr><td class="l">$t$</td><td class="l">$t^2/2$</td></tr>
+<tr><td class="l">$\cos(at)$</td><td class="l">$\sen(at)/a$</td></tr>
+<tr><td class="l">$\sen(at)$</td><td class="l">$-\cos(at)/a$ &nbsp;(repare no menos)</td></tr>
+<tr><td class="l">$t\,\sen(at)$</td><td class="l">$-\dfrac{t\cos(at)}{a} + \dfrac{\sen(at)}{a^2}$ &nbsp;(seção 5)</td></tr>
+</tbody>
+</table>
+<p class="side">Tabela de primitivas e a regra $G(b) - G(a)$: OpenStax Cálculo, cap. 5, em <a href="https://query.libretexts.org/Idioma_Portugues/Livro%3A_Calculus_(OpenStax)/05%3A_Integra%C3%A7%C3%A3o">português no LibreTexts</a>.</p>
+
+<div class="worked">
+<ol>
+  <li>$\int_0^3 t\,dt = \Big[\frac{t^2}{2}\Big]_0^3 = \frac{9}{2} - \frac{0}{2} = 4{,}5$. Confere com a área do triângulo de base 3 e altura 3: $\frac{3\cdot 3}{2} = 4{,}5$.</li>
+  <li>$\int_0^\pi \sen t\,dt = \Big[-\cos t\Big]_0^\pi = (-\cos\pi) - (-\cos 0) = -(-1) + 1 = 2$.</li>
+</ol>
+</div>
+
+<div class="ex num" data-answer="2" data-traps='[["4","A primitiva de t é t²/2, não t². Então 2²/2 = 2."],["1","[t²/2] de 0 a 2: 4/2 − 0 = 2."]]' data-right="$\int_0^2 t\,dt = \frac{2^2}{2} - 0 = 2$. (Triângulo de base 2 e altura 2.)">
+  <span class="tag">Exercício 3</span>
+  <p class="prompt">Quanto vale $\int_0^2 t\,dt$?</p>
+  <div class="num-row"><label>$=$ <input type="text" autocomplete="off" aria-label="integral"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="2/pi" data-traps='[["0","cos(π) = −1, não 1. Então −cos(π)/π = +1/π."],["-2/pi","A primitiva de sen(at) é −cos(at)/a, com menos. Confira os sinais."],["2","Faltou dividir por a = π: a primitiva é −cos(πt)/π."]]' data-right="$\Big[-\frac{\cos(\pi t)}{\pi}\Big]_0^1 = -\frac{\cos\pi}{\pi} + \frac{\cos 0}{\pi} = \frac{1}{\pi} + \frac{1}{\pi} = \frac{2}{\pi} \approx 0{,}637$.">
+  <span class="tag">Exercício 4</span>
+  <p class="prompt">Quanto vale $\int_0^1 \sen(\pi t)\,dt$? (Pode digitar <code>2/pi</code> ou o valor decimal.)</p>
+  <div class="num-row"><label>$=$ <input type="text" autocomplete="off" aria-label="integral"></label> <button>Conferir</button></div>
+</div>
+
+<!-- ===================================================== -->
+<h2>3. A simetria economiza contas</h2>
+
+<p>Olhe de novo a figura da seção 1. Num intervalo simétrico, de $-a$ até $a$:</p>
+
+<div class="box"><span class="label">Integrais em intervalo simétrico (apostila 1, p. 9)</span>
+$$g \text{ ímpar:}\quad \int_{-a}^{a} g(t)\,dt = 0 \qquad\qquad g \text{ par:}\quad \int_{-a}^{a} g(t)\,dt = 2\int_{0}^{a} g(t)\,dt$$
+</div>
+
+<div class="why"><p style="margin:.2rem 0">No ímpar, a área da esquerda é a da direita de cabeça para baixo: uma conta positivo, a outra negativo, e elas se cancelam. No par, as duas metades são iguais, então o total é o dobro de uma delas.</p></div>
+
+<p>Isso é o que a dica “Note que $f$ é ímpar” quer que você use. As fórmulas de $a_0$, $a_n$ e $b_n$ (apostila 1, p. 7–8) são integrais de $-T/2$ a $T/2$, um intervalo simétrico:</p>
+
+<div class="box"><span class="label">Se f é ímpar (apostila 1, p. 10)</span>
+$$a_0 = 0, \qquad a_n = 0, \qquad b_n = \frac{4}{T}\int_0^{T/2} f(t)\,\sen(n\omega_0 t)\,dt$$
+</div>
+
+<div class="why"><p style="margin:.2rem 0">$a_0 = \frac{1}{T}\int_{-T/2}^{T/2} f\,dt$: $f$ é ímpar, então dá 0. $\;a_n = \frac{2}{T}\int_{-T/2}^{T/2} f\cos\,dt$: $f\cdot\cos$ é ímpar (Exercício 2), então dá 0. $\;b_n = \frac{2}{T}\int_{-T/2}^{T/2} f\,\sen\,dt$: $f\cdot\sen$ é par, então vira $\frac{2}{T}\cdot 2\int_0^{T/2} = \frac{4}{T}\int_0^{T/2}$.</p></div>
+
+<p class="side">Se $f$ fosse <strong>par</strong>, seria o contrário: $b_n = 0$, $a_0 = \frac{2}{T}\int_0^{T/2} f\,dt$ e $a_n = \frac{4}{T}\int_0^{T/2} f\cos(n\omega_0 t)\,dt$ (apostila 1, p. 10).</p>
+
+<div class="ex num" data-answer="0" data-traps='[["9","Não precisa de conta: t·cos(πt/3) é ímpar × par = ímpar, e a integral de um ímpar de −3 a 3 é zero."]]' data-right="$t$ é ímpar e $\cos$ é par, então o produto é ímpar. Intervalo simétrico: a integral é $0$.">
+  <span class="tag">Exercício 5</span>
+  <p class="prompt">Sem fazer conta: quanto vale $\int_{-3}^{3} t\cos(\pi t/3)\,dt$?</p>
+  <div class="num-row"><label>$=$ <input type="text" autocomplete="off" aria-label="integral"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex mcq">
+  <span class="tag">Exercício 6</span>
+  <p class="prompt">Para um sinal $f$ <strong>ímpar</strong>, quais coeficientes da série trigonométrica são zero?</p>
+  <div class="opts one">
+    <button data-fb="É o contrário: o $b_n$ é o único que sobra. O integrando dele, $f\cdot\sen$, é par.">só o $b_n$ é zero; $a_0$ e $a_n$ sobram</button>
+    <button data-fb="Dois deles têm integrando ímpar num intervalo simétrico, e por isso dão zero.">nenhum é zero; os três sobram</button>
+    <button data-correct data-fb="$f$ e $f\cdot\cos$ são ímpares, então $a_0 = a_n = 0$. Só sobra $b_n = \frac{4}{T}\int_0^{T/2} f\,\sen(n\omega_0 t)\,dt$.">$a_0$ e $a_n$ são zero; sobra o $b_n$</button>
+    <button data-fb="Se os três fossem zero, o sinal seria zero. O $b_n$ sobra, porque $f\cdot\sen$ é par.">os três são zero: $a_0$, $a_n$ e $b_n$</button>
+  </div>
+</div>
+
+<!-- ===================================================== -->
+<h2>4. Quanto valem $\cos(n\pi)$ e $\sen(n\pi)$</h2>
+
+<p>Na Questão 1, as integrais terminam em ângulos $n\pi$, com $n = 1, 2, 3, \dots$. No círculo unitário da Lição 4, $\pi$ é meia volta. Então $n\pi$ são $n$ meias voltas: para $n$ par você está de volta no ponto $(1, 0)$, e para $n$ ímpar no ponto $(-1, 0)$. A altura (o seno) é sempre zero.</p>
+
+<div class="box"><span class="label">Para n inteiro</span>
+$$\cos(n\pi) = (-1)^n \qquad\qquad \sen(n\pi) = 0$$
+$(-1)^n$ vale $-1$ para $n$ ímpar e $+1$ para $n$ par.
+</div>
+
+<div class="ex num" data-answer="-1" data-traps='[["1","3 é ímpar: três meias voltas param em (−1, 0). cos(3π) = (−1)³ = −1."],["0","Esse é o sen(3π). O cosseno é a coordenada horizontal: −1."]]' data-right="$\cos(3\pi) = (-1)^3 = -1$.">
+  <span class="tag">Exercício 7</span>
+  <p class="prompt">Quanto vale $\cos(3\pi)$?</p>
+  <div class="num-row"><label>$\cos(3\pi) =$ <input type="text" autocomplete="off" aria-label="cos 3pi"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex mcq">
+  <span class="tag">Exercício 8</span>
+  <p class="prompt">Para $n$ inteiro, quanto valem $\cos(n\pi)$ e $\sen(n\pi)$?</p>
+  <div class="opts two">
+    <button data-fb="$\cos(\pi) = -1$, não 1. O cosseno alterna: $-1, 1, -1, \dots$">$\cos = 1$ e $\sen = 0$</button>
+    <button data-correct data-fb="$n$ meias voltas: horizontal $(-1)^n$, altura 0.">$\cos = (-1)^n$ e $\sen = 0$</button>
+    <button data-fb="Inverteu: em $n\pi$ o ponto está no eixo horizontal, então a altura (seno) é 0.">$\cos = 0$ e $\sen = (-1)^n$</button>
+    <button data-fb="Em $n\pi$ o ponto está no eixo horizontal: a altura (seno) é 0.">$\cos = (-1)^n$ e $\sen = 1$</button>
+  </div>
+</div>
+
+<!-- ===================================================== -->
+<h2>5. A integral de $t\,\sen(at)$</h2>
+
+<p>Na Questão 1, o $b_n$ pede $\int_0^3 (-t)\,\sen(n\omega_0 t)\,dt$: um $t$ multiplicando um seno. Essa integral sai por <strong>integração por partes</strong>, uma regra para integrais de produtos. O resultado vai para a tabela e você só aplica:</p>
+
+<div class="box"><span class="label">Integral de t·sen(at)</span>
+$$\int t\,\sen(at)\,dt = -\frac{t\cos(at)}{a} + \frac{\sen(at)}{a^2}$$
+</div>
+
+<details class="recall"><summary>De onde vem (opcional)</summary>
+A regra de integração por partes é $\int u\,dv = u\,v - \int v\,du$ (<a href="https://openstax.org/books/calculus-volume-2/pages/3-1-integration-by-parts">OpenStax, Calculus vol. 2, seção 3.1</a>). Escolha $u = t$ (então $du = dt$) e $dv = \sen(at)\,dt$ (então $v = -\cos(at)/a$, da tabela). Fica
+$\int t\,\sen(at)\,dt = -\frac{t\cos(at)}{a} + \frac{1}{a}\int\cos(at)\,dt = -\frac{t\cos(at)}{a} + \frac{\sen(at)}{a^2}$.
+</details>
+
+<p>Na série de Fourier, o intervalo vai de $0$ até $L = T/2$, e $a = n\omega_0 = \frac{n\pi}{L}$ (porque $\omega_0 = \frac{2\pi}{T} = \frac{\pi}{L}$). Então $aL = n\pi$, e a seção 4 simplifica tudo:</p>
+
+<div class="worked">
+<ol>
+  <li>No fim, $t = L$: $-\frac{L\cos(n\pi)}{a} + \frac{\sen(n\pi)}{a^2} = -\frac{L(-1)^n}{a} + 0$.</li>
+  <li>No começo, $t = 0$: $-\frac{0\cdot\cos 0}{a} + \frac{\sen 0}{a^2} = 0$.</li>
+  <li>Fim menos começo, trocando $\frac{1}{a} = \frac{L}{n\pi}$: $-\frac{L(-1)^n}{a} = -\frac{L^2(-1)^n}{n\pi}$.</li>
+</ol>
+</div>
+
+<div class="box"><span class="label">Atalho para a série de Fourier (L = T/2)</span>
+$$\int_0^{L} t\,\sen\!\Big(\frac{n\pi t}{L}\Big)\,dt = -\frac{L^2\,(-1)^n}{n\pi}$$
+</div>
+
+<h3>Exemplo: $\int_0^\pi t\,\sen t\,dt$</h3>
+<div class="worked">
+<ol>
+  <li>Aqui $a = 1$ e $L = \pi$ (então $n = 1$, porque $aL = \pi$).</li>
+  <li>Pela primitiva: $\big[-t\cos t + \sen t\big]_0^\pi = (-\pi\cos\pi + \sen\pi) - (0 + 0) = (-\pi)(-1) = \pi$.</li>
+  <li>Pelo atalho: $-\frac{\pi^2(-1)^1}{1\cdot\pi} = \frac{\pi^2}{\pi} = \pi \approx 3{,}14$. Mesmo resultado.</li>
+</ol>
+</div>
+
+<div class="ex num" data-answer="9/pi" data-traps='[["-9/pi","(−1)¹ = −1, e o menos da fórmula com esse −1 dá +: −9·(−1)/π = +9/π."],["3/pi","No atalho é L², não L: com L = 3, L² = 9."],["9","Faltou dividir por nπ = π."]]' data-right="$L = 3$, $n = 1$: $-\frac{9\cdot(-1)^1}{\pi} = \frac{9}{\pi} \approx 2{,}865$.">
+  <span class="tag">Exercício 9</span>
+  <p class="prompt">Quanto vale $\int_0^3 t\,\sen(\pi t/3)\,dt$? (Pode digitar <code>9/pi</code>.)</p>
+  <div class="num-row"><label>$=$ <input type="text" autocomplete="off" aria-label="integral"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="-9/(2pi)" data-traps='[["9/(2pi)","(−1)² = +1, então fica −9/(2π), negativo."],["9/pi","Esse é o caso n = 1. Aqui a = 2π/3, então n = 2."],["-9/pi","O n vai no denominador: nπ = 2π."]]' data-right="$L = 3$, $n = 2$: $-\frac{9\cdot(-1)^2}{2\pi} = -\frac{9}{2\pi} \approx -1{,}432$.">
+  <span class="tag">Exercício 10</span>
+  <p class="prompt">Quanto vale $\int_0^3 t\,\sen(2\pi t/3)\,dt$?</p>
+  <div class="num-row"><label>$=$ <input type="text" autocomplete="off" aria-label="integral"></label> <button>Conferir</button></div>
+</div>
+
+<!-- ===================================================== -->
+<h2>6. Desafio: a integral da Questão 1 para qualquer $n$</h2>
+
+<p><span class="exam">Q1</span> Na Questão 1, $T = 6$, então $L = 3$ e $\omega_0 = \pi/3$. A integral que vai aparecer é $\int_0^3 t\,\sen(n\pi t/3)\,dt$. Faça no papel e escolha:</p>
+
+<div class="ex mcq">
+  <span class="tag">Desafio</span>
+  <p class="prompt">$\displaystyle\int_0^3 t\,\sen\!\Big(\frac{n\pi t}{3}\Big)\,dt = \;?$</p>
+  <div class="opts two">
+    <button data-correct data-fb="Atalho com $L = 3$: $-\frac{L^2(-1)^n}{n\pi} = -\frac{9(-1)^n}{n\pi}$. Para $n = 1$ dá $9/\pi$ e para $n = 2$ dá $-9/(2\pi)$, como nos Exercícios 9 e 10.">$-\dfrac{9\,(-1)^n}{n\pi}$</button>
+    <button data-fb="Sinal: a fórmula tem um menos na frente. Para $n = 1$ o resultado tem que ser positivo ($9/\pi$, Exercício 9).">$\dfrac{9\,(-1)^n}{n\pi}$</button>
+    <button data-fb="O atalho tem $L^2 = 9$, não $L = 3$.">$-\dfrac{3\,(-1)^n}{n\pi}$</button>
+    <button data-fb="Faltou o $\cos(n\pi) = (-1)^n$: o sinal alterna com $n$ (compare os Exercícios 9 e 10).">$-\dfrac{9}{n\pi}$</button>
+  </div>
+</div>
+
+<!-- ===================================================== -->
+<h2>7. Lembrar sem olhar</h2>
+
+<details class="recall"><summary>Como testar se um sinal é par ou ímpar?</summary>
+Troque $t$ por $-t$. Voltou igual: par. Voltou com o sinal trocado: ímpar.</details>
+
+<details class="recall"><summary>Quanto dá ímpar × par? E ímpar × ímpar?</summary>
+Ímpar × par = ímpar. Ímpar × ímpar = par (regra dos sinais: $- \cdot - = +$).</details>
+
+<details class="recall"><summary>Se $f$ é ímpar, quais as fórmulas de $a_0$, $a_n$ e $b_n$?</summary>
+$a_0 = 0$, $a_n = 0$, $b_n = \frac{4}{T}\int_0^{T/2} f(t)\sen(n\omega_0 t)\,dt$.</details>
+
+<details class="recall"><summary>Quanto valem $\cos(n\pi)$ e $\sen(n\pi)$?</summary>
+$\cos(n\pi) = (-1)^n$ e $\sen(n\pi) = 0$.</details>
+
+<details class="recall"><summary>Quanto vale $\int_0^{L} t\,\sen(n\pi t/L)\,dt$?</summary>
+$-\frac{L^2(-1)^n}{n\pi}$.</details>
+
+<!-- ===================================================== -->
+<h2>Para ler</h2>
+<p><strong>Fonte principal:</strong> sua apostila <a href="../Conteudo/15-sfourier1.pdf">15-sfourier1.pdf</a>: página 3 (par e ímpar), páginas 7 e 8 (fórmulas de $a_0$, $a_n$, $b_n$), página 9 (integral de par e de ímpar em intervalo simétrico) e página 10 (as fórmulas simplificadas para $f$ par e $f$ ímpar).</p>
+<p><strong>Em português:</strong> <a href="https://mat.ufpb.br/milton/disciplinas/seriesedo/seriesedo2018/sedo/sect0024.html">Séries de Fourier de funções pares e ímpares (notas da UFPB)</a>, com a mesma simplificação da apostila. Para integrais, o <a href="https://query.libretexts.org/Idioma_Portugues/Livro%3A_Calculus_(OpenStax)/07%3A_T%C3%A9cnicas_de_integra%C3%A7%C3%A3o">OpenStax Cálculo, cap. 7 (técnicas de integração)</a> traz a integração por partes com exemplos.</p>
+<p><strong>Para consulta rápida:</strong> <a href="../reference/formulario.html">Formulário</a>, seção 9.</p>
+
+<div class="ask">
+<strong>Dúvida em algum passo?</strong> Pergunte para mim (o Claude) no chat, por exemplo: “por que a primitiva de sen tem um menos?” ou “o que muda se o sinal for par?”.
+<br><br>
+<strong>Ao terminar:</strong> anote o placar (canto de baixo da página). A Lição 8 usa tudo isto para fechar a Questão 1.
+</div>
+
+<nav class="nav pager" aria-label="Aula anterior e próxima"></nav>
+
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  SSPlot.stack(document.getElementById("fig-simetria"), {
+    aria: "Dois painéis de t = −3 a 3. Em cima, a reta −t, com área azul acima do eixo para t negativo e área vermelha do mesmo tamanho abaixo do eixo para t positivo. Embaixo, t vezes sen(πt/3), sempre acima do eixo, com as duas metades iguais.",
+    x: [-3, 3],
+    xticks: [-3, -2, -1, 0, 1, 2, 3],
+    xlabel: "t",
+    panels: [
+      { label: "−t (ímpar)", fn: function (t) { return -t; }, y: [-3.5, 3.5], yticks: [-3, 0, 3], fill: true },
+      { label: "t·sen(πt/3) (par)", fn: function (t) { return t * Math.sin(Math.PI * t / 3); }, y: [-2.2, 2.2], yticks: [-2, 0, 2], fill: true }
+    ],
+    table: [-3, -2, -1, 0, 1, 2, 3],
+    tableTitle: "Ver os valores em tabela (compare as linhas de t e de −t)"
+  });
+});
+</script>
+</body>
+</html>

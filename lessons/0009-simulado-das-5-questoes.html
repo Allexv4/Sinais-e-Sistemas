@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lição 9 · Simulado: as 5 questões sem consulta</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/course.js"></script>
+<script defer src="../assets/nav.js"></script>
+</head>
+<body>
+<main>
+
+<p class="kicker">Sinais e Sistemas · Lição 9 de 9 · 50 min de prova + correção</p>
+<h1>Simulado: as cinco questões, sem consulta</h1>
+<p class="subtitle">Os mesmos tipos da lista, com outros números e em outra ordem. Reconhecer qual ferramenta usar também faz parte da prova.</p>
+
+<div class="goal">
+  <strong>Como fazer:</strong>
+  <ol style="margin:.3rem 0 0; padding-left:1.2rem">
+    <li>Separe papel e caneta. Calculadora só se ela for permitida na sua prova.</li>
+    <li>Feche o formulário, as apostilas e as outras lições.</li>
+    <li>Aperte <strong>Começar</strong> no cronômetro abaixo e resolva as cinco questões <strong>no papel</strong>, com todas as contas.</li>
+    <li>Só quando terminar (ou o tempo acabar) digite as respostas aqui. Use duas ou três casas decimais.</li>
+    <li>Para cada erro, abra a resolução da questão e a lição indicada na tabela do fim da página.</li>
+  </ol>
+</div>
+
+<div class="timer" data-minutes="50"></div>
+
+<!-- ===================================================== -->
+<h2>Questão A</h2>
+
+<p><em>Obtenha o sinal $f$ de comprimento $N = 5$ cuja DFT é $F = (10,\ 2 - j3,\ 1 + j2,\ 1 - j2,\ 2 + j3)$. A resposta pode estar aproximada por arredondamentos.</em></p>
+
+<div class="ex num" data-answer="3.2" data-traps='[["16","Faltou dividir por N = 5."],["2","Esse é o F(0)/5. Some todos os F(n): 10 + 2 + 1 + 1 + 2 = 16."]]' data-right="$f(0) = \frac{16}{5} = 3{,}2$.">
+  <span class="tag">A · $f(0)$</span>
+  <div class="num-row"><label>$f(0) =$ <input type="text" autocomplete="off" aria-label="f0"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="2.5946" data-traps='[["1.2526","Esse é o f(4): você usou W em vez de W*."],["2.2972","Faltou o 2 na frente de cada Re."],["12.97","Faltou dividir por N = 5."]]' data-right="$f(1) \approx 2{,}595$.">
+  <span class="tag">A · $f(1)$</span>
+  <div class="num-row"><label>$f(1) \approx$ <input type="text" autocomplete="off" aria-label="f1"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="2.9426" data-traps='[["0.0102","Esse é o f(3): você usou W em vez de W*."],["2.4714","Faltou o 2 na frente de cada Re."]]' data-right="$f(2) \approx 2{,}943$.">
+  <span class="tag">A · $f(2)$</span>
+  <div class="num-row"><label>$f(2) \approx$ <input type="text" autocomplete="off" aria-label="f2"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="0.0102" data-tol="0.02" data-traps='[["2.9426","Esse é o f(2): você usou W em vez de W*."],["1.005","Faltou o 2 na frente de cada Re."]]' data-right="$f(3) \approx 0{,}01$ (praticamente zero).">
+  <span class="tag">A · $f(3)$</span>
+  <div class="num-row"><label>$f(3) \approx$ <input type="text" autocomplete="off" aria-label="f3"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="1.2526" data-traps='[["2.5946","Esse é o f(1): você usou W em vez de W*."],["1.6264","Faltou o 2 na frente de cada Re."]]' data-right="$f(4) \approx 1{,}253$.">
+  <span class="tag">A · $f(4)$</span>
+  <div class="num-row"><label>$f(4) \approx$ <input type="text" autocomplete="off" aria-label="f4"></label> <button>Conferir</button></div>
+</div>
+
+<!-- ===================================================== -->
+<h2>Questão B</h2>
+
+<p><em>Seja o sinal $f(t) = 2 + 6\cos(6t) - 4\sen(9t)$. Obtenha a frequência fundamental $\omega_0$ e o espectro $C_n = (C_0, C_1, C_2, C_3)$.</em></p>
+
+<div class="ex num" data-answer="3" data-traps='[["6","9/6 = 1,5 não é inteiro: o 9t não é múltiplo de 6t. Use o mdc de 6 e 9."],["1.5","Isso é a razão 9/6. A frequência fundamental é o mdc(6, 9)."],["18","Esse é o mmc. Para ω₀ é o mdc (o maior número que divide 6 e 9)."]]' data-right="$9/6 = 1{,}5$ não é inteiro, então $\omega_0 = \text{mdc}(6, 9) = 3$ rad/s.">
+  <span class="tag">B · $\omega_0$</span>
+  <div class="num-row"><label>$\omega_0 =$ <input type="text" autocomplete="off" aria-label="omega0"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="2" data-traps='[["4","O C₀ não se multiplica nem se divide: C₀ = a₀ = 2."],["1","O C₀ não se divide por 2: C₀ = a₀."]]' data-right="$C_0 = a_0 = 2$.">
+  <span class="tag">B · $C_0$</span>
+  <div class="num-row"><label>$C_0 =$ <input type="text" autocomplete="off" aria-label="C0"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="0" data-traps='[["3","Com ω₀ = 3, o 6cos(6t) tem n = 6/3 = 2: ele vai para o C₂. Não há termo com frequência 3."]]' data-right="Não há termo com frequência $1\cdot\omega_0 = 3$, então $C_1 = 0$.">
+  <span class="tag">B · $C_1$</span>
+  <div class="num-row"><label>$C_1 =$ <input type="text" autocomplete="off" aria-label="C1"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="3" data-traps='[["6","Faltou dividir por 2: C₂ = a₂/2."],["0","O 6cos(6t) tem n = 6/3 = 2."]]' data-right="$6\cos(6t)$: $n = 6/3 = 2$, $a_2 = 6$, $C_2 = \frac{6}{2} = 3$.">
+  <span class="tag">B · $C_2$</span>
+  <div class="num-row"><label>$C_2 =$ <input type="text" autocomplete="off" aria-label="C2"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="2j" data-traps='[["-2j","Sinal duplo: b₃ = −4, então C₃ = −j(−4)/2 = +j2."],["4j","Faltou dividir por 2."],["-2","O bₙ vai para a parte imaginária: C₃ = −j·b₃/2."]]' data-right="$-4\sen(9t)$: $n = 9/3 = 3$, $b_3 = -4$, $C_3 = \frac{0 - j(-4)}{2} = j2$.">
+  <span class="tag">B · $C_3$</span>
+  <div class="num-row"><label>$C_3 =$ <input type="text" autocomplete="off" aria-label="C3"></label> <button>Conferir</button></div>
+</div>
+
+<!-- ===================================================== -->
+<h2>Questão C</h2>
+
+<p><em>Obtenha o espectro de Fourier ($C_n$) para o sinal $f(t) = 2t$, $-1 &lt; t &lt; 1$, e $f(t + 2) = f(t)$.</em></p>
+
+<div class="ex num" data-answer="pi" data-traps='[["2","Esse é o período T. ω₀ = 2π/T."],["2pi","ω₀ = 2π/T = 2π/2 = π."]]' data-right="$T = 2$, $\omega_0 = \frac{2\pi}{2} = \pi$.">
+  <span class="tag">C · $\omega_0$</span>
+  <div class="num-row"><label>$\omega_0 =$ <input type="text" autocomplete="off" aria-label="omega0"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="-2j/pi" data-traps='[["2j/pi","Sinal: b₁ = 4/π é positivo, então C₁ = −j·b₁/2 = −j2/π."],["4/pi","Esse é o b₁. Falta converter: C₁ = −j·b₁/2."],["-4j/pi","Faltou dividir por 2."],["-1j/pi","Faltou o 2 do 2t."]]' data-right="$C_1 = -j\frac{2}{\pi} \approx -j0{,}637$.">
+  <span class="tag">C · $C_1$</span>
+  <div class="num-row"><label>$C_1 =$ <input type="text" autocomplete="off" aria-label="C1"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="1j/pi" data-traps='[["-1j/pi","Para n = 2, (−1)² = +1: C₂ = j2/(2π) = +j/π."],["-2/pi","Esse é o b₂. Falta converter: C₂ = −j·b₂/2."]]' data-right="$C_2 = j\frac{1}{\pi} \approx j0{,}318$.">
+  <span class="tag">C · $C_2$</span>
+  <div class="num-row"><label>$C_2 =$ <input type="text" autocomplete="off" aria-label="C2"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex mcq">
+  <span class="tag">C · fórmula de $C_n$ ($n \ne 0$)</span>
+  <div class="opts two">
+    <button data-fb="Sinal: com $n = 1$ tem que dar $C_1 = -j2/\pi$.">$C_n = \dfrac{-j\,2\,(-1)^n}{n\pi}$</button>
+    <button data-correct data-fb="$b_n = -\frac{4(-1)^n}{n\pi}$ e $C_n = -j\frac{b_n}{2} = \frac{j2(-1)^n}{n\pi}$.">$C_n = \dfrac{j\,2\,(-1)^n}{n\pi}$</button>
+    <button data-fb="Faltou dividir o $b_n$ por 2.">$C_n = \dfrac{j\,4\,(-1)^n}{n\pi}$</button>
+    <button data-fb="Faltou o $j$: o $b_n$ vai para a parte imaginária.">$C_n = \dfrac{2\,(-1)^n}{n\pi}$</button>
+  </div>
+</div>
+
+<!-- ===================================================== -->
+<h2>Questão D</h2>
+
+<p><em>Seja um sinal $f$ cujo espectro é $C_n = (-3,\ 2 + j5,\ 0,\ -j1{,}5)$, com $\omega_0 = 2{,}5$, onde o primeiro valor é o $C_0$ e os valores não representados são nulos. Obtenha $f(t)$ como uma série trigonométrica de Fourier.</em></p>
+
+<div class="ex num" data-answer="-3" data-traps='[["-6","O C₀ não se multiplica por 2: a₀ = C₀."]]' data-right="$a_0 = C_0 = -3$.">
+  <span class="tag">D · $a_0$</span>
+  <div class="num-row"><label>$a_0 =$ <input type="text" autocomplete="off" aria-label="a0"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="4" data-traps='[["2","Faltou multiplicar por 2: a₁ = 2·Re(C₁)."]]' data-right="$a_1 = 2\cdot\text{Re}(C_1) = 2\cdot 2 = 4$.">
+  <span class="tag">D · $a_1$</span>
+  <div class="num-row"><label>$a_1 =$ <input type="text" autocomplete="off" aria-label="a1"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="-10" data-traps='[["10","Sinal: b₁ = −2·Im(C₁) = −2·5."],["-5","Faltou multiplicar por 2."]]' data-right="$b_1 = -2\cdot\text{Im}(C_1) = -2\cdot 5 = -10$.">
+  <span class="tag">D · $b_1$</span>
+  <div class="num-row"><label>$b_1 =$ <input type="text" autocomplete="off" aria-label="b1"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="3" data-traps='[["-3","Sinal duplo: Im(C₃) = −1,5, então b₃ = −2·(−1,5) = +3."],["1.5","Faltou multiplicar por 2."],["0","C₃ = −j1,5 tem parte real 0 (a₃ = 0), mas parte imaginária −1,5."]]' data-right="$b_3 = -2\cdot\text{Im}(C_3) = -2\cdot(-1{,}5) = 3$ (e $a_3 = 0$).">
+  <span class="tag">D · $b_3$</span>
+  <div class="num-row"><label>$b_3 =$ <input type="text" autocomplete="off" aria-label="b3"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex mcq">
+  <span class="tag">D · $f(t)$ completa</span>
+  <div class="opts one">
+    <button data-fb="Sinal do $b_1$: $-2\cdot\text{Im}(C_1) = -2\cdot 5 = -10$.">$f(t) = -3 + 4\cos(2{,}5t) + 10\sen(2{,}5t) + 3\sen(7{,}5t)$</button>
+    <button data-fb="O $C_0$ não se multiplica por 2: $a_0 = -3$.">$f(t) = -6 + 4\cos(2{,}5t) - 10\sen(2{,}5t) + 3\sen(7{,}5t)$</button>
+    <button data-correct data-fb="$a_0 = -3$; $n = 1$: $4\cos(2{,}5t) - 10\sen(2{,}5t)$; $n = 2$: nada; $n = 3$ (frequência $3\cdot 2{,}5 = 7{,}5$): $3\sen(7{,}5t)$.">$f(t) = -3 + 4\cos(2{,}5t) - 10\sen(2{,}5t) + 3\sen(7{,}5t)$</button>
+    <button data-fb="O $-j1{,}5$ é a 4ª posição do vetor, ou seja, o $C_3$: frequência $3\cdot 2{,}5 = 7{,}5$.">$f(t) = -3 + 4\cos(2{,}5t) - 10\sen(2{,}5t) + 3\sen(5t)$</button>
+  </div>
+</div>
+
+<!-- ===================================================== -->
+<h2>Questão E</h2>
+
+<p><em>Qual a DFT do sinal digital $f = (2, 0, 1, 3, 1)$?</em></p>
+
+<div class="ex num" data-answer="7" data-traps='[["1.4","A DFT direta não tem 1/N: F(0) é só a soma."]]' data-right="$F(0) = 2 + 0 + 1 + 3 + 1 = 7$.">
+  <span class="tag">E · $F(0)$</span>
+  <div class="num-row"><label>$F(0) =$ <input type="text" autocomplete="off" aria-label="F0"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="-0.9271+2.1266j" data-traps='[["-0.9271-2.1266j","Sinal da parte imaginária: na DFT direta W = 0,309 − j0,951 (com menos)."],["2.4271-1.3143j","Esse é o F(2). Na linha 1 os expoentes são 0, 1, 2, 3, 4."]]' data-right="$F(1) \approx -0{,}927 + j2{,}127$.">
+  <span class="tag">E · $F(1)$</span>
+  <div class="num-row"><label>$F(1) \approx$ <input type="text" autocomplete="off" aria-label="F1"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="2.4271-1.3143j" data-traps='[["2.4271+1.3143j","Sinal da parte imaginária: confira os expoentes reduzidos da linha 2 (0, 2, 4, 1, 3)."],["-0.9271+2.1266j","Esse é o F(1). Na linha 2 os expoentes são 0, 2, 4, 1, 3."]]' data-right="$F(2) \approx 2{,}427 - j1{,}314$.">
+  <span class="tag">E · $F(2)$</span>
+  <div class="num-row"><label>$F(2) \approx$ <input type="text" autocomplete="off" aria-label="F2"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="2.4271+1.3143j" data-traps='[["2.4271-1.3143j","Esse é o F(2). F(3) = F(2)*: troque o sinal da parte imaginária."]]' data-right="$F(3) = F(2)^* \approx 2{,}427 + j1{,}314$.">
+  <span class="tag">E · $F(3)$</span>
+  <div class="num-row"><label>$F(3) \approx$ <input type="text" autocomplete="off" aria-label="F3"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="-0.9271-2.1266j" data-traps='[["-0.9271+2.1266j","Esse é o F(1). F(4) = F(1)*: troque o sinal da parte imaginária."]]' data-right="$F(4) = F(1)^* \approx -0{,}927 - j2{,}127$.">
+  <span class="tag">E · $F(4)$</span>
+  <div class="num-row"><label>$F(4) \approx$ <input type="text" autocomplete="off" aria-label="F4"></label> <button>Conferir</button></div>
+</div>
+
+<!-- ===================================================== -->
+<h2>Correção: resolução de cada questão</h2>
+<p>Abra só depois de digitar todas as respostas. Cada resolução começa dizendo <strong>que tipo de questão é</strong>, porque reconhecer o tipo é o primeiro passo na prova.</p>
+
+<h3>Questão A</h3>
+<div class="steps">
+<ol>
+  <li><strong>Tipo:</strong> “obtenha $f$ cuja DFT é $F$” = DFT inversa (Questão 4 da lista, Lição 6). $f(k) = \frac{1}{5}\sum_n F(n)(W^*)^{nk}$.</li>
+  <li><strong>Espelho:</strong> $F(4) = 2 + j3 = (2 - j3)^* = F(1)^*$ e $F(3) = 1 - j2 = (1 + j2)^* = F(2)^*$. Vale o atalho
+  $f(k) = \frac{1}{5}\big[10 + 2\,\text{Re}\big(F(1)(W^*)^k\big) + 2\,\text{Re}\big(F(2)(W^*)^{2k}\big)\big]$, com $\text{Re}[(a + jb)(c + jd)] = ac - bd$.</li>
+  <li><strong>$f(0)$</strong> $= \frac{10 + 2 + 1 + 1 + 2}{5} = \frac{16}{5} = 3{,}2$.</li>
+  <li><strong>$f(1)$</strong> (expoentes 1 e 2): $\text{Re}[(2 - j3)(0{,}309 + j0{,}951)] = 0{,}618 + 2{,}853 = 3{,}471$; $\text{Re}[(1 + j2)(-0{,}809 + j0{,}588)] = -0{,}809 - 1{,}176 = -1{,}985$. Soma $1{,}486$. $f(1) = \frac{10 + 2{,}972}{5} \approx 2{,}594$.</li>
+  <li><strong>$f(2)$</strong> (expoentes 2 e 4): $\text{Re}[(2 - j3)(-0{,}809 + j0{,}588)] = -1{,}618 + 1{,}764 = 0{,}146$; $\text{Re}[(1 + j2)(0{,}309 - j0{,}951)] = 0{,}309 + 1{,}902 = 2{,}211$. Soma $2{,}357$. $f(2) = \frac{10 + 4{,}714}{5} \approx 2{,}943$.</li>
+  <li><strong>$f(3)$</strong> (expoentes 3 e $6 \to 1$): $\text{Re}[(2 - j3)(-0{,}809 - j0{,}588)] = -1{,}618 - 1{,}764 = -3{,}382$; $\text{Re}[(1 + j2)(0{,}309 + j0{,}951)] = 0{,}309 - 1{,}902 = -1{,}593$. Soma $-4{,}975$. $f(3) = \frac{10 - 9{,}950}{5} \approx 0{,}01$.</li>
+  <li><strong>$f(4)$</strong> (expoentes 4 e $8 \to 3$): $\text{Re}[(2 - j3)(0{,}309 - j0{,}951)] = 0{,}618 - 2{,}853 = -2{,}235$; $\text{Re}[(1 + j2)(-0{,}809 - j0{,}588)] = -0{,}809 + 1{,}176 = 0{,}367$. Soma $-1{,}868$. $f(4) = \frac{10 - 3{,}736}{5} \approx 1{,}253$.</li>
+  <li><strong>Resposta:</strong> $f \approx (3{,}2;\ 2{,}59;\ 2{,}94;\ 0{,}01;\ 1{,}25)$. Conferência: a soma dá $\approx 10 = F(0)$.</li>
+</ol>
+</div>
+
+<h3>Questão B</h3>
+<div class="steps">
+<ol>
+  <li><strong>Tipo:</strong> sinal já escrito como constante + cos + sen, pede $\omega_0$ e $C_n$ (Questão 2 da lista, Lições 1 e 2).</li>
+  <li><strong>$\omega_0$:</strong> as frequências são 6 e 9. $9/6 = 1{,}5$ não é inteiro, então $\omega_0$ não é a menor delas: $\omega_0 = \text{mdc}(6, 9) = 3$ rad/s.</li>
+  <li><strong>Índices:</strong> $6\cos(6t)$ tem $n = 6/3 = 2$, então $a_2 = 6$. $-4\sen(9t)$ tem $n = 9/3 = 3$, então $b_3 = -4$. A constante dá $a_0 = 2$. Os outros coeficientes são zero.</li>
+  <li><strong>$C_n$:</strong> $C_0 = a_0 = 2$; $C_1 = 0$; $C_2 = \frac{a_2}{2} = 3$; $C_3 = \frac{0 - j(-4)}{2} = j2$.</li>
+  <li><strong>Resposta:</strong> $\omega_0 = 3$ rad/s e $C_n = (2,\ 0,\ 3,\ j2)$.</li>
+</ol>
+</div>
+
+<h3>Questão C</h3>
+<div class="steps">
+<ol>
+  <li><strong>Tipo:</strong> sinal dado num período, pede $C_n$ (Questão 1 da lista, Lições 7 e 8).</li>
+  <li><strong>Período:</strong> $T = 2$, $\omega_0 = \pi$.</li>
+  <li><strong>Simetria:</strong> $f(-t) = -2t = -f(t)$, ímpar. Então $a_0 = a_n = 0$ e $b_n = \frac{4}{2}\int_0^1 2t\,\sen(n\pi t)\,dt = 4\int_0^1 t\,\sen(n\pi t)\,dt$.</li>
+  <li><strong>Integral</strong> (atalho com $L = 1$): $\int_0^1 t\,\sen(n\pi t)\,dt = -\frac{1^2(-1)^n}{n\pi} = -\frac{(-1)^n}{n\pi}$.</li>
+  <li><strong>$b_n$</strong> $= 4\cdot\Big(-\frac{(-1)^n}{n\pi}\Big) = -\frac{4(-1)^n}{n\pi}$. Então $b_1 = \frac{4}{\pi}$ e $b_2 = -\frac{2}{\pi}$.</li>
+  <li><strong>$C_n$</strong> $= -j\frac{b_n}{2} = \frac{j\,2\,(-1)^n}{n\pi}$ para $n \ne 0$, e $C_0 = 0$.</li>
+  <li><strong>Resposta:</strong> $C_0 = 0$, $C_n = \frac{j2(-1)^n}{n\pi}$. Em números: $C_1 = -j\frac{2}{\pi} \approx -j0{,}637$, $C_2 = j\frac{1}{\pi} \approx j0{,}318$.</li>
+</ol>
+</div>
+
+<h3>Questão D</h3>
+<div class="steps">
+<ol>
+  <li><strong>Tipo:</strong> vetor $C_n$ e $\omega_0$, pede a série trigonométrica (Questão 5 da lista, Lição 3).</li>
+  <li><strong>Posições:</strong> $C_0 = -3$, $C_1 = 2 + j5$, $C_2 = 0$, $C_3 = -j1{,}5$.</li>
+  <li><strong>Fórmulas de volta:</strong> $a_0 = C_0$, $a_n = 2\,\text{Re}(C_n)$, $b_n = -2\,\text{Im}(C_n)$.</li>
+  <li><strong>Coeficientes:</strong> $a_0 = -3$; $a_1 = 4$, $b_1 = -10$; $n = 2$: nada; $a_3 = 0$, $b_3 = -2\cdot(-1{,}5) = 3$.</li>
+  <li><strong>Frequências:</strong> $n = 1$: $2{,}5$; $n = 3$: $3\cdot 2{,}5 = 7{,}5$.</li>
+  <li><strong>Resposta:</strong> $f(t) = -3 + 4\cos(2{,}5t) - 10\sen(2{,}5t) + 3\sen(7{,}5t)$.</li>
+</ol>
+</div>
+
+<h3>Questão E</h3>
+<div class="steps">
+<ol>
+  <li><strong>Tipo:</strong> “qual a DFT de $f$” = DFT direta (Questão 3 da lista, Lições 4 e 5). $F(n) = \sum_k f(k)W^{nk}$, sem $1/N$.</li>
+  <li><strong>$F(0)$</strong> $= 2 + 0 + 1 + 3 + 1 = 7$.</li>
+  <li><strong>$F(1)$</strong> (expoentes $0, 1, 2, 3, 4$; a amostra $f(1) = 0$ some): $2 + 1\cdot W^2 + 3\cdot W^3 + 1\cdot W^4$
+  $= 2 + (-0{,}809 - j0{,}588) + (-2{,}427 + j1{,}764) + (0{,}309 + j0{,}951) = -0{,}927 + j2{,}127$.</li>
+  <li><strong>$F(2)$</strong> (expoentes $0, 2, 4, 1, 3$): $2 + 1\cdot W^4 + 3\cdot W^1 + 1\cdot W^3$
+  $= 2 + (0{,}309 + j0{,}951) + (0{,}927 - j2{,}853) + (-0{,}809 + j0{,}588) = 2{,}427 - j1{,}314$.</li>
+  <li><strong>Atalho:</strong> $F(3) = F(2)^* = 2{,}427 + j1{,}314$ e $F(4) = F(1)^* = -0{,}927 - j2{,}127$.</li>
+  <li><strong>Resposta:</strong> $F \approx (7,\ -0{,}927 + j2{,}127,\ 2{,}427 - j1{,}314,\ 2{,}427 + j1{,}314,\ -0{,}927 - j2{,}127)$.</li>
+</ol>
+</div>
+
+<!-- ===================================================== -->
+<h2>Onde revisar cada erro</h2>
+
+<div class="scroll-x"><table>
+<thead><tr><th class="l">Errou em…</th><th class="l">Revise</th></tr></thead>
+<tbody>
+<tr><td class="l">A: esqueceu o $1/N$, usou $W$ no lugar de $W^*$, ou faltou o 2 do atalho</td><td class="l"><a href="0006-dft-inversa.html">Lição 6</a>, seções 1 e 4</td></tr>
+<tr><td class="l">A ou E: valor ou sinal de $W^m$; redução de expoente</td><td class="l"><a href="0004-euler-circulo-unitario-e-potencias-de-w.html">Lição 4</a>, seção 3</td></tr>
+<tr><td class="l">B: $\omega_0$ (pegou a menor frequência sem testar)</td><td class="l"><a href="0001-periodo-e-frequencia-fundamental.html">Lição 1</a></td></tr>
+<tr><td class="l">B ou C: passar de $a_n, b_n$ para $C_n$ (sinal, $j$, divisão por 2)</td><td class="l"><a href="0002-numeros-complexos-e-espectro-cn.html">Lição 2</a></td></tr>
+<tr><td class="l">C: simetria ou a integral de $t\,\sen$</td><td class="l"><a href="0007-par-impar-e-integrais.html">Lição 7</a>, seções 3 e 5</td></tr>
+<tr><td class="l">C: $T$, $\omega_0$ ou a receita</td><td class="l"><a href="0008-cn-de-sinal-definido-por-partes.html">Lição 8</a>, seções 1 e 2</td></tr>
+<tr><td class="l">D: sinal de $b_n$, $C_0$ dobrado, posição no vetor</td><td class="l"><a href="0003-dos-cn-de-volta-a-serie-trigonometrica.html">Lição 3</a></td></tr>
+<tr><td class="l">E: montar a linha da matriz, ou o atalho $F(N-n) = F(n)^*$</td><td class="l"><a href="0005-dft-pela-forma-matricial.html">Lição 5</a>, seções 3 e 4</td></tr>
+</tbody>
+</table></div>
+
+<h2>Depois do simulado: espaçar a revisão</h2>
+<p>Lembrar depois de alguns dias fixa mais do que repetir no mesmo dia. Uma sugestão de calendário até a prova:</p>
+<ol>
+  <li><strong>Amanhã:</strong> refaça a <a href="../Exercicios/questoes_sinais_e_sistemas.pdf">lista original</a> inteira, no papel, sem consulta e com o cronômetro. Confira na <a href="../reference/resolucao-das-questoes.html">resolução das 5 questões</a>.</li>
+  <li><strong>Daqui a 3 dias:</strong> refaça este simulado (zere o cronômetro e recarregue a página). Só abra uma lição para o tipo de questão em que errou.</li>
+  <li><strong>Na véspera:</strong> leia o <a href="../reference/formulario.html">formulário</a> e os quadros “Lembrar sem olhar” das lições. Sem contas novas.</li>
+</ol>
+
+<div class="ask">
+<strong>Dúvida em alguma resolução?</strong> Pergunte para mim (o Claude) no chat, por exemplo: “na Questão C, por que o fator é 4/T?” ou “me passe outro simulado com números novos”.
+<br><br>
+<strong>Ao terminar:</strong> me passe o placar deste simulado e os das Lições 1 a 8. Com isso eu vejo o que ainda precisa de reforço e monto exercícios só para esses pontos.
+</div>
+
+<nav class="nav pager" aria-label="Aula anterior e próxima"></nav>
+
+</main>
+</body>
+</html>

@@ -10,6 +10,8 @@
                                        data-traps='[["21","mensagem"],...]')
      .steps     conta passo a passo   (<ol><li>…</li></ol>; botões criados pelo script)
      .score     placar de acertos de primeira (criado automaticamente)
+     .timer     cronômetro regressivo (data-minutes="50"); o tempo restante
+                também aparece no placar fixo no rodapé da tela
    ========================================================= */
 (function () {
   "use strict";
@@ -143,10 +145,11 @@
   window.SSfmt = fmtC;
 
   /* ---------- placar ---------- */
-  var scoreEl = null, total = 0, firstTry = 0, done = 0;
+  var scoreEl = null, total = 0, firstTry = 0, done = 0, timerText = "";
   function updateScore() {
     if (!scoreEl) return;
-    scoreEl.textContent = "Acertos de primeira: " + firstTry + " de " + total +
+    scoreEl.textContent = (timerText ? timerText + "  ·  " : "") +
+      "Acertos de primeira: " + firstTry + " de " + total +
       (done < total ? "  ·  faltam " + (total - done) : "  ·  concluído");
   }
   function solved(tries) {
@@ -259,6 +262,49 @@
     refresh();
   }
 
+  /* ---------- cronômetro (simulado) ---------- */
+  function initTimer(box) {
+    var total = Math.round(parseFloat(box.getAttribute("data-minutes") || "50") * 60);
+    var left = total, end = 0, id = null;
+    box.innerHTML = '<span class="clock"></span>' +
+      '<button type="button">Começar</button><button type="button">Zerar</button>' +
+      '<span class="timer-msg"></span>';
+    var clock = box.querySelector(".clock"), btns = box.querySelectorAll("button");
+    var start = btns[0], reset = btns[1], msg = box.querySelector(".timer-msg");
+    function mmss(s) {
+      var m = Math.floor(s / 60), r = s % 60;
+      return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r;
+    }
+    function draw() {
+      clock.textContent = mmss(left);
+      timerText = (id || left < total) ? "Tempo: " + mmss(left) : "";
+      updateScore();
+    }
+    function stop() { clearInterval(id); id = null; }
+    function tick() {     /* conta pelo relógio do sistema: não atrasa com a aba em segundo plano */
+      left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+      if (left === 0) {
+        stop();
+        start.disabled = true; start.textContent = "Começar";
+        box.classList.add("over");
+        msg.textContent = "Tempo esgotado. Termine a conta em andamento e passe para a correção.";
+      }
+      draw();
+    }
+    start.addEventListener("click", function () {
+      if (id) { stop(); start.textContent = "Continuar"; draw(); return; }
+      end = Date.now() + left * 1000;
+      id = setInterval(tick, 250);
+      start.textContent = "Pausar";
+      draw();
+    });
+    reset.addEventListener("click", function () {
+      stop(); left = total; start.disabled = false; start.textContent = "Começar";
+      box.classList.remove("over"); msg.textContent = ""; draw();
+    });
+    draw();
+  }
+
   /* ---------- inicialização ---------- */
   function init() {
     renderMath(document.body);
@@ -274,6 +320,7 @@
       document.querySelector("main").appendChild(scoreEl);
       updateScore();
     }
+    document.querySelectorAll(".timer").forEach(initTimer);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();

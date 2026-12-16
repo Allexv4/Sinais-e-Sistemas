@@ -3,7 +3,8 @@
    SSPlot.stack(figureEl, opts): painéis empilhados que compartilham o eixo t.
      opts = {
        x: [tmin, tmax], xlabel: "t (s)", xticks: [..], xtickFmt: fn,
-       panels: [{ label: "2·sen(2πt)", fn: t => ..., y: [ymin, ymax], yticks: [..] }, ...],
+       panels: [{ label: "2·sen(2πt)", fn: t => ..., y: [ymin, ymax], yticks: [..],
+                  fill: true }, ...],                // fill: pinta a área (acima do eixo +, abaixo −)
        refs:   [{ x: 1, label: "T = 1 s" }, ...],        // linhas tracejadas de referência
        table:  [0, 0.25, 0.5, ...]                         // valores de t para a tabela (opcional)
      }
@@ -68,6 +69,21 @@
           style: style + "fill: var(--ink-2);" }, svg);
         tx.textContent = fmt(v);
       });
+
+      // área entre a curva e o eixo (opcional): acima de 0 em azul, abaixo em vermelho-tinta
+      if (p.fill) {
+        var zero = sy(Math.max(y0, Math.min(y1, 0)));
+        [1, -1].forEach(function (sign) {
+          var dd = "M" + sx(x0).toFixed(2) + " " + zero.toFixed(2), M = 600;
+          for (var q = 0; q <= M; q++) {
+            var tq = x0 + (x1 - x0) * q / M, vq = p.fn(tq);
+            vq = sign > 0 ? Math.max(vq, 0) : Math.min(vq, 0);
+            dd += "L" + sx(tq).toFixed(2) + " " + sy(vq).toFixed(2);
+          }
+          dd += "L" + sx(x1).toFixed(2) + " " + zero.toFixed(2) + "Z";
+          el("path", { d: dd, style: "fill: " + (sign > 0 ? "var(--series-1)" : "var(--accent)") + "; fill-opacity: .16; stroke: none;" }, svg);
+        });
+      }
 
       // curva (2px)
       var d = "", N = 800;
