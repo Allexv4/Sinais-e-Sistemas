@@ -183,6 +183,10 @@ thead th {
 tbody tr:last-child td { border-bottom: 1.2px solid var(--ink); }
 table { border-top: 1.2px solid var(--ink); }
 td.l, th.l { text-align: left; }
+.scroll-x { overflow-x: auto; max-width: 100%; }
+.scroll-x table { margin: .6rem 0; }
+table.calc td, table.calc th { padding: .25rem .7rem; }
+table.calc tfoot td { border-top: 1.2px solid var(--ink); border-bottom: 1.2px solid var(--ink); font-weight: 600; }
 
 /* ---------- conta passo a passo ----------
    .worked = exemplo resolvido, tudo à mostra (para aprender o método)
@@ -222,6 +226,7 @@ button, .btn {
 button:hover:not(:disabled) { border-color: var(--link); color: var(--link); }
 button:focus-visible, input:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 .opts.two { grid-template-columns: repeat(2, 1fr); }
+.opts.one { grid-template-columns: 1fr; }   /* opções longas (uma expressão inteira por linha) */
 .opts button { font-family: var(--serif); font-size: 1rem; text-align: center; }
 .opts button.right { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
 .opts button.wrong { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); text-decoration: line-through; }

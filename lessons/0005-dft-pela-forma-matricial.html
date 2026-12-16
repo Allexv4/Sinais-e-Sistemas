@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lição 5 · DFT pela forma matricial</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/course.js"></script>
+<script defer src="../assets/nav.js"></script>
+</head>
+<body>
+<main>
+
+<p class="kicker">Sinais e Sistemas · Lição 5 de 9 · cerca de 25 min</p>
+<h1>A DFT pela forma matricial</h1>
+<p class="subtitle">Cinco amostras entram, cinco números complexos saem. São só multiplicações e somas, feitas com organização.</p>
+
+<div class="goal">
+  <strong>Ao final desta lição você vai conseguir:</strong>
+  <ul>
+    <li>calcular a DFT de um sinal com $N = 4$ ou $N = 5$ amostras reais;</li>
+    <li>usar o atalho $F(N-n) = F(n)^*$ para fazer só metade das contas.</li>
+  </ul>
+  <p style="margin:.6rem 0 0"><span class="exam">Q3</span> No fim desta página você <strong>resolve a Questão 3 inteira</strong>.</p>
+</div>
+
+<!-- ===================================================== -->
+<h2>0. Aquecimento: Lições 3 e 4</h2>
+
+<div class="ex mcq">
+  <span class="tag">Aquecimento 1 · Lição 4</span>
+  <p class="prompt">Com $N = 5$, a quanto equivale $W^9$?</p>
+  <div class="opts two">
+    <button data-fb="O resto de $9 \div 5$ é 4, não 1.">$W^9 = W^1$</button>
+    <button data-correct data-fb="$9 - 5 = 4$, então $W^9 = W^5\cdot W^4 = W^4$.">$W^9 = W^4$</button>
+    <button data-fb="Tire 5 do expoente: $9 - 5 = 4$.">$W^9 = W^3$</button>
+    <button data-fb="Tire 5 do expoente: $9 - 5 = 4$.">$W^9 = W^2$</button>
+  </div>
+</div>
+
+<div class="ex num" data-answer="-0.809-0.588j" data-traps='[["-0.809+0.588j","Esse é o W³. O W² está a 144° no sentido horário, embaixo do eixo real."],["0.809-0.588j","144° passa de 90°: a parte real é negativa."],["-0.588-0.809j","Trocou as coordenadas: o ponto está a 36° do eixo horizontal, então a parte real é a maior (0,809)."]]' data-right="$W^2 = \cos 144° - j\sen 144° \approx -0{,}809 - j0{,}588$.">
+  <span class="tag">Aquecimento 2 · Lição 4</span>
+  <p class="prompt">Com $N = 5$, quanto vale $W^2$?</p>
+  <div class="num-row"><label>$W^2 \approx$ <input type="text" autocomplete="off" aria-label="W2"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="6" data-traps='[["-6","Sinal duplo: Im(C₂) = −3, então b₂ = −2·(−3) = +6."],["3","Faltou multiplicar por −2: b₂ = −2·Im(C₂)."],["2","Isso é 2·Re(C₂), que dá o a₂. O b₂ vem da parte imaginária."]]' data-right="$b_2 = -2\cdot\text{Im}(C_2) = -2\cdot(-3) = 6$.">
+  <span class="tag">Aquecimento 3 · Lição 3</span>
+  <p class="prompt">Se $C_2 = 1 - j3$, quanto vale $b_2$?</p>
+  <div class="num-row"><label>$b_2 =$ <input type="text" autocomplete="off" aria-label="b2"></label> <button>Conferir</button></div>
+</div>
+
+<!-- ===================================================== -->
+<h2>1. O que a DFT faz</h2>
+
+<p>Um sinal digital é uma lista de $N$ números, as <strong>amostras</strong> $f(0), f(1), \dots, f(N-1)$. A DFT transforma essa lista em outra lista de $N$ números, $F(0), F(1), \dots, F(N-1)$, que são complexos.</p>
+
+<div class="box"><span class="label">Definição da DFT (apostila DFT, p. 11)</span>
+$$F(n) = \sum_{k=0}^{N-1} f(k)\,W^{nk}, \qquad W = e^{-j2\pi/N}, \qquad n = 0, 1, \dots, N-1$$
+Sem fator $1/N$. O $1/N$ só aparece na DFT inversa (Lição 6).
+</div>
+
+<p class="side">A contagem começa em zero. Em $f = (1, 2, 3, 4, 5)$: $f(0) = 1$, $f(1) = 2$, …, $f(4) = 5$.</p>
+
+<p>Em palavras: para calcular $F(n)$, multiplique cada amostra $f(k)$ por $W$ elevado a $n\cdot k$, e some tudo. Escrevendo todos os $F(n)$ de uma vez, isso vira uma multiplicação de <strong>matriz por vetor</strong> (apostila DFT, p. 12–13). Para $N = 5$, já com os expoentes reduzidos (Lição 4):</p>
+
+$$\begin{bmatrix} F(0)\\ F(1)\\ F(2)\\ F(3)\\ F(4)\end{bmatrix} =
+\begin{bmatrix} 1&1&1&1&1\\ 1&W&W^2&W^3&W^4\\ 1&W^2&W^4&W&W^3\\ 1&W^3&W&W^4&W^2\\ 1&W^4&W^3&W^2&W \end{bmatrix}
+\begin{bmatrix} f(0)\\ f(1)\\ f(2)\\ f(3)\\ f(4)\end{bmatrix}$$
+
+<div class="box"><span class="label">Como se multiplica uma linha pela coluna</span>
+Multiplique o 1º número da linha pelo 1º da coluna, o 2º pelo 2º, e assim até o último. Depois some tudo. Cada linha $n$ dá um $F(n)$.<br>
+O elemento da linha $n$, coluna $k$, é $W^{nk}$. Por isso a linha 2 tem os expoentes $0, 2, 4, 6, 8$, que reduzidos ficam $0, 2, 4, 1, 3$.
+</div>
+
+<div class="why"><p style="margin:.2rem 0">A linha $n = 0$ só tem uns, porque $W^{0\cdot k} = W^0 = 1$. Por isso <strong>$F(0)$ é sempre a soma das amostras</strong>. Para $f = (1, 2, 3, 4, 5)$, isso dá $F(0) = 15$ sem nenhuma conta com complexos.</p></div>
+
+<!-- ===================================================== -->
+<h2>2. Exemplo completo com $N = 4$ (apostila DFT, p. 19–20)</h2>
+
+<p>As amostras $f = (8, 4, 8, 0)$ vêm do mesmo sinal das Lições 1 a 3, $5 + 2\sen(2\pi t) + 3\cos(4\pi t)$, medido em $t = 0;\ 0{,}25;\ 0{,}5;\ 0{,}75$. Com $N = 4$, o $W$ vale $-j$ (Lição 4). Então as potências são $W^0 = 1$, $W^1 = -j$, $W^2 = -1$, $W^3 = j$, e a matriz fica:</p>
+
+$$\begin{bmatrix} 1&1&1&1\\ 1&-j&-1&j\\ 1&-1&1&-1\\ 1&j&-1&-j \end{bmatrix}$$
+<p class="small muted">Linha 2: $W^0, W^2, W^4, W^6$ = $1, -1, 1, -1$ (porque $W^4 = 1$ e $W^6 = W^2$). Linha 3: $W^0, W^3, W^6, W^9$ = $1, j, -1, -j$ (porque $W^6 = W^2$ e $W^9 = W^1$).</p>
+
+<div class="worked">
+<ol>
+  <li>$F(0) = 8 + 4 + 8 + 0 = 20$.</li>
+  <li>$F(1) = 8\cdot 1 + 4\cdot(-j) + 8\cdot(-1) + 0\cdot j = 8 - j4 - 8 + 0 = -j4$.</li>
+  <li>$F(2) = 8\cdot 1 + 4\cdot(-1) + 8\cdot 1 + 0\cdot(-1) = 8 - 4 + 8 = 12$.</li>
+  <li>$F(3) = 8\cdot 1 + 4\cdot j + 8\cdot(-1) + 0\cdot(-j) = 8 + j4 - 8 = j4$.</li>
+  <li>Resposta: $F = (20,\ -j4,\ 12,\ j4)$, igual à da apostila, p. 20.</li>
+</ol>
+</div>
+
+<p>Agora você, com $f = (1, 2, 3, 4)$ e a mesma matriz:</p>
+
+<div class="ex num" data-answer="10" data-right="$F(0) = 1 + 2 + 3 + 4 = 10$: a linha 0 só tem uns.">
+  <span class="tag">Exercício 1</span>
+  <div class="num-row"><label>$F(0) =$ <input type="text" autocomplete="off" aria-label="F0"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="-2+2j" data-traps='[["-2-2j","Sinal: para N = 4, W = −j (e não j). A linha 1 é 1, −j, −1, j."],["2+2j","f(2)·W² = 3·(−1) = −3. Então a parte real é 1 − 3 = −2."],["10","Esse é o F(0). Para F(1), use a linha 1: 1, −j, −1, j."]]' data-right="$F(1) = 1\cdot 1 + 2(-j) + 3(-1) + 4(j) = (1 - 3) + j(-2 + 4) = -2 + j2$.">
+  <span class="tag">Exercício 2</span>
+  <div class="num-row"><label>$F(1) =$ <input type="text" autocomplete="off" aria-label="F1"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="-2" data-traps='[["2","A linha 2 é 1, −1, 1, −1: 1 − 2 + 3 − 4."],["10","A linha 2 alterna sinais: 1, −1, 1, −1."]]' data-right="$F(2) = 1 - 2 + 3 - 4 = -2$.">
+  <span class="tag">Exercício 3</span>
+  <div class="num-row"><label>$F(2) =$ <input type="text" autocomplete="off" aria-label="F2"></label> <button>Conferir</button></div>
+</div>
+
+<!-- ===================================================== -->
+<h2>3. O atalho: metade das contas</h2>
+
+<p>Repare no exemplo da apostila: $F(1) = -j4$ e $F(3) = j4$. Um é o conjugado do outro. Isso não é coincidência:</p>
+
+<div class="box"><span class="label">Atalho para amostras reais</span>
+$$F(N - n) = F(n)^* \qquad\text{Para } N = 5:\quad F(4) = F(1)^*,\quad F(3) = F(2)^*$$
+E $F(0)$ é sempre real.
+</div>
+
+<div class="why"><p style="margin:.2rem 0">A linha $N - n$ da matriz tem as potências espelhadas da linha $n$: $W^{(N-n)k} = (W^{nk})^*$, pelo espelho da Lição 4. As amostras $f(k)$ são reais, e um real é o seu próprio conjugado. Então cada parcela de $F(N-n)$ é o conjugado da parcela correspondente de $F(n)$, e a soma também é o conjugado. A apostila usa a mesma ideia na p. 22: $F(-n) = F(N - n)$ e $C_{-1} = C_1^*$.</p></div>
+
+<p class="side">Veja o $F$ da Questão 4: $(12,\ 1 + j4,\ -2 - j3,\ -2 + j3,\ 1 - j4)$. O padrão está lá: $F(4) = F(1)^*$ e $F(3) = F(2)^*$.</p>
+
+<p>Na prática, para $N = 5$: calcule $F(0)$, $F(1)$ e $F(2)$, e obtenha $F(3)$ e $F(4)$ trocando o sinal da parte imaginária. Isso também serve de conferência: se você calcular tudo e o padrão não aparecer, há um erro.</p>
+
+<div class="ex num" data-answer="-2-2j" data-traps='[["-2+2j","Esse é o F(1). F(3) é o conjugado dele: troque o sinal da parte imaginária."],["2-2j","O conjugado só troca o sinal da parte imaginária. A parte real continua −2."]]' data-right="$F(3) = F(4-3)^*$, ou seja, $F(1)^* = (-2 + j2)^* = -2 - j2$. Se quiser conferir pela linha 3: $1 + 2j - 3 - 4j = -2 - j2$.">
+  <span class="tag">Exercício 4</span>
+  <p class="prompt">Ainda com $f = (1, 2, 3, 4)$: use o atalho para achar $F(3)$.</p>
+  <div class="num-row"><label>$F(3) =$ <input type="text" autocomplete="off" aria-label="F3"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex mcq">
+  <span class="tag">Exercício 5</span>
+  <p class="prompt">Um sinal real com $N = 5$ tem $F(1) = 2 - j3$. Quanto vale $F(4)$?</p>
+  <div class="opts two">
+    <button data-fb="$F(4)$ não é igual a $F(1)$: é o <em>conjugado</em> dele.">$F(4) = 2 - j3$</button>
+    <button data-fb="O conjugado não mexe na parte real.">$F(4) = -2 + j3$</button>
+    <button data-fb="O conjugado só troca o sinal da parte imaginária.">$F(4) = -2 - j3$</button>
+    <button data-correct data-fb="$F(4) = F(5-1)^* = F(1)^* = 2 + j3$.">$F(4) = 2 + j3$</button>
+  </div>
+</div>
+
+<!-- ===================================================== -->
+<h2>4. $N = 5$: a conta organizada em tabela</h2>
+
+<p>Com $N = 5$ os valores de $W$ têm casas decimais, e é fácil se perder. Organize cada $F(n)$ numa tabela: uma linha para cada amostra, e a última coluna é o que se soma.</p>
+
+<div class="box"><span class="label">Tabela de W para N = 5 (Lição 4)</span>
+$W^0 = 1 \qquad W^1 \approx 0{,}309 - j0{,}951 \qquad W^2 \approx -0{,}809 - j0{,}588$<br>
+$W^3 \approx -0{,}809 + j0{,}588 \qquad W^4 \approx 0{,}309 + j0{,}951$
+</div>
+
+<h3>Exemplo: $f = (2, 0, 1, 0, 0)$</h3>
+<div class="worked">
+<ol>
+  <li>$F(0) = 2 + 0 + 1 + 0 + 0 = 3$.</li>
+  <li>$F(1)$: expoentes $1\cdot k = 0, 1, 2, 3, 4$. As linhas com $f(k) = 0$ dão zero e podem ser puladas.
+  <div class="scroll-x"><table class="calc">
+  <thead><tr><th>$k$</th><th>$f(k)$</th><th>expoente</th><th>$W^m$</th><th>$f(k)\cdot W^m$</th></tr></thead>
+  <tbody>
+  <tr><td>0</td><td>2</td><td>0</td><td>$1$</td><td>$2$</td></tr>
+  <tr><td>2</td><td>1</td><td>2</td><td>$-0{,}809 - j0{,}588$</td><td>$-0{,}809 - j0{,}588$</td></tr>
+  </tbody>
+  <tfoot><tr><td colspan="4">soma $= F(1)$</td><td>$1{,}191 - j0{,}588$</td></tr></tfoot>
+  </table></div></li>
+  <li>$F(2)$: expoentes $2\cdot k = 0, 2, 4, 6, 8 \to 0, 2, 4, 1, 3$.
+  <div class="scroll-x"><table class="calc">
+  <thead><tr><th>$k$</th><th>$f(k)$</th><th>expoente</th><th>$W^m$</th><th>$f(k)\cdot W^m$</th></tr></thead>
+  <tbody>
+  <tr><td>0</td><td>2</td><td>0</td><td>$1$</td><td>$2$</td></tr>
+  <tr><td>2</td><td>1</td><td>4</td><td>$0{,}309 + j0{,}951$</td><td>$0{,}309 + j0{,}951$</td></tr>
+  </tbody>
+  <tfoot><tr><td colspan="4">soma $= F(2)$</td><td>$2{,}309 + j0{,}951$</td></tr></tfoot>
+  </table></div></li>
+  <li>Atalho: $F(3) = F(2)^* = 2{,}309 - j0{,}951$ e $F(4) = F(1)^* = 1{,}191 + j0{,}588$.</li>
+  <li>Resposta: $F \approx (3,\ 1{,}191 - j0{,}588,\ 2{,}309 + j0{,}951,\ 2{,}309 - j0{,}951,\ 1{,}191 + j0{,}588)$.</li>
+</ol>
+</div>
+
+<p>Sua vez, com $f = (1, 1, 0, 0, 0)$:</p>
+
+<div class="ex num" data-answer="1.309-0.951j" data-traps='[["1.309+0.951j","Sinal: W = 0,309 − j0,951 (fica embaixo do eixo real)."],["2","Esse é o F(0). Para F(1), a segunda amostra é multiplicada por W."],["0.191-0.588j","Você usou W². Na linha 1, f(1) é multiplicada por W¹."]]' data-right="$F(1) = 1\cdot 1 + 1\cdot W = 1 + 0{,}309 - j0{,}951 = 1{,}309 - j0{,}951$.">
+  <span class="tag">Exercício 6</span>
+  <div class="num-row"><label>$F(1) \approx$ <input type="text" autocomplete="off" aria-label="F1"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="0.191-0.588j" data-traps='[["0.191+0.588j","Sinal: W² = −0,809 − j0,588 (fica embaixo do eixo real)."],["1.809-0.588j","A parte real de W² é negativa: 1 + (−0,809) = 0,191."],["1.309-0.951j","Esse é o F(1). Na linha 2, f(1) é multiplicada por W²."]]' data-right="$F(2) = 1 + 1\cdot W^2 = 1 - 0{,}809 - j0{,}588 = 0{,}191 - j0{,}588$.">
+  <span class="tag">Exercício 7</span>
+  <div class="num-row"><label>$F(2) \approx$ <input type="text" autocomplete="off" aria-label="F2"></label> <button>Conferir</button></div>
+</div>
+
+<!-- ===================================================== -->
+<h2>5. Desafio: a Questão 3 inteira</h2>
+
+<p><span class="exam">Q3</span> <em>Qual a DFT do sinal digital $f = (1, 2, 3, 4, 5)$?</em></p>
+<p>Faça no papel, com as tabelas de $F(1)$ e $F(2)$, e use o atalho para o resto. Leva uns 10 minutos. Depois confira (duas ou três casas decimais bastam):</p>
+
+<div class="ex num" data-answer="15" data-right="$F(0) = 1 + 2 + 3 + 4 + 5 = 15$.">
+  <span class="tag">Q3 · $F(0)$</span>
+  <div class="num-row"><label>$F(0) =$ <input type="text" autocomplete="off" aria-label="F0"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="-2.5+3.441j" data-traps='[["-2.5-3.441j","Sinal da parte imaginária: confira se usou W = 0,309 − j0,951 (com menos) e W⁴ = 0,309 + j0,951."],["2.5+3.441j","Confira a parte real: 1 + 0,618 − 2,427 − 3,236 + 1,545."]]' data-right="$F(1) \approx -2{,}5 + j3{,}441$.">
+  <span class="tag">Q3 · $F(1)$</span>
+  <div class="num-row"><label>$F(1) \approx$ <input type="text" autocomplete="off" aria-label="F1"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="-2.5+0.8123j" data-traps='[["-2.5-0.8123j","Sinal da parte imaginária: confira os expoentes reduzidos da linha 2 (0, 2, 4, 1, 3) e os sinais de W² e W⁴."],["-2.5+3.441j","Esse é o F(1). Para F(2), os expoentes são 2k: 0, 2, 4, 6, 8 → 0, 2, 4, 1, 3."]]' data-right="$F(2) \approx -2{,}5 + j0{,}812$.">
+  <span class="tag">Q3 · $F(2)$</span>
+  <div class="num-row"><label>$F(2) \approx$ <input type="text" autocomplete="off" aria-label="F2"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="-2.5-0.8123j" data-traps='[["-2.5+0.8123j","Esse é o F(2). F(3) é o conjugado dele: troque o sinal da parte imaginária."]]' data-right="$F(3) = F(2)^* \approx -2{,}5 - j0{,}812$.">
+  <span class="tag">Q3 · $F(3)$</span>
+  <div class="num-row"><label>$F(3) \approx$ <input type="text" autocomplete="off" aria-label="F3"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="-2.5-3.441j" data-traps='[["-2.5+3.441j","Esse é o F(1). F(4) é o conjugado dele: troque o sinal da parte imaginária."]]' data-right="$F(4) = F(1)^* \approx -2{,}5 - j3{,}441$.">
+  <span class="tag">Q3 · $F(4)$</span>
+  <div class="num-row"><label>$F(4) \approx$ <input type="text" autocomplete="off" aria-label="F4"></label> <button>Conferir</button></div>
+</div>
+
+<h3>Resolução completa (abra só depois de tentar)</h3>
+<div class="steps">
+<ol>
+  <li><strong>Dados:</strong> $N = 5$, $f(0) = 1$, $f(1) = 2$, $f(2) = 3$, $f(3) = 4$, $f(4) = 5$. Com $N = 5$, $W = e^{-j2\pi/5}$ e vale a tabela da Lição 4.</li>
+  <li><strong>$F(0)$</strong> = soma das amostras $= 1 + 2 + 3 + 4 + 5 = 15$. <em>Por quê:</em> a linha 0 da matriz só tem uns.</li>
+  <li><strong>$F(1)$:</strong> linha 1, expoentes $0, 1, 2, 3, 4$ (não precisa reduzir).
+  <div class="scroll-x"><table class="calc">
+  <thead><tr><th>$k$</th><th>$f(k)$</th><th>expoente</th><th>$W^m$</th><th>$f(k)\cdot W^m$</th></tr></thead>
+  <tbody>
+  <tr><td>0</td><td>1</td><td>0</td><td>$1$</td><td>$1$</td></tr>
+  <tr><td>1</td><td>2</td><td>1</td><td>$0{,}309 - j0{,}951$</td><td>$0{,}618 - j1{,}902$</td></tr>
+  <tr><td>2</td><td>3</td><td>2</td><td>$-0{,}809 - j0{,}588$</td><td>$-2{,}427 - j1{,}764$</td></tr>
+  <tr><td>3</td><td>4</td><td>3</td><td>$-0{,}809 + j0{,}588$</td><td>$-3{,}236 + j2{,}352$</td></tr>
+  <tr><td>4</td><td>5</td><td>4</td><td>$0{,}309 + j0{,}951$</td><td>$1{,}545 + j4{,}755$</td></tr>
+  </tbody>
+  <tfoot><tr><td colspan="4">soma $= F(1)$</td><td>$-2{,}500 + j3{,}441$</td></tr></tfoot>
+  </table></div>
+  Parte real: $1 + 0{,}618 - 2{,}427 - 3{,}236 + 1{,}545 = -2{,}5$. Parte imaginária: $-1{,}902 - 1{,}764 + 2{,}352 + 4{,}755 = 3{,}441$.</li>
+  <li><strong>$F(2)$:</strong> linha 2, expoentes $2k = 0, 2, 4, 6, 8$, reduzidos (tirando 5) para $0, 2, 4, 1, 3$.
+  <div class="scroll-x"><table class="calc">
+  <thead><tr><th>$k$</th><th>$f(k)$</th><th>expoente</th><th>$W^m$</th><th>$f(k)\cdot W^m$</th></tr></thead>
+  <tbody>
+  <tr><td>0</td><td>1</td><td>0</td><td>$1$</td><td>$1$</td></tr>
+  <tr><td>1</td><td>2</td><td>2</td><td>$-0{,}809 - j0{,}588$</td><td>$-1{,}618 - j1{,}176$</td></tr>
+  <tr><td>2</td><td>3</td><td>4</td><td>$0{,}309 + j0{,}951$</td><td>$0{,}927 + j2{,}853$</td></tr>
+  <tr><td>3</td><td>4</td><td>$6 \to 1$</td><td>$0{,}309 - j0{,}951$</td><td>$1{,}236 - j3{,}804$</td></tr>
+  <tr><td>4</td><td>5</td><td>$8 \to 3$</td><td>$-0{,}809 + j0{,}588$</td><td>$-4{,}045 + j2{,}940$</td></tr>
+  </tbody>
+  <tfoot><tr><td colspan="4">soma $= F(2)$</td><td>$-2{,}500 + j0{,}813$</td></tr></tfoot>
+  </table></div>
+  Parte real: $1 - 1{,}618 + 0{,}927 + 1{,}236 - 4{,}045 = -2{,}5$. Parte imaginária: $-1{,}176 + 2{,}853 - 3{,}804 + 2{,}940 = 0{,}813$. Com mais casas decimais em $W$, dá $0{,}8123$. A diferença é só arredondamento.</li>
+  <li><strong>Atalho</strong> (amostras reais): $F(3) = F(2)^* = -2{,}5 - j0{,}812$ e $F(4) = F(1)^* = -2{,}5 - j3{,}441$.</li>
+  <li><strong>Resposta:</strong>
+  $$F \approx \big(15,\ -2{,}5 + j3{,}441,\ -2{,}5 + j0{,}812,\ -2{,}5 - j0{,}812,\ -2{,}5 - j3{,}441\big).$$</li>
+  <li><strong>Conferências rápidas:</strong> $F(0)$ é real; $F(4) = F(1)^*$ e $F(3) = F(2)^*$. Se você calculou as cinco linhas e esse padrão não apareceu, procure o erro de sinal.</li>
+</ol>
+</div>
+
+<!-- ===================================================== -->
+<h2>6. Lembrar sem olhar</h2>
+
+<details class="recall"><summary>Qual a fórmula da DFT? Tem $1/N$?</summary>
+$F(n) = \sum_{k=0}^{N-1} f(k)\,W^{nk}$, com $W = e^{-j2\pi/N}$. Não tem $1/N$ (só a inversa tem).</details>
+
+<details class="recall"><summary>Quanto vale $F(0)$, e por quê?</summary>
+A soma das amostras, porque a linha 0 da matriz só tem $W^0 = 1$.</details>
+
+<details class="recall"><summary>Quais são os expoentes da linha $n = 2$ para $N = 5$, já reduzidos?</summary>
+$0, 2, 4, 6, 8 \to 0, 2, 4, 1, 3$.</details>
+
+<details class="recall"><summary>Qual atalho economiza metade das contas, e quando ele vale?</summary>
+$F(N - n) = F(n)^*$, quando as amostras são reais. Para $N = 5$: $F(4) = F(1)^*$ e $F(3) = F(2)^*$.</details>
+
+<!-- ===================================================== -->
+<h2>Para ler</h2>
+<p><strong>Fonte principal:</strong> sua apostila <a href="../Conteudo/18-DFT.pdf">18-DFT.pdf</a>, páginas 11 a 13 (forma matricial, o caso $N = 5$ e as reduções de expoente) e páginas 19 e 20 (o exemplo com $N = 4$ desta lição, resolvido à mão). A página 22 mostra $F(-n) = F(N - n)$, que é a base do atalho.</p>
+<p><strong>Opcional (inglês):</strong> <a href="https://dspguide.com/ch8.htm">The Scientist and Engineer's Guide to DSP, cap. 8</a>, que explica a DFT com figuras. A notação é outra (ele usa a DFT real, com senos e cossenos separados), então leia só para ter a ideia geral.</p>
+<p><strong>Para consulta rápida:</strong> <a href="../reference/formulario.html">Formulário</a>, seção 7.</p>
+
+<div class="ask">
+<strong>Dúvida em algum passo?</strong> Pergunte para mim (o Claude) no chat, por exemplo: “por que a linha 3 tem os expoentes 0, 3, 1, 4, 2?” ou “posso usar o atalho na Questão 4?”.
+<br><br>
+<strong>Ao terminar:</strong> me passe os placares das Lições 1 a 5 e diga onde travou. Com isso eu ajusto a Lição 6 (DFT inversa, Questão 4).
+</div>
+
+<nav class="nav pager" aria-label="Aula anterior e próxima"></nav>
+
+</main>
+</body>
+</html>

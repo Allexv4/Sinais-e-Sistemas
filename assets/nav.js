@@ -13,9 +13,9 @@
   var LESSONS = [
     { n: 1, q: "Q2", title: "Período, ω₀ e leitura dos coeficientes", file: "lessons/0001-periodo-e-frequencia-fundamental.html" },
     { n: 2, q: "Q2", title: "Números complexos e o espectro Cₙ", file: "lessons/0002-numeros-complexos-e-espectro-cn.html" },
-    { n: 3, q: "Q5", title: "Dos Cₙ de volta à série trigonométrica" },
-    { n: 4, q: "Q3 Q4", title: "Euler, círculo unitário e potências de W" },
-    { n: 5, q: "Q3", title: "DFT pela forma matricial" },
+    { n: 3, q: "Q5", title: "Dos Cₙ de volta à série trigonométrica", file: "lessons/0003-dos-cn-de-volta-a-serie-trigonometrica.html" },
+    { n: 4, q: "Q3 Q4", title: "Euler, círculo unitário e potências de W", file: "lessons/0004-euler-circulo-unitario-e-potencias-de-w.html" },
+    { n: 5, q: "Q3", title: "DFT pela forma matricial", file: "lessons/0005-dft-pela-forma-matricial.html" },
     { n: 6, q: "Q4", title: "DFT inversa" },
     { n: 7, q: "Q1", title: "Funções par/ímpar e integração por partes" },
     { n: 8, q: "Q1", title: "Cₙ de um sinal definido por partes" },

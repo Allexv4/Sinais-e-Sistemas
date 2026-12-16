@@ -88,6 +88,59 @@ $$C_0 = a_0 \qquad C_n = \frac{a_n - j\,b_n}{2}\ (n \ge 1) \qquad C_{-n} = C_n^*
 </table>
 <p class="small muted">Formato de resposta da Q2: vetor $C_n = (C_0, C_1, C_2, \dots)$ para $n \ge 0$. Ex.: $9 + 10\cos 7t + 11\sen 21t$ dá $\omega_0 = 7$ e $C_n = (9,\ 5,\ 0,\ -j5{,}5)$.</p>
 
+<h2>5. Caminho de volta: de $C_n$ para a série trigonométrica</h2>
+<p class="side">Lição 3 · apostila 2, p. 2 (lida ao contrário)</p>
+
+<div class="box"><span class="label">Fórmula de volta</span>
+$$a_0 = C_0 \qquad a_n = 2\,\text{Re}(C_n) \qquad b_n = -2\,\text{Im}(C_n)\quad (n \ge 1)$$
+Termo de índice $n$: $a_n\cos(n\omega_0 t) + b_n\sen(n\omega_0 t)$, com frequência $n\,\omega_0$.
+</div>
+<ul class="small">
+  <li>O vetor começa no $C_0$: a 4ª posição é o $C_3$.</li>
+  <li>$C_n = 0$ (ou ausente): não há termo com frequência $n\omega_0$.</li>
+  <li>Conferir: $(a_n - jb_n)/2$ tem que devolver o $C_n$ do enunciado.</li>
+</ul>
+
+<h2>6. Euler e as potências de $W$</h2>
+<p class="side">Lição 4 · apostila 2, p. 1; apostila DFT, p. 11–13 e 19</p>
+
+<div class="box"><span class="label">Euler</span>
+$$e^{j\theta} = \cos\theta + j\sen\theta \qquad e^{-j\theta} = \cos\theta - j\sen\theta$$
+$e^{-j\theta}$ = ponto do círculo unitário no ângulo $\theta$, sentido horário. $\;2\pi$ rad $= 360°$.
+</div>
+
+<div class="box"><span class="label">W e as suas potências</span>
+$W = e^{-j2\pi/N}$: um passo de $360°/N$ no sentido horário. $\;W^m$ = $m$ passos.<br>
+$W^N = 1$: o expoente vira o resto da divisão por $N$ ($N = 5$: $W^{12} = W^2$).<br>
+Espelho: $W^{N-m} = (W^m)^*$.
+</div>
+
+<table>
+<thead><tr><th>$N = 4$</th><th>$W^0$</th><th>$W^1$</th><th>$W^2$</th><th>$W^3$</th></tr></thead>
+<tbody><tr><td></td><td>$1$</td><td>$-j$</td><td>$-1$</td><td>$j$</td></tr></tbody>
+</table>
+<div class="scroll-x"><table>
+<thead><tr><th>$N = 5$</th><th>$W^0$</th><th>$W^1$</th><th>$W^2$</th><th>$W^3$</th><th>$W^4$</th></tr></thead>
+<tbody><tr><td></td><td>$1$</td><td>$0{,}309 - j0{,}951$</td><td>$-0{,}809 - j0{,}588$</td><td>$-0{,}809 + j0{,}588$</td><td>$0{,}309 + j0{,}951$</td></tr></tbody>
+</table></div>
+<p class="small muted">Calculadora em DEG: $\cos 72° = 0{,}309$, $\sen 72° = 0{,}951$, $\cos 144° = -0{,}809$, $\sen 144° = 0{,}588$. Sinais pelo desenho.</p>
+
+<h2>7. DFT direta (forma matricial)</h2>
+<p class="side">Lição 5 · apostila DFT, p. 11–13, 19–20 e 22</p>
+
+<div class="box"><span class="label">Definição</span>
+$$F(n) = \sum_{k=0}^{N-1} f(k)\,W^{nk}, \qquad W = e^{-j2\pi/N} \qquad \text{(sem } 1/N\text{)}$$
+Matriz: linha $n$, coluna $k$ = $W^{nk}$. Cada $F(n)$ = linha $n$ × coluna das amostras.
+</div>
+
+<div class="box"><span class="label">Atalhos (amostras reais)</span>
+$F(0)$ = soma das amostras (real). $\qquad F(N-n) = F(n)^*$.<br>
+$N = 5$: calcule $F(0), F(1), F(2)$; depois $F(3) = F(2)^*$ e $F(4) = F(1)^*$.
+</div>
+
+<p>Expoentes reduzidos para $N = 5$: linha 1: $0,1,2,3,4$ · linha 2: $0,2,4,1,3$ · linha 3: $0,3,1,4,2$ · linha 4: $0,4,3,2,1$.</p>
+<p class="small muted">Organize cada $F(n)$ numa tabela: $k$ · $f(k)$ · expoente · $W^m$ · $f(k)W^m$, e some a última coluna (real com real, imaginário com imaginário).</p>
+
 </main>
 </body>
 </html>

@@ -24,6 +24,11 @@
     if (Object.is(r, -0)) r = 0;
     return r.toString().replace(".", ",").replace("-", "−");
   }
+  function fmt3(v) {
+    var r = Math.round(v * 1000) / 1000;
+    if (Object.is(r, -0)) r = 0;
+    return r.toString().replace(".", ",").replace("-", "−");
+  }
 
   function stack(fig, o) {
     var W = 640, L = 44, R = 70, PH = 78, GAP = 34, TOP = 22, BOTTOM = 38;
@@ -149,10 +154,13 @@
   /* ---------------------------------------------------------
      SSPlot.plane(figureEl, opts): plano complexo (Re na horizontal, Im na vertical).
        opts = {
-         range: 4,                         // eixos de −range a +range
+         range: 4,                         // eixos de −range a +range (pode ser 1.4)
+         ticks: [-1, 0, 1],                // marcas da grade (padrão: inteiros dentro do range)
+         tickLabels: false,                // esconde os números das marcas (quando os pontos já têm rótulo)
          unitCircle: false,                // desenha o círculo de raio 1 (útil para W)
          points: [{ re, im, label, dx, dy, anchor, muted, vector }],
          links:  [{ from: 0, to: 1 }],     // tracejado entre dois pontos (ex.: z e z*)
+         arcs:   [{ r: 0.4, from: 0, to: -72, label: "72°" }],  // arco de ângulo, em graus
          aria: "descrição"
        }
      Rótulos ficam direto ao lado de cada ponto; passar o mouse mostra o valor.
@@ -167,22 +175,39 @@
     fig.insertBefore(svg, fig.firstChild);
     var txt = "font-family: var(--sans); font-size: 12px; fill: var(--ink-2);";
 
-    for (var k = -R; k <= R; k++) {          // grade fina
+    var ticks = o.ticks;
+    if (!ticks) { ticks = []; for (var t = -Math.floor(R); t <= Math.floor(R); t++) ticks.push(t); }
+    ticks.forEach(function (k) {             // grade fina
       el("line", { x1: X(k), x2: X(k), y1: Y(-R), y2: Y(R), style: "stroke: var(--rule); stroke-width: 1;" }, svg);
       el("line", { x1: X(-R), x2: X(R), y1: Y(k), y2: Y(k), style: "stroke: var(--rule); stroke-width: 1;" }, svg);
-      if (k !== 0) {
+      if (k !== 0 && o.tickLabels !== false) {
         el("text", { x: X(k), y: Y(0) + 15, "text-anchor": "middle", style: txt }, svg).textContent = fmt(k);
         el("text", { x: X(0) - 6, y: Y(k) + 4, "text-anchor": "end", style: txt }, svg).textContent = fmt(k) + "j";
       }
-    }
+    });
     el("line", { x1: X(-R), x2: X(R), y1: Y(0), y2: Y(0), style: "stroke: var(--ink-2); stroke-width: 1.2;" }, svg);
     el("line", { x1: X(0), x2: X(0), y1: Y(-R), y2: Y(R), style: "stroke: var(--ink-2); stroke-width: 1.2;" }, svg);
-    el("text", { x: X(R) - 2, y: Y(0) - 7, "text-anchor": "end", style: txt + "font-weight:600;" }, svg).textContent = "Re (real)";
-    el("text", { x: X(0) + 7, y: Y(R) + 12, style: txt + "font-weight:600;" }, svg).textContent = "Im (imaginária)";
+    // nomes dos eixos fora da grade, para não cobrir pontos perto das pontas
+    el("text", { x: X(R) + 5, y: Y(0) + 4, style: txt + "font-weight:600;" }, svg).textContent = "Re";
+    el("text", { x: X(R) + 5, y: Y(0) + 17, style: txt + "font-size:10px;" }, svg).textContent = "(real)";
+    el("text", { x: X(0), y: Y(R) - 10, "text-anchor": "middle", style: txt + "font-weight:600;" }, svg).textContent = "Im (imaginária)";
 
     if (o.unitCircle) {
       el("circle", { cx: X(0), cy: Y(0), r: s, fill: "none", style: "stroke: var(--ink-2); stroke-width: 1.5;" }, svg);
     }
+    (o.arcs || []).forEach(function (a) {       // arco do ângulo (graus; negativo = sentido horário)
+      var rad = Math.PI / 180, r = a.r || 0.4;
+      var p0 = [X(r * Math.cos(a.from * rad)), Y(r * Math.sin(a.from * rad))];
+      var p1 = [X(r * Math.cos(a.to * rad)), Y(r * Math.sin(a.to * rad))];
+      var large = Math.abs(a.to - a.from) > 180 ? 1 : 0, sweep = a.to < a.from ? 1 : 0;
+      el("path", { d: "M" + p0.join(" ") + " A" + r * s + " " + r * s + " 0 " + large + " " + sweep + " " + p1.join(" "),
+        fill: "none", style: "stroke: var(--accent); stroke-width: 1.5;" }, svg);
+      if (a.label) {
+        var mid = (a.from + a.to) / 2 * rad, rl = r + (a.labelGap || 0.18);
+        el("text", { x: X(rl * Math.cos(mid)), y: Y(rl * Math.sin(mid)) + 4, "text-anchor": "middle",
+          style: "font-family: var(--sans); font-size: 12px; fill: var(--accent);" }, svg).textContent = a.label;
+      }
+    });
     var pts = o.points || [];
     (o.links || []).forEach(function (l) {
       var a = pts[l.from], b = pts[l.to];
@@ -194,7 +219,7 @@
       if (p.vector) el("line", { x1: X(0), y1: Y(0), x2: X(p.re), y2: Y(p.im),
         style: "stroke: " + color + "; stroke-width: 2; stroke-linecap: round;" }, svg);
       var g = el("g", {}, svg);
-      el("title", {}, g).textContent = (p.label ? p.label + ": " : "") + "parte real " + fmt(p.re) + ", parte imaginária " + fmt(p.im);
+      el("title", {}, g).textContent = (p.label ? p.label + ": " : "") + "parte real " + fmt3(p.re) + ", parte imaginária " + fmt3(p.im);
       el("circle", { cx: X(p.re), cy: Y(p.im), r: 9, fill: "transparent" }, g);   // área de toque maior
       el("circle", { cx: X(p.re), cy: Y(p.im), r: 5, style: "fill: " + color + "; stroke: var(--paper); stroke-width: 2;" }, g);
       if (p.label) {

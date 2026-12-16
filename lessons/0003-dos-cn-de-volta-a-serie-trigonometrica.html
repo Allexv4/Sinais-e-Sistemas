@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lição 3 · Dos Cn de volta à série trigonométrica</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/course.js"></script>
+<script defer src="../assets/plot.js"></script>
+<script defer src="../assets/nav.js"></script>
+</head>
+<body>
+<main>
+
+<p class="kicker">Sinais e Sistemas · Lição 3 de 9 · cerca de 20 min</p>
+<h1>Dos $C_n$ de volta para senos e cossenos</h1>
+<p class="subtitle">A Questão 5 é a Lição 2 feita de trás para a frente.</p>
+
+<div class="goal">
+  <strong>Ao final desta lição você vai conseguir:</strong>
+  <ul>
+    <li>tirar $a_0$, $a_n$ e $b_n$ de um vetor de $C_n$;</li>
+    <li>escrever $f(t)$ como série trigonométrica, com a frequência certa em cada termo.</li>
+  </ul>
+  <p style="margin:.6rem 0 0"><span class="exam">Q5</span> No fim desta página você <strong>resolve a Questão 5 inteira</strong>.</p>
+</div>
+
+<!-- ===================================================== -->
+<h2>0. Aquecimento: Lições 1 e 2</h2>
+<p>Sem abrir as lições anteriores. Se travar, tudo bem: tente lembrar antes de olhar.</p>
+
+<div class="ex num" data-answer="2" data-traps='[["4","4 é a menor frequência, mas 10 ÷ 4 = 2,5 não é inteiro."],["10","10 é a maior frequência. ω₀ tem que caber um número inteiro de vezes em todas."],["20","Isso é o mmc. Para ω₀ usamos o mdc."]]' data-right="mdc(4, 10) = 2, porque $4 = 2\cdot 2$ e $10 = 5\cdot 2$.">
+  <span class="tag">Aquecimento 1 · Lição 1</span>
+  <p class="prompt">Qual a frequência fundamental de $g(t) = 1 + 3\cos(4t) + 5\sen(10t)$?</p>
+  <div class="num-row"><label>$\omega_0 =$ <input type="text" inputmode="decimal" autocomplete="off" aria-label="ômega zero"></label> rad/s <button>Conferir</button></div>
+</div>
+
+<div class="ex mcq">
+  <span class="tag">Aquecimento 2 · Lição 2</span>
+  <p class="prompt">Qual é o conjugado de $6{,}2 - j4{,}3$?</p>
+  <div class="opts">
+    <button data-fb="O conjugado não mexe na parte real: só a imaginária troca de sinal.">$-6{,}2 - j4{,}3$</button>
+    <button data-correct data-fb="A parte real fica e a imaginária troca de sinal: $6{,}2 + j4{,}3$.">$6{,}2 + j4{,}3$</button>
+    <button data-fb="O conjugado não mexe na parte real, e a imaginária troca de sinal.">$-6{,}2 + j4{,}3$</button>
+    <button data-fb="Esse é o próprio número. O conjugado troca o sinal da parte imaginária.">$6{,}2 - j4{,}3$</button>
+  </div>
+</div>
+
+<div class="ex num" data-answer="2+3j" data-traps='[["2-3j","Cuidado com o sinal duplo: −j·(−6) = +6j. Então C₂ = (4 + 6j)/2."],["4+6j","Faltou dividir por 2."],["-2+3j","A parte real é a₂/2 = 4/2 = 2, positiva."]]' data-right="$C_2 = \dfrac{4 - j(-6)}{2} = \dfrac{4 + j6}{2} = 2 + j3$.">
+  <span class="tag">Aquecimento 3 · Lição 2</span>
+  <p class="prompt">Um sinal tem $a_2 = 4$ e $b_2 = -6$. Quanto vale $C_2$?</p>
+  <div class="num-row"><label>$C_2 =$ <input type="text" autocomplete="off" aria-label="C2"></label> <button>Conferir</button></div>
+</div>
+
+<!-- ===================================================== -->
+<h2>1. O caminho de volta</h2>
+
+<p>Na Lição 2 você foi de $a_n, b_n$ para $C_n$ com
+$$C_0 = a_0, \qquad C_n = \frac{a_n - j\,b_n}{2}.$$
+Na Questão 5 é o contrário: você recebe os $C_n$ e precisa dos $a_n$ e $b_n$. É a mesma fórmula, só que resolvida para o outro lado.</p>
+
+<div class="box"><span class="label">Fórmula de volta (apostila 2, p. 2, lida ao contrário)</span>
+$$a_0 = C_0 \qquad\qquad a_n = 2\,\text{Re}(C_n) \qquad\qquad b_n = -2\,\text{Im}(C_n) \quad (n \ge 1)$$
+Cada $C_n$ com $n \ge 1$ vira o termo $\;a_n\cos(n\omega_0 t) + b_n\sen(n\omega_0 t)$.
+</div>
+
+<div class="why">
+<p style="margin:.2rem 0">Multiplique os dois lados da fórmula da Lição 2 por 2:
+$$2C_n = a_n - j\,b_n = a_n + j(-b_n).$$
+Dois números complexos são iguais quando as partes reais são iguais <em>e</em> as partes imaginárias são iguais. Comparando:</p>
+<ul style="margin:.3rem 0">
+  <li>parte real: $2\,\text{Re}(C_n) = a_n$;</li>
+  <li>parte imaginária: $2\,\text{Im}(C_n) = -b_n$. Multiplicando por $-1$: $b_n = -2\,\text{Im}(C_n)$.</li>
+</ul>
+<p style="margin:.2rem 0">O 2 aparece porque, na Lição 2, cada cosseno e cada seno se dividiu em duas metades, uma em $C_n$ e outra em $C_{-n}$. Para voltar, juntamos as duas metades. O $C_0$ não foi dividido, então ele volta como está.</p>
+</div>
+
+<div class="warn"><p style="margin:.2rem 0">Duas armadilhas: (1) o $b_n$ sai com o sinal <strong>trocado</strong> em relação à parte imaginária, e (2) o $C_0$ <strong>não</strong> é multiplicado por 2.</p></div>
+
+<figure class="figure" id="fig-volta">
+  <figcaption>O número $C = 3 + j2$ no plano. A sombra no eixo real é $\text{Re}(C) = 3$, então $a = 2\cdot 3 = 6$. A sombra no eixo imaginário é $\text{Im}(C) = 2$, então $b = -2\cdot 2 = -4$. Passe o mouse nos pontos para ver os valores.</figcaption>
+</figure>
+
+<h3>A frequência de cada termo</h3>
+<p>O índice $n$ diz quantas vezes $\omega_0$ cabe na frequência do termo: o termo de índice $n$ tem frequência $n\,\omega_0$. Com $\omega_0 = 4{,}3$, o termo $n = 3$ tem frequência $3 \cdot 4{,}3 = 12{,}9$. É a leitura da Lição 1 ao contrário: lá você fazia $n = \text{frequência} \div \omega_0$.</p>
+
+<p class="side">No vetor, a contagem começa em 0: a 1ª posição é $C_0$, a 2ª é $C_1$, a 4ª é $C_3$.</p>
+
+<p>E se um $C_n$ for zero (ou não aparecer no vetor)? Então $a_n = b_n = 0$ e esse termo simplesmente não existe em $f(t)$.</p>
+
+<h3>Receita</h3>
+<ol>
+  <li>Numere o vetor a partir de zero: $(C_0, C_1, C_2, \dots)$.</li>
+  <li>$a_0 = C_0$.</li>
+  <li>Para cada $C_n \ne 0$ com $n \ge 1$: $a_n = 2\,\text{Re}(C_n)$ e $b_n = -2\,\text{Im}(C_n)$.</li>
+  <li>Frequência do termo: $n\,\omega_0$.</li>
+  <li>Monte $f(t) = a_0 + \sum \big[a_n\cos(n\omega_0 t) + b_n\sen(n\omega_0 t)\big]$, pulando os termos zero. Um $b_n$ negativo vira um sinal de menos na frente do seno.</li>
+  <li><strong>Confira</strong> indo para a frente (Lição 2): $\dfrac{a_n - j b_n}{2}$ tem que dar o $C_n$ do enunciado.</li>
+</ol>
+
+<h3>Exemplo A: $C_n = \left(5,\ -j,\ \tfrac{3}{2}\right)$ com $\omega_0 = 2\pi$</h3>
+<div class="worked">
+<ol>
+  <li>Numerando: $C_0 = 5$, $C_1 = -j$, $C_2 = \tfrac{3}{2}$.</li>
+  <li>$a_0 = C_0 = 5$.</li>
+  <li>$C_1 = -j = 0 + j(-1)$: $\text{Re} = 0$ e $\text{Im} = -1$. Então $a_1 = 2\cdot 0 = 0$ e $b_1 = -2\cdot(-1) = 2$. Frequência $1\cdot 2\pi = 2\pi$.</li>
+  <li>$C_2 = \tfrac{3}{2} = 1{,}5 + j0$: $a_2 = 2\cdot 1{,}5 = 3$ e $b_2 = -2\cdot 0 = 0$. Frequência $2\cdot 2\pi = 4\pi$.</li>
+  <li>Montando: $f(t) = 5 + 0\cdot\cos(2\pi t) + 2\sen(2\pi t) + 3\cos(4\pi t) + 0\cdot\sen(4\pi t)$, ou seja,
+  $$f(t) = 5 + 2\sen(2\pi t) + 3\cos(4\pi t).$$</li>
+</ol>
+</div>
+<p class="small muted">É o mesmo sinal das Lições 1 e 2: lá você foi do sinal para os $C_n$, aqui voltou dos $C_n$ para o sinal.</p>
+
+<h3>Exemplo B: $C_n = (-1,\ 3 + j2)$ com $\omega_0 = 5$</h3>
+<div class="worked">
+<ol>
+  <li>$a_0 = C_0 = -1$.</li>
+  <li>$C_1 = 3 + j2$: $a_1 = 2\cdot 3 = 6$ e $b_1 = -2\cdot 2 = -4$. Frequência $1\cdot 5 = 5$.</li>
+  <li>Montando: $f(t) = -1 + 6\cos(5t) + (-4)\sen(5t) = -1 + 6\cos(5t) - 4\sen(5t)$.</li>
+  <li>Conferindo pela Lição 2: $C_1 = \dfrac{6 - j(-4)}{2} = \dfrac{6 + j4}{2} = 3 + j2$. Bateu.</li>
+</ol>
+</div>
+
+<div class="ex mcq">
+  <span class="tag">Exercício 1</span>
+  <p class="prompt">Se $C_1 = 4 - j3$, quanto valem $a_1$ e $b_1$?</p>
+  <div class="opts two">
+    <button data-fb="Faltou o 2: $a_1 = 2\cdot\text{Re}(C_1)$ e $b_1 = -2\cdot\text{Im}(C_1)$.">$a_1 = 4$ e $b_1 = 3$</button>
+    <button data-fb="Faltou o 2 nas duas contas.">$a_1 = 4$ e $b_1 = -3$</button>
+    <button data-fb="Sinal do $b_1$: $\text{Im}(C_1) = -3$, então $b_1 = -2\cdot(-3) = +6$.">$a_1 = 8$ e $b_1 = -6$</button>
+    <button data-correct data-fb="$a_1 = 2\cdot 4 = 8$ e $b_1 = -2\cdot(-3) = 6$. Confira: $(8 - j6)/2 = 4 - j3$.">$a_1 = 8$ e $b_1 = 6$</button>
+  </div>
+</div>
+
+<div class="ex num" data-answer="12" data-traps='[["-12","Sinal: Im(C₂) = −6, então b₂ = −2·(−6) = +12."],["6","Faltou multiplicar por 2."],["-6","Faltou multiplicar por 2, e o sinal troca: b₂ = −2·Im(C₂)."]]' data-right="$C_2 = -j6 = 0 + j(-6)$, então $b_2 = -2\cdot(-6) = 12$ (e $a_2 = 0$). O termo é $12\sen(2\omega_0 t)$.">
+  <span class="tag">Exercício 2</span>
+  <p class="prompt">Se $C_2 = -j6$, quanto vale $b_2$?</p>
+  <div class="num-row"><label>$b_2 =$ <input type="text" autocomplete="off" aria-label="b2"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="3" data-traps='[["4","A contagem começa em 0: a 1ª posição é C₀. Então a 4ª posição é C₃."],["2","Conte de novo a partir do zero: C₀, C₁, C₂, C₃."]]' data-right="Posições: $C_0 = 12{,}6$, $C_1 = 12{,}6 + j4{,}3$, $C_2 = 0$, $C_3 = 6{,}2 - j4{,}3$.">
+  <span class="tag">Exercício 3</span>
+  <p class="prompt">No vetor $C_n = (12{,}6,\ 12{,}6 + j4{,}3,\ 0,\ 6{,}2 - j4{,}3)$, o número $6{,}2 - j4{,}3$ é o $C_n$ de qual índice $n$?</p>
+  <div class="num-row"><label>$n =$ <input type="text" inputmode="decimal" autocomplete="off" aria-label="índice n"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="12.9" data-traps='[["4.3","4,3 é o ω₀. O termo de índice 3 tem frequência 3·ω₀."],["17.2","Isso é 4·ω₀. O índice é 3."],["8.6","Isso é 2·ω₀. O índice é 3."]]' data-right="$3\cdot 4{,}3 = 12{,}9$ rad/s.">
+  <span class="tag">Exercício 4</span>
+  <p class="prompt">Com $\omega_0 = 4{,}3$, qual é a frequência do termo de índice $n = 3$?</p>
+  <div class="num-row"><label>frequência $=$ <input type="text" inputmode="decimal" autocomplete="off" aria-label="frequência"></label> rad/s <button>Conferir</button></div>
+</div>
+
+<div class="ex mcq">
+  <span class="tag">Exercício 5</span>
+  <p class="prompt">Com $\omega_0 = 2$, qual termo de $f(t)$ vem de $C_3 = 1 + j$?</p>
+  <div class="opts two">
+    <button data-correct data-fb="$a_3 = 2\cdot 1 = 2$, $b_3 = -2\cdot 1 = -2$, frequência $3\cdot 2 = 6$.">$2\cos(6t) - 2\sen(6t)$</button>
+    <button data-fb="Sinal do seno: $b_3 = -2\cdot\text{Im}(C_3) = -2$.">$2\cos(6t) + 2\sen(6t)$</button>
+    <button data-fb="O cosseno vem da parte real: $a_3 = 2\cdot 1 = +2$. Só o seno troca de sinal.">$-2\cos(6t) + 2\sen(6t)$</button>
+    <button data-fb="Frequência: o termo de índice 3 tem frequência $3\omega_0 = 6$.">$2\cos(2t) - 2\sen(2t)$</button>
+  </div>
+</div>
+
+<!-- ===================================================== -->
+<h2>2. Desafio: a Questão 5 inteira</h2>
+
+<p><span class="exam">Q5</span> <em>Seja um sinal $f$ cujo espectro está mostrado no vetor (complexo) abaixo:
+$$C_n = (\mathbf{12{,}6},\ 12{,}6 + j4{,}3,\ 0,\ 6{,}2 - j4{,}3), \qquad \omega_0 = 4{,}3, \qquad j^2 = -1,$$
+onde o valor em negrito corresponde a $C_0$ e os valores não representados são assumidos como nulos. Obtenha a expressão correta para $f(t)$ como uma série trigonométrica de Fourier. Obs.: note que $C_{-n} = C_n^*$.</em></p>
+
+<p class="side">O 4,3 aparece duas vezes: é o $\omega_0$ e também a parte imaginária de $C_1$. É coincidência, não confunda os dois.</p>
+
+<p>Faça no papel, termo por termo. Depois confira cada número:</p>
+
+<div class="ex num" data-answer="12.6" data-traps='[["25.2","O C₀ não é multiplicado por 2: a₀ = C₀."]]' data-right="$a_0 = C_0 = 12{,}6$.">
+  <span class="tag">Q5 · $a_0$</span>
+  <div class="num-row"><label>$a_0 =$ <input type="text" autocomplete="off" aria-label="a0"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="25.2" data-traps='[["12.6","Faltou multiplicar por 2: a₁ = 2·Re(C₁)."]]' data-right="$a_1 = 2\cdot\text{Re}(C_1) = 2\cdot 12{,}6 = 25{,}2$.">
+  <span class="tag">Q5 · $a_1$</span>
+  <div class="num-row"><label>$a_1 =$ <input type="text" autocomplete="off" aria-label="a1"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="-8.6" data-traps='[["8.6","Sinal: b₁ = −2·Im(C₁) = −2·4,3."],["4.3","Faltou multiplicar por −2: b₁ = −2·Im(C₁)."],["-4.3","Faltou multiplicar por 2."]]' data-right="$b_1 = -2\cdot\text{Im}(C_1) = -2\cdot 4{,}3 = -8{,}6$.">
+  <span class="tag">Q5 · $b_1$</span>
+  <div class="num-row"><label>$b_1 =$ <input type="text" autocomplete="off" aria-label="b1"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="12.4" data-traps='[["6.2","Faltou multiplicar por 2: a₃ = 2·Re(C₃)."]]' data-right="$C_3 = 6{,}2 - j4{,}3$ (4ª posição, contando do zero), então $a_3 = 2\cdot 6{,}2 = 12{,}4$.">
+  <span class="tag">Q5 · $a_3$</span>
+  <div class="num-row"><label>$a_3 =$ <input type="text" autocomplete="off" aria-label="a3"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="8.6" data-traps='[["-8.6","Sinal duplo: Im(C₃) = −4,3, então b₃ = −2·(−4,3) = +8,6."],["4.3","Faltou multiplicar por 2."],["-4.3","Faltou multiplicar por −2: b₃ = −2·Im(C₃)."]]' data-right="$b_3 = -2\cdot\text{Im}(C_3) = -2\cdot(-4{,}3) = 8{,}6$.">
+  <span class="tag">Q5 · $b_3$</span>
+  <div class="num-row"><label>$b_3 =$ <input type="text" autocomplete="off" aria-label="b3"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex mcq">
+  <span class="tag">Q5 · $f(t)$</span>
+  <p class="prompt">Então a resposta da Questão 5 é:</p>
+  <div class="opts one">
+    <button data-fb="Sinais dos senos trocados: $b_n = -2\,\text{Im}(C_n)$, então $b_1 = -8{,}6$ e $b_3 = +8{,}6$.">$12{,}6 + 25{,}2\cos(4{,}3t) + 8{,}6\sen(4{,}3t) + 12{,}4\cos(12{,}9t) - 8{,}6\sen(12{,}9t)$</button>
+    <button data-fb="Faltou multiplicar por 2 (e os sinais dos senos trocam): $a_n = 2\,\text{Re}(C_n)$, $b_n = -2\,\text{Im}(C_n)$.">$12{,}6 + 12{,}6\cos(4{,}3t) - 4{,}3\sen(4{,}3t) + 6{,}2\cos(12{,}9t) + 4{,}3\sen(12{,}9t)$</button>
+    <button data-correct data-fb="$a_0 = 12{,}6$; $n = 1$: $25{,}2\cos(4{,}3t) - 8{,}6\sen(4{,}3t)$; $n = 2$: nada; $n = 3$: $12{,}4\cos(12{,}9t) + 8{,}6\sen(12{,}9t)$.">$12{,}6 + 25{,}2\cos(4{,}3t) - 8{,}6\sen(4{,}3t) + 12{,}4\cos(12{,}9t) + 8{,}6\sen(12{,}9t)$</button>
+    <button data-fb="Frequência do último termo: $6{,}2 - j4{,}3$ é o $C_3$ (contando do zero), então a frequência é $3\cdot 4{,}3 = 12{,}9$.">$12{,}6 + 25{,}2\cos(4{,}3t) - 8{,}6\sen(4{,}3t) + 12{,}4\cos(8{,}6t) + 8{,}6\sen(8{,}6t)$</button>
+  </div>
+</div>
+
+<h3>Resolução completa (abra só depois de tentar)</h3>
+<div class="steps">
+<ol>
+  <li><strong>Numerar o vetor</strong> a partir de zero: $C_0 = 12{,}6$, $C_1 = 12{,}6 + j4{,}3$, $C_2 = 0$, $C_3 = 6{,}2 - j4{,}3$. Para $n \ge 4$, $C_n = 0$ ("valores não representados são nulos").</li>
+  <li><strong>Constante:</strong> $a_0 = C_0 = 12{,}6$. <em>Por quê:</em> o $C_0$ nunca foi dividido por 2, então volta como está.</li>
+  <li><strong>$n = 1$</strong> (frequência $1\cdot 4{,}3 = 4{,}3$): $\text{Re}(C_1) = 12{,}6$ e $\text{Im}(C_1) = 4{,}3$.
+  $a_1 = 2\cdot 12{,}6 = 25{,}2$ e $b_1 = -2\cdot 4{,}3 = -8{,}6$. Termo: $25{,}2\cos(4{,}3t) - 8{,}6\sen(4{,}3t)$.</li>
+  <li><strong>$n = 2$</strong>: $C_2 = 0$, então $a_2 = b_2 = 0$. Não há termo com frequência $8{,}6$.</li>
+  <li><strong>$n = 3$</strong> (frequência $3\cdot 4{,}3 = 12{,}9$): $\text{Re}(C_3) = 6{,}2$ e $\text{Im}(C_3) = -4{,}3$.
+  $a_3 = 2\cdot 6{,}2 = 12{,}4$ e $b_3 = -2\cdot(-4{,}3) = 8{,}6$. Termo: $12{,}4\cos(12{,}9t) + 8{,}6\sen(12{,}9t)$.</li>
+  <li><strong>Resposta:</strong>
+  $$f(t) = 12{,}6 + 25{,}2\cos(4{,}3t) - 8{,}6\sen(4{,}3t) + 12{,}4\cos(12{,}9t) + 8{,}6\sen(12{,}9t).$$</li>
+  <li><strong>Conferência pela Lição 2:</strong> $C_1 = \dfrac{25{,}2 - j(-8{,}6)}{2} = 12{,}6 + j4{,}3$ e $C_3 = \dfrac{12{,}4 - j\cdot 8{,}6}{2} = 6{,}2 - j4{,}3$. Os dois batem com o enunciado.</li>
+  <li><strong>E a observação $C_{-n} = C_n^*$?</strong> Ela só avisa que o sinal é real, e por isso pode ser escrito com senos e cossenos. A fórmula $a_n = 2\,\text{Re}(C_n)$ já conta o $C_{-n}$: é dele que vem a "outra metade", o fator 2.</li>
+</ol>
+</div>
+
+<h3>Mesma questão, outros números</h3>
+<p>Resolva do zero: $\;C_n = (-2,\ 3 - j,\ 0,\ 0,\ j4)$ com $\omega_0 = 1{,}5$.</p>
+
+<div class="ex num" data-answer="2" data-traps='[["-2","Sinal duplo: Im(C₁) = −1, então b₁ = −2·(−1) = +2."],["1","Faltou multiplicar por 2."],["-1","Faltou multiplicar por −2."]]' data-right="$C_1 = 3 - j$: $\text{Im}(C_1) = -1$, então $b_1 = -2\cdot(-1) = 2$ (e $a_1 = 6$).">
+  <span class="tag">Variação · $b_1$</span>
+  <div class="num-row"><label>$b_1 =$ <input type="text" autocomplete="off" aria-label="b1"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="6" data-traps='[["7.5","Isso é 5·ω₀. O j4 está na 5ª posição, que é o C₄ (contando do zero)."],["1.5","Isso é o ω₀. O termo de índice 4 tem frequência 4·ω₀."]]' data-right="O $j4$ é o $C_4$ (5ª posição), então a frequência é $4\cdot 1{,}5 = 6$.">
+  <span class="tag">Variação · frequência do último termo</span>
+  <div class="num-row"><label>frequência $=$ <input type="text" inputmode="decimal" autocomplete="off" aria-label="frequência"></label> rad/s <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="-8" data-traps='[["8","Sinal: b₄ = −2·Im(C₄) = −2·4."],["4","Faltou multiplicar por −2."],["-4","Faltou multiplicar por 2."]]' data-right="$C_4 = j4$: $b_4 = -2\cdot 4 = -8$. Resposta completa: $f(t) = -2 + 6\cos(1{,}5t) + 2\sen(1{,}5t) - 8\sen(6t)$.">
+  <span class="tag">Variação · $b_4$</span>
+  <div class="num-row"><label>$b_4 =$ <input type="text" autocomplete="off" aria-label="b4"></label> <button>Conferir</button></div>
+</div>
+
+<!-- ===================================================== -->
+<h2>3. Lembrar sem olhar</h2>
+<p>Responda em voz alta ou no papel antes de abrir.</p>
+
+<details class="recall"><summary>Como se tiram $a_n$ e $b_n$ de $C_n$? E o $a_0$?</summary>
+$a_n = 2\,\text{Re}(C_n)$, $b_n = -2\,\text{Im}(C_n)$ e $a_0 = C_0$ (sem o 2).</details>
+
+<details class="recall"><summary>Qual a frequência do termo de índice $n$?</summary>
+$n\,\omega_0$. Lembre que o vetor começa no $C_0$.</details>
+
+<details class="recall"><summary>Como conferir a resposta da Q5?</summary>
+Voltar pela Lição 2: $C_n = \dfrac{a_n - j b_n}{2}$ tem que dar os números do enunciado.</details>
+
+<details class="recall"><summary>E se um $C_n$ for zero?</summary>
+Então $a_n = b_n = 0$ e não existe termo com frequência $n\omega_0$.</details>
+
+<!-- ===================================================== -->
+<h2>Para ler</h2>
+<p><strong>Fonte principal:</strong> sua apostila <a href="../Conteudo/15-sfourier2.pdf">15-sfourier2.pdf</a>, páginas 2 e 3: a fórmula $C_n = (a_n - jb_n)/2$, que aqui foi lida ao contrário. Depois veja a <a href="../Conteudo/18-DFT.pdf">18-DFT.pdf</a>, páginas 20 e 21: o sinal $5 + 2\sen(2\pi t) + 3\cos(4\pi t)$ e os seus $C_n$, os mesmos do Exemplo A.</p>
+<p><strong>Para consulta rápida:</strong> <a href="../reference/formulario.html">Formulário</a>, seção 5.</p>
+
+<div class="ask">
+<strong>Dúvida em algum passo?</strong> Pergunte para mim (o Claude) no chat, por exemplo: “por que o $b_n$ troca de sinal?” ou “por que o $C_0$ não dobra?”.
+<br><br>
+<strong>Ao terminar:</strong> anote o placar desta lição. Você combinou de me passar os placares de todas no final.
+</div>
+
+<nav class="nav pager" aria-label="Aula anterior e próxima"></nav>
+
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  SSPlot.plane(document.getElementById("fig-volta"), {
+    range: 4,
+    aria: "Plano complexo com o ponto C = 3 + j2. Linhas tracejadas ligam C à sua sombra no eixo real, em 3, e à sua sombra no eixo imaginário, em 2.",
+    points: [
+      { re: 3, im: 2, label: "C = 3 + j2", dx: 0, dy: -14, anchor: "middle" },
+      { re: 3, im: 0, label: "Re = 3 → a = 6", muted: true, dx: 0, dy: 32, anchor: "middle" },
+      { re: 0, im: 2, label: "Im = 2 → b = −4", muted: true, dx: -26, dy: 4, anchor: "end" }
+    ],
+    links: [{ from: 0, to: 1 }, { from: 0, to: 2 }]
+  });
+});
+</script>
+</body>
+</html>

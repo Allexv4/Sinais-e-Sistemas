@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lição 4 · Euler, círculo unitário e potências de W</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/course.js"></script>
+<script defer src="../assets/plot.js"></script>
+<script defer src="../assets/nav.js"></script>
+</head>
+<body>
+<main>
+
+<p class="kicker">Sinais e Sistemas · Lição 4 de 9 · cerca de 25 min</p>
+<h1>Euler, o círculo unitário e as potências de&nbsp;$W$</h1>
+<p class="subtitle">Antes de calcular uma DFT, você precisa saber quanto vale $W$. Aqui você monta a tabela que vai usar nas Questões 3 e 4.</p>
+
+<div class="goal">
+  <strong>Ao final desta lição você vai conseguir:</strong>
+  <ul>
+    <li>transformar $e^{-j\theta}$ em $\cos\theta - j\sen\theta$ (fórmula de Euler);</li>
+    <li>calcular $W = e^{-j2\pi/N}$ e as suas potências para $N = 4$ e $N = 5$;</li>
+    <li>reduzir expoentes grandes como $W^{12}$, usando $W^N = 1$.</li>
+  </ul>
+  <p style="margin:.6rem 0 0"><span class="exam">Q3</span> <span class="exam">Q4</span> Esta lição ainda não resolve nenhuma questão sozinha, mas sem ela as duas questões de DFT não saem. No fim você monta a <strong>tabela de $W$ para $N = 5$</strong>, que é exatamente o que as Q3 e Q4 usam.</p>
+</div>
+
+<!-- ===================================================== -->
+<h2>0. Aquecimento: Lições 2 e 3</h2>
+
+<div class="ex num" data-answer="-10" data-traps='[["10","Sinal: b₁ = −2·Im(C₁) = −2·5."],["5","Faltou multiplicar por −2."],["-5","Faltou multiplicar por 2."],["-4","Isso é 2·Re(C₁), que dá o a₁. O b₁ vem da parte imaginária."]]' data-right="$b_1 = -2\cdot\text{Im}(C_1) = -2\cdot 5 = -10$ (e $a_1 = 2\cdot(-2) = -4$).">
+  <span class="tag">Aquecimento 1 · Lição 3</span>
+  <p class="prompt">Se $C_1 = -2 + j5$, quanto vale $b_1$?</p>
+  <div class="num-row"><label>$b_1 =$ <input type="text" autocomplete="off" aria-label="b1"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex mcq">
+  <span class="tag">Aquecimento 2 · Lição 2</span>
+  <p class="prompt">Se $C_2 = -j3$, quanto vale $C_{-2}$?</p>
+  <div class="opts two">
+    <button data-fb="$C_{-2}$ é o <em>conjugado</em> de $C_2$, e não o próprio $C_2$.">$C_{-2} = -j3$</button>
+    <button data-fb="O conjugado só troca o sinal da parte imaginária, sem mudar o tamanho.">$C_{-2} = -3$</button>
+    <button data-correct data-fb="$C_{-2} = C_2^* = (-j3)^* = j3$: a parte imaginária troca de sinal.">$C_{-2} = j3$</button>
+    <button data-fb="O conjugado não tira o $j$: só troca o sinal da parte imaginária.">$C_{-2} = 3$</button>
+  </div>
+</div>
+
+<!-- ===================================================== -->
+<h2>1. Ângulos e o círculo unitário</h2>
+
+<p>As fórmulas da DFT medem ângulos em <strong>radianos</strong>. Uma volta inteira vale $2\pi$ radianos, que é o mesmo que $360°$. Para passar de radianos para graus, troque $\pi$ por $180°$:
+$$\frac{2\pi}{4} = \frac{360°}{4} = 90°, \qquad \frac{2\pi}{5} = \frac{360°}{5} = 72°.$$</p>
+
+<p>O <strong>círculo unitário</strong> é o círculo de raio 1 com centro na origem. Ande pelo círculo a partir do ponto $(1, 0)$ até um ângulo $\theta$. O ponto onde você para tem:</p>
+
+<div class="box"><span class="label">Seno e cosseno no círculo</span>
+coordenada horizontal $= \cos\theta$, &nbsp;&nbsp; coordenada vertical $= \sen\theta$.<br>
+Ângulo positivo: sentido <strong>anti-horário</strong>. Ângulo negativo: sentido <strong>horário</strong>.
+</div>
+
+<p class="side">É a definição de seno e cosseno pelo círculo. Veja a seção 7.3 do livro OpenStax de Álgebra e Trigonometria, em português, no link do fim da página.</p>
+
+<div class="ex num" data-answer="72" data-traps='[["36","Isso é π/5. Aqui é 2π/5: troque π por 180°, então 2·180°/5."],["144","Isso é 4π/5. Aqui é 2π/5 = 360°/5."],["1.2566","Esse é o valor em radianos. A pergunta pede em graus: troque π por 180°."]]' data-right="$\dfrac{2\pi}{5} = \dfrac{2\cdot 180°}{5} = \dfrac{360°}{5} = 72°$.">
+  <span class="tag">Exercício 1</span>
+  <p class="prompt">Quanto vale o ângulo $\dfrac{2\pi}{5}$ em graus?</p>
+  <div class="num-row"><label>$\dfrac{2\pi}{5} =$ <input type="text" inputmode="decimal" autocomplete="off" aria-label="ângulo em graus"></label> graus <button>Conferir</button></div>
+</div>
+
+<!-- ===================================================== -->
+<h2>2. A fórmula de Euler e o $W$</h2>
+
+<p>A apostila define $W$ com uma exponencial complexa. Você não precisa saber o que é "elevar $e$ a um número complexo". A fórmula de Euler transforma essa exponencial em cosseno e seno:</p>
+
+<div class="box"><span class="label">Fórmula de Euler (apostila 2, p. 1)</span>
+$$e^{j\theta} = \cos\theta + j\sen\theta \qquad\qquad e^{-j\theta} = \cos\theta - j\sen\theta$$
+</div>
+
+<div class="why"><p style="margin:.2rem 0">A segunda fórmula é a primeira com o ângulo $-\theta$. Andar para trás (sentido horário) leva ao ponto espelhado, embaixo do eixo horizontal: a coordenada horizontal fica igual, $\cos(-\theta) = \cos\theta$, e a vertical troca de sinal, $\sen(-\theta) = -\sen\theta$. Por isso $e^{-j\theta}$ é o <strong>conjugado</strong> de $e^{j\theta}$.</p></div>
+
+<p>Então $e^{-j\theta}$ é o ponto do círculo unitário no ângulo $\theta$ medido <strong>no sentido horário</strong>, escrito como número complexo: a parte real é a coordenada horizontal e a parte imaginária é a vertical.</p>
+
+<div class="box"><span class="label">O W da DFT (apostila DFT, p. 11)</span>
+$$W = e^{-j\,2\pi/N} = \cos\frac{2\pi}{N} - j\sen\frac{2\pi}{N}$$
+$N$ é o número de amostras. $W$ é o ponto do círculo a $\frac{360°}{N}$ no sentido horário.
+</div>
+
+<h3>Exemplo: $N = 4$ (apostila DFT, p. 19)</h3>
+<div class="worked">
+<ol>
+  <li>Ângulo: $\dfrac{2\pi}{4} = \dfrac{360°}{4} = 90°$.</li>
+  <li>Euler: $W = \cos 90° - j\sen 90° = 0 - j\cdot 1 = -j$.</li>
+  <li>No desenho: $90°$ no sentido horário a partir de $1$ leva ao ponto mais baixo do círculo, $(0, -1)$, que é o número $-j$.</li>
+</ol>
+</div>
+
+<div class="ex mcq">
+  <span class="tag">Exercício 2</span>
+  <p class="prompt">Para $N = 4$, quanto vale $W = e^{-j2\pi/4}$?</p>
+  <div class="opts two">
+    <button data-fb="$j$ seria o ponto mais alto do círculo, alcançado no sentido <em>anti</em>-horário. O sinal de menos no expoente manda ir no sentido horário.">$W = j$</button>
+    <button data-fb="$-1$ fica a $180°$. Para $N = 4$, o ângulo é $360°/4 = 90°$.">$W = -1$</button>
+    <button data-fb="$1$ é o ponto de partida (ângulo zero). $W$ anda $90°$ a partir dele.">$W = 1$</button>
+    <button data-correct data-fb="$W = \cos 90° - j\sen 90° = 0 - j = -j$.">$W = -j$</button>
+  </div>
+</div>
+
+<h3>Agora $N = 5$, o caso das Questões 3 e 4</h3>
+<div class="worked">
+<ol>
+  <li>Ângulo: $\dfrac{2\pi}{5} = 72°$.</li>
+  <li>Euler: $W = \cos 72° - j\sen 72°$.</li>
+  <li>Valores: $\cos 72° \approx 0{,}309$ e $\sen 72° \approx 0{,}951$.</li>
+  <li>Resultado: $W \approx 0{,}309 - j0{,}951$.</li>
+</ol>
+</div>
+
+<div class="box"><span class="label">De onde tirar cos 72° e sen 72° na prova</span>
+<strong>Com calculadora:</strong> coloque no modo <strong>DEG</strong> (graus) e digite $\cos(72)$ e $\sen(72)$. No modo RAD, digite $\cos(2\pi/5)$. O modo errado dá números errados sem aviso.<br>
+<strong>Sem calculadora:</strong> decore só quatro números. Para $72°$: <strong>0,309</strong> e <strong>0,951</strong>. Para $144°$: <strong>0,809</strong> e <strong>0,588</strong>. O sinal de cada um sai do desenho, como você vai ver na seção 3.
+</div>
+
+<p class="side">Qual número vai na parte real? O ângulo $72°$ está a só $18°$ do eixo vertical, então o ponto está "alto": a coordenada vertical é a maior, $0{,}951$.</p>
+
+<div class="ex num" data-answer="0.309-0.951j" data-traps='[["0.309+0.951j","Sinal: e^(−jθ) = cos θ − j·sen θ. O W fica embaixo do eixo real."],["0.951-0.309j","Trocou cosseno com seno: a parte real é o cos 72° = 0,309."],["-0.309-0.951j","cos 72° é positivo: o ponto está à direita do eixo vertical."]]' data-right="$W = \cos 72° - j\sen 72° \approx 0{,}309 - j0{,}951$.">
+  <span class="tag">Exercício 3</span>
+  <p class="prompt">Para $N = 5$, escreva $W$ na forma $x + jy$. <span class="hint-input">Por exemplo, <code>0.5-0.2j</code>. Três casas decimais bastam.</span></p>
+  <div class="num-row"><label>$W \approx$ <input type="text" autocomplete="off" aria-label="W"></label> <button>Conferir</button></div>
+</div>
+
+<!-- ===================================================== -->
+<h2>3. Potências de $W$: andar no círculo</h2>
+
+<p>Para multiplicar exponenciais, somam-se os expoentes: $e^{a}\cdot e^{b} = e^{a+b}$. Então
+$$W^m = \underbrace{W\cdot W\cdots W}_{m\ \text{vezes}} = e^{-j\,2\pi m/N}.$$
+Isso quer dizer que <strong>$W^m$ é andar $m$ passos de $\frac{360°}{N}$ no sentido horário</strong>. Você não precisa multiplicar números complexos: basta multiplicar o ângulo.</p>
+
+<figure class="figure" id="fig-n4">
+  <figcaption><strong>$N = 4$:</strong> cada passo é $90°$ no sentido horário. $W^0 = 1$, $W^1 = -j$, $W^2 = -1$, $W^3 = j$. O 4º passo volta ao início: $W^4 = 1$.</figcaption>
+</figure>
+
+<p>Depois de $N$ passos você deu uma volta inteira e voltou ao ponto de partida:</p>
+
+<div class="box"><span class="label">Redução de expoentes (apostila DFT, p. 13)</span>
+$$W^N = e^{-j2\pi} = \cos 360° - j\sen 360° = 1$$
+Então se pode <strong>tirar $N$ do expoente</strong> quantas vezes for preciso: o expoente vira o <strong>resto da divisão por $N$</strong>.<br>
+Para $N = 5$: $\;W^6 = W^1,\ W^8 = W^3,\ W^9 = W^4,\ W^{12} = W^2,\ W^{16} = W^1$.
+</div>
+
+<div class="why"><p style="margin:.2rem 0">Exemplo: $W^{12} = W^{5}\cdot W^{5}\cdot W^{2} = 1\cdot 1\cdot W^2 = W^2$. Andar 12 passos é dar duas voltas completas (10 passos) e mais 2. Na prática: $12 \div 5 = 2$ com resto $\mathbf{2}$.</p></div>
+
+<figure class="figure" id="fig-n5">
+  <figcaption><strong>$N = 5$:</strong> cada passo é $72°$ no sentido horário. Os pares ligados pela linha tracejada são espelhos: $W^4$ é o conjugado de $W^1$, e $W^3$ é o conjugado de $W^2$. Passe o mouse nos pontos para ver os valores.</figcaption>
+</figure>
+
+<div class="box"><span class="label">Espelho</span>
+$$W^{N-m} = \big(W^m\big)^* \qquad\text{Para } N = 5:\quad W^4 = W^*,\quad W^3 = (W^2)^*$$
+</div>
+
+<div class="why"><p style="margin:.2rem 0">$W^4$ está no ângulo $4\cdot 72° = 288°$ no sentido horário. Como uma volta inteira não muda o ponto, $288°$ no sentido horário é o mesmo que $360° - 288° = 72°$ no sentido <strong>anti</strong>-horário: o espelho de $W$. Na prática, isso economiza metade das contas: calcule $W$ e $W^2$ e troque o sinal da parte imaginária para obter $W^4$ e $W^3$.</p></div>
+
+<h3>A tabela que as Questões 3 e 4 usam ($N = 5$)</h3>
+<table>
+<thead><tr><th>$m$</th><th>ângulo (horário)</th><th>$W^m = \cos - j\sen$</th><th class="l">de onde vem</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>$0°$</td><td>$1$</td><td class="l">ponto de partida</td></tr>
+<tr><td>1</td><td>$72°$</td><td>$0{,}309 - j0{,}951$</td><td class="l">Euler com $72°$</td></tr>
+<tr><td>2</td><td>$144°$</td><td>$-0{,}809 - j0{,}588$</td><td class="l">Euler com $144°$</td></tr>
+<tr><td>3</td><td>$216°$</td><td>$-0{,}809 + j0{,}588$</td><td class="l">espelho de $W^2$</td></tr>
+<tr><td>4</td><td>$288°$</td><td>$0{,}309 + j0{,}951$</td><td class="l">espelho de $W^1$</td></tr>
+</tbody>
+</table>
+<p class="small muted">De onde saem os sinais de $W^2$: $144°$ no sentido horário cai à esquerda (parte real negativa) e embaixo (parte imaginária negativa). O ponto está a $36°$ do eixo horizontal, então a coordenada horizontal é a maior: $0{,}809$.</p>
+
+<div class="ex mcq">
+  <span class="tag">Exercício 4</span>
+  <p class="prompt">Com $N = 5$, a quanto equivale $W^{12}$?</p>
+  <div class="opts two">
+    <button data-fb="Tirando 5 uma vez sobra 7, que ainda é maior que 5. Tire de novo: $7 - 5 = 2$.">$W^{12} = W^7$</button>
+    <button data-correct data-fb="$12 = 5 + 5 + 2$, então $W^{12} = W^5\cdot W^5\cdot W^2 = W^2$ (resto de $12 \div 5$).">$W^{12} = W^2$</button>
+    <button data-fb="$12 \div 5$ dá 2 com resto 2. O expoente reduzido é o <em>resto</em>.">$W^{12} = W^3$</button>
+    <button data-fb="O resto de $12 \div 5$ é 2, não 1. Confira: $5 + 5 + 2 = 12$.">$W^{12} = W^1$</button>
+  </div>
+</div>
+
+<div class="ex num" data-answer="-1" data-traps='[["1","W⁶ não é W⁴. Tire 4 do expoente: W⁶ = W²."],["j","Isso é W³. Para N = 4: W⁶ = W^(6−4) = W²."],["-j","Isso é W¹. Para N = 4: W⁶ = W^(6−4) = W²."]]' data-right="Para $N = 4$: $W^6 = W^{6-4} = W^2 = (-j)^2 = -1$. No desenho: 6 passos de $90°$ = uma volta e mais meia volta.">
+  <span class="tag">Exercício 5</span>
+  <p class="prompt">Agora $N = 4$ (então $W = -j$). Quanto vale $W^6$?</p>
+  <div class="num-row"><label>$W^6 =$ <input type="text" autocomplete="off" aria-label="W elevado a 6"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex mcq">
+  <span class="tag">Exercício 6</span>
+  <p class="prompt">Com $N = 5$, qual destas igualdades é verdadeira?</p>
+  <div class="opts two">
+    <button data-correct data-fb="$W^{5-1} = (W^1)^*$: $W^4 = 0{,}309 + j0{,}951$ é o conjugado de $W = 0{,}309 - j0{,}951$.">$W^4 = W^*$</button>
+    <button data-fb="$-W$ seria o ponto do lado oposto do círculo. $W^4$ é o espelho de $W$ em relação ao eixo real.">$W^4 = -W$</button>
+    <button data-fb="Multiplicar $W$ por 4 sairia do círculo. Potência é andar no círculo, não esticar.">$W^4 = 4W$</button>
+    <button data-fb="$W^2$ está a $144°$ e $W^4$ está a $288°$ no sentido horário. São pontos diferentes.">$W^4 = W^2$</button>
+  </div>
+</div>
+
+<h3>Ligando com a DFT</h3>
+<p>Na Lição 5, a DFT vai usar potências $W^{n\cdot k}$, com expoentes que passam de $N$. Reduzir cada expoente é o primeiro passo de cada conta. Por exemplo, para $N = 5$ a linha $n = 2$ usa os expoentes $2\cdot 0, 2\cdot 1, \dots, 2\cdot 4 = 0, 2, 4, 6, 8$, que reduzidos ficam $0, 2, 4, 1, 3$.</p>
+
+<div class="ex mcq">
+  <span class="tag">Exercício 7</span>
+  <p class="prompt">Para $N = 5$, a linha $n = 3$ usa os expoentes $0, 3, 6, 9, 12$. Reduzidos, eles ficam:</p>
+  <div class="opts two">
+    <button data-fb="Confira o 6: $6 - 5 = 1$. E o 12: $12 - 10 = 2$.">$0,\ 3,\ 2,\ 4,\ 1$</button>
+    <button data-fb="Confira o último: $12 - 5 - 5 = 2$, não 3.">$0,\ 3,\ 1,\ 4,\ 3$</button>
+    <button data-correct data-fb="$6 \to 1$, $9 \to 4$, $12 \to 2$: o resto da divisão por 5.">$0,\ 3,\ 1,\ 4,\ 2$</button>
+    <button data-fb="O 6 também passa de 5: $6 - 5 = 1$.">$0,\ 3,\ 6,\ 4,\ 2$</button>
+  </div>
+</div>
+
+<!-- ===================================================== -->
+<h2>4. As duas contas com complexos que a DFT usa</h2>
+
+<p>Na Questão 3, as amostras são números reais. Então a DFT só precisa de duas operações:</p>
+
+<div class="box"><span class="label">Real × complexo: multiplique cada parte</span>
+$$3\cdot(0{,}309 - j0{,}951) = 3\cdot 0{,}309 - j\,3\cdot 0{,}951 = 0{,}927 - j2{,}853$$
+</div>
+<div class="box"><span class="label">Soma: real com real, imaginário com imaginário</span>
+$$(1{,}2 + j0{,}5) + (0{,}309 - j0{,}951) = (1{,}2 + 0{,}309) + j(0{,}5 - 0{,}951) = 1{,}509 - j0{,}451$$
+</div>
+
+<div class="ex num" data-answer="0.927-2.853j" data-traps='[["0.927-0.951j","Multiplique as duas partes por 3, inclusive a imaginária."],["0.309-2.853j","Multiplique as duas partes por 3, inclusive a real."],["3.309-0.951j","É multiplicação, não soma: 3·0,309 e 3·0,951."]]' data-right="$3W = 3\cdot 0{,}309 - j\,3\cdot 0{,}951 = 0{,}927 - j2{,}853$.">
+  <span class="tag">Exercício 8</span>
+  <p class="prompt">Para $N = 5$, calcule $3W$.</p>
+  <div class="num-row"><label>$3W \approx$ <input type="text" autocomplete="off" aria-label="3W"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="1.191-0.588j" data-traps='[["2.809-0.588j","A parte real de W² é negativa: 2 + (−0,809) = 1,191."],["1.191+0.588j","A parte imaginária de W² é −0,588, e somar 2 não mexe nela."],["-0.809-0.588j","Faltou somar o 2 na parte real."]]' data-right="$2 + W^2 = 2 + (-0{,}809 - j0{,}588) = 1{,}191 - j0{,}588$. O 2 é real: só entra na parte real.">
+  <span class="tag">Exercício 9</span>
+  <p class="prompt">Para $N = 5$, calcule $2 + W^2$.</p>
+  <div class="num-row"><label>$2 + W^2 \approx$ <input type="text" autocomplete="off" aria-label="2 mais W ao quadrado"></label> <button>Conferir</button></div>
+</div>
+
+<!-- ===================================================== -->
+<h2>5. Desafio: a tabela de $W$ para $N = 5$ sem olhar</h2>
+<p>Role a página para esconder a tabela. Monte $W^1, W^2, W^3, W^4$ no papel: ângulo, Euler, sinais pelo desenho e o espelho. Depois confira:</p>
+
+<div class="ex num" data-answer="0.309-0.951j" data-traps='[["0.309+0.951j","e^(−jθ) = cos θ − j·sen θ: o W fica embaixo do eixo real."],["0.951-0.309j","Trocou cos com sen: a parte real é cos 72° = 0,309."]]' data-right="$W^1 = \cos 72° - j\sen 72° \approx 0{,}309 - j0{,}951$.">
+  <span class="tag">Tabela · $W^1$</span>
+  <div class="num-row"><label>$W^1 \approx$ <input type="text" autocomplete="off" aria-label="W1"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="-0.809-0.588j" data-traps='[["-0.809+0.588j","Esse é o W³. O W² está a 144° no sentido horário, embaixo do eixo real."],["0.809-0.588j","144° passa de 90°: o ponto fica à esquerda, então a parte real é negativa."],["-0.588-0.809j","Trocou as coordenadas: o ponto está a 36° do eixo horizontal, então a parte real é a maior (0,809)."]]' data-right="$W^2 = \cos 144° - j\sen 144° \approx -0{,}809 - j0{,}588$.">
+  <span class="tag">Tabela · $W^2$</span>
+  <div class="num-row"><label>$W^2 \approx$ <input type="text" autocomplete="off" aria-label="W2"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="-0.809+0.588j" data-traps='[["-0.809-0.588j","Esse é o W². O W³ é o espelho dele: troque o sinal da parte imaginária."],["0.809+0.588j","O espelho só troca o sinal da parte imaginária. A parte real continua −0,809."]]' data-right="$W^3 = (W^2)^* = -0{,}809 + j0{,}588$.">
+  <span class="tag">Tabela · $W^3$</span>
+  <div class="num-row"><label>$W^3 \approx$ <input type="text" autocomplete="off" aria-label="W3"></label> <button>Conferir</button></div>
+</div>
+
+<div class="ex num" data-answer="0.309+0.951j" data-traps='[["0.309-0.951j","Esse é o W¹. O W⁴ é o espelho dele: troque o sinal da parte imaginária."],["-0.309+0.951j","O espelho só troca o sinal da parte imaginária. A parte real continua 0,309."]]' data-right="$W^4 = W^* = 0{,}309 + j0{,}951$.">
+  <span class="tag">Tabela · $W^4$</span>
+  <div class="num-row"><label>$W^4 \approx$ <input type="text" autocomplete="off" aria-label="W4"></label> <button>Conferir</button></div>
+</div>
+
+<!-- ===================================================== -->
+<h2>6. Lembrar sem olhar</h2>
+
+<details class="recall"><summary>O que diz a fórmula de Euler para $e^{-j\theta}$?</summary>
+$e^{-j\theta} = \cos\theta - j\sen\theta$: o ponto do círculo unitário no ângulo $\theta$, no sentido horário.</details>
+
+<details class="recall"><summary>Quanto vale $W$ para $N = 4$? E para $N = 5$?</summary>
+$N = 4$: $W = -j$. $N = 5$: $W = \cos 72° - j\sen 72° \approx 0{,}309 - j0{,}951$.</details>
+
+<details class="recall"><summary>Como se reduz $W^{16}$ para $N = 5$?</summary>
+$W^5 = 1$, então o expoente vira o resto de $16 \div 5$, que é 1: $W^{16} = W^1$.</details>
+
+<details class="recall"><summary>Qual a relação entre $W^4$ e $W$ quando $N = 5$?</summary>
+$W^4 = W^*$ (espelho). Em geral, $W^{N-m} = (W^m)^*$.</details>
+
+<!-- ===================================================== -->
+<h2>Para ler</h2>
+<p><strong>Fonte principal:</strong> sua apostila <a href="../Conteudo/18-DFT.pdf">18-DFT.pdf</a>, páginas 11 a 13: a definição de $W$, a matriz para $N = 5$ e a observação $W^5 = 1$, com as reduções $W^6 = W$, $W^8 = W^3$ etc. Depois, a página 19: o $W = -j$ do caso $N = 4$. A fórmula de Euler está na <a href="../Conteudo/15-sfourier2.pdf">15-sfourier2.pdf</a>, p. 1.</p>
+<p><strong>Opcional (português):</strong> <a href="https://query.libretexts.org/Idioma_Portugues/Livro%3A_%C3%81lgebra_e_Trigonometria_(OpenStax)/07%3A_O_c%C3%ADrculo_unit%C3%A1rio_-_fun%C3%A7%C3%B5es_senoidal_e_cosseno/7.03%3A_C%C3%ADrculo_unit%C3%A1rio">OpenStax (LibreTexts): círculo unitário</a>, só a parte que define seno e cosseno pelo círculo. E <a href="https://www.ufrgs.br/reamat/TransformadasIntegrais/livro-af/rdnceft-nx00fameros_complexos_e_fx00f3rmula_de_euler.html">REAMAT/UFRGS: fórmula de Euler</a>, onde se usa $i$ no lugar de $j$.</p>
+<p><strong>Para consulta rápida:</strong> <a href="../reference/formulario.html">Formulário</a>, seção 6.</p>
+
+<div class="ask">
+<strong>Dúvida em algum passo?</strong> Pergunte para mim (o Claude) no chat, por exemplo: “por que $W^5 = 1$?” ou “como eu acho o sinal de $W^2$ sem calculadora?”.
+<br><br>
+<strong>Ao terminar:</strong> anote o placar desta lição para me passar no final, junto com os das outras.
+</div>
+
+<nav class="nav pager" aria-label="Aula anterior e próxima"></nav>
+
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  SSPlot.plane(document.getElementById("fig-n4"), {
+    range: 1.5, ticks: [-1, 0, 1], tickLabels: false, unitCircle: true,
+    aria: "Círculo unitário com as potências de W para N igual a 4: W0 = 1 à direita, W1 = −j embaixo, W2 = −1 à esquerda e W3 = j em cima. Um arco marca o passo de 90 graus no sentido horário.",
+    arcs: [{ r: 0.38, from: 0, to: -90, label: "90°", labelGap: 0.2 }],
+    points: [
+      { re: 1, im: 0, label: "W⁰ = 1", dx: 8, dy: -10 },
+      { re: 0, im: -1, label: "W¹ = −j", dx: 10, dy: 18 },
+      { re: -1, im: 0, label: "W² = −1", dx: -8, dy: -10, anchor: "end" },
+      { re: 0, im: 1, label: "W³ = j", dx: 10, dy: -10 }
+    ]
+  });
+  var c1 = Math.cos(2 * Math.PI / 5), s1 = Math.sin(2 * Math.PI / 5);
+  var c2 = Math.cos(4 * Math.PI / 5), s2 = Math.sin(4 * Math.PI / 5);
+  SSPlot.plane(document.getElementById("fig-n5"), {
+    range: 1.5, ticks: [-1, 0, 1], tickLabels: false, unitCircle: true,
+    aria: "Círculo unitário com as cinco potências de W para N igual a 5, separadas por 72 graus no sentido horário: W0 = 1, W1 = 0,309 − j0,951, W2 = −0,809 − j0,588, W3 = −0,809 + j0,588 e W4 = 0,309 + j0,951. Linhas tracejadas verticais ligam W1 a W4 e W2 a W3.",
+    arcs: [{ r: 0.35, from: 0, to: -72, label: "72°", labelGap: 0.2 }],
+    points: [
+      { re: 1, im: 0, label: "W⁰ = 1", dx: 8, dy: -10 },
+      { re: c1, im: -s1, label: "W¹", dx: 10, dy: 16, vector: true },
+      { re: c2, im: -s2, label: "W²", dx: -10, dy: 16, anchor: "end" },
+      { re: c2, im: s2, label: "W³ = (W²)*", dx: -10, dy: -10, anchor: "end" },
+      { re: c1, im: s1, label: "W⁴ = (W¹)*", dx: 10, dy: -10 }
+    ],
+    links: [{ from: 1, to: 4 }, { from: 2, to: 3 }]
+  });
+});
+</script>
+</body>
+</html>
